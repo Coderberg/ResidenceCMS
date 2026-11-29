@@ -6,6 +6,8 @@ namespace App\Utils;
 
 final class HtmlHelper
 {
+    private const DANGEROUS_TAGS = 'script|iframe|object|embed|style|form|base|link|meta|svg|math|template';
+
     public static function html2Text(string $html): string
     {
         $text = preg_replace('#<br\s*/?>#i', "\n", $html);
@@ -20,9 +22,25 @@ final class HtmlHelper
 
     public static function removeScriptsFromHtml(string $html): string
     {
-        $sanitizedHtml = preg_replace('#<script(.*?)>(.*?)</script>#is', '', $html);
-        $sanitizedHtml = preg_replace('# on\w+="[^"]*"#i', '', (string) $sanitizedHtml);
+        $tags = self::DANGEROUS_TAGS;
 
-        return preg_replace("# on\w+='[^']*'#i", '', (string) $sanitizedHtml);
+        // Remove dangerous elements together with their content.
+        $html = preg_replace('#<\s*('.$tags.')\b[^>]*>.*?<\s*/\s*\1\s*>#is', '', (string) $html);
+        // Remove any remaining opening/closing/self-closing dangerous tags.
+        $html = preg_replace('#<\s*/?\s*('.$tags.')\b[^>]*>#is', '', (string) $html);
+
+        // Remove inline event handlers (double-quoted, single-quoted, unquoted).
+        $html = preg_replace('#\son\w+\s*=\s*"[^"]*"#i', '', (string) $html);
+        $html = preg_replace("#\son\w+\s*=\s*'[^']*'#i", '', (string) $html);
+        $html = preg_replace('#\son\w+\s*=\s*[^\s>]+#i', '', (string) $html);
+
+        // Neutralize dangerous URI schemes inside attributes.
+        $html = preg_replace(
+            '#\b(href|src|xlink:href|formaction|action|poster|background)\s*=\s*(["\x27]?)\s*(?:javascript|vbscript|data)\s*:[^"\x27>\s]*\2#i',
+            '\1=\2\2',
+            (string) $html
+        );
+
+        return (string) $html;
     }
 }
