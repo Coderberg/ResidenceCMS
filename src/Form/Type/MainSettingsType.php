@@ -32,19 +32,19 @@ final class MainSettingsType extends AbstractType
                     'autofocus' => true,
                 ],
                 'label' => 'label.settings.name',
-                'constraints' => [new Length(['min' => 2])],
+                'constraints' => [new Length(min: 2)],
             ])
             ->add('title', null, [
                 'label' => 'label.settings.title',
-                'constraints' => [new Length(['min' => 4])],
+                'constraints' => [new Length(min: 4)],
             ])
             ->add('meta_title', null, [
                 'label' => 'label.meta_title',
-                'constraints' => [new Length(['min' => 8])],
+                'constraints' => [new Length(min: 8)],
             ])
             ->add('meta_description', TextareaType::class, [
                 'label' => 'label.meta_description',
-                'constraints' => [new Length(['min' => 8])],
+                'constraints' => [new Length(min: 8)],
             ])
             ->add('custom_code', TextareaType::class, [
                 'required' => false,
@@ -61,7 +61,7 @@ final class MainSettingsType extends AbstractType
             ])
             ->add('items_per_page', null, [
                 'label' => 'label.settings.limit',
-                'constraints' => [new Range(['min' => 3, 'max' => 100])],
+                'constraints' => [new Range(min: 3, max: 100)],
             ])
             ->add('show_similar_properties', ChoiceType::class, [
                 'choices' => self::CHOICES,

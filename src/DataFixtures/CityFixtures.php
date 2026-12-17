@@ -24,6 +24,9 @@ final class CityFixtures extends Fixture
         $manager->flush();
     }
 
+    /**
+     * @return list<array{string, string, string}>
+     */
     private function getCityData(): array
     {
         return [

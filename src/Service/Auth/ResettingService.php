@@ -29,7 +29,7 @@ final class ResettingService extends AbstractService
     public function sendResetPasswordLink(Request $request): void
     {
         /** @var User $user */
-        $user = $this->repository->findOneBy(['email' => $request->get('user_email')['email']]);
+        $user = $this->repository->findOneBy(['email' => $request->request->all('user_email')['email'] ?? null]);
 
         if (!$user->isPasswordRequestNonExpired($user::RETRY_TTL)) {
             $this->updateToken($user);

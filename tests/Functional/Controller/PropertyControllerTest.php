@@ -49,6 +49,28 @@ final class PropertyControllerTest extends WebTestCase
         $this->assertResponseIsSuccessful();
     }
 
+    public function testPropertyRedirectsToCanonicalUrl(): void
+    {
+        $client = self::createClient();
+        $property = $this->getRepository($client, Property::class)
+            ->findOneBy([
+                'state' => 'published',
+            ]);
+
+        $client->request(Request::METHOD_GET, \sprintf(
+            '/en/wrong-city/wrong-slug/%d',
+            $property->getId()
+        ));
+
+        $this->assertResponseStatusCodeSame(301);
+        $this->assertResponseRedirects(\sprintf(
+            'http://localhost/en/%s/%s/%d',
+            $property->getCity()->getSlug(),
+            $property->getSlug(),
+            $property->getId()
+        ));
+    }
+
     public function testSearch(): void
     {
         $client = self::createClient();

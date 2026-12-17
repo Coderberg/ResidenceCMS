@@ -27,8 +27,8 @@ final class Slugger implements SluggerInterface
         return (string) $slug;
     }
 
-    private static function ascii($value, $language = 'en'): string
+    private static function ascii(string $value, string $language = 'en'): string
     {
-        return ASCII::to_ascii((string) $value, $language);
+        return ASCII::to_ascii($value, $language);
     }
 }

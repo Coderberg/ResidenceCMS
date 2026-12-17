@@ -9,10 +9,7 @@ use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
- * @method PropertyDescription|null find($id, $lockMode = null, $lockVersion = null)
- * @method PropertyDescription|null findOneBy(array $criteria, array $orderBy = null)
- * @method PropertyDescription[]    findAll()
- * @method PropertyDescription[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
+ * @extends ServiceEntityRepository<PropertyDescription>
  */
 final class PropertyDescriptionRepository extends ServiceEntityRepository
 {

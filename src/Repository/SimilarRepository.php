@@ -13,6 +13,9 @@ final class SimilarRepository extends PropertyRepository
 {
     public const NUM_ITEMS = 6;
 
+    /**
+     * @return list<Property>
+     */
     public function findSimilarProperties(Property $property): array
     {
         if (!$this->isModuleEnabled()) {
@@ -36,6 +39,9 @@ final class SimilarRepository extends PropertyRepository
         return [];
     }
 
+    /**
+     * @return list<Property>
+     */
     private function findByArea(Property $property, string $area = 'district'): array
     {
         $qb = $this->createQueryBuilder('p')

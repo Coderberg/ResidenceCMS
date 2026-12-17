@@ -4,10 +4,16 @@ declare(strict_types=1);
 
 namespace App\Repository;
 
+use App\Entity\Property;
 use Knp\Component\Pager\Pagination\PaginationInterface;
 
 final class FilterRepository extends PropertyRepository
 {
+    /**
+     * @param array<string, mixed> $params
+     *
+     * @return PaginationInterface<int, Property>
+     */
     public function findByFilter(array $params): PaginationInterface
     {
         $qb = $this->createQueryBuilder('p');

@@ -25,6 +25,9 @@ final class NeighborhoodFixtures extends Fixture implements DependentFixtureInte
         $manager->flush();
     }
 
+    /**
+     * @return list<array{City, string, string}>
+     */
     private function getNeighborhoodData(): array
     {
         return [

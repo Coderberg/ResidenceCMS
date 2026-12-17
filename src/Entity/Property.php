@@ -26,55 +26,61 @@ class Property
 
     #[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'properties')]
     #[ORM\JoinColumn(nullable: false)]
-    private $author;
+    private ?User $author = null;
 
     #[ORM\ManyToOne(targetEntity: DealType::class, inversedBy: 'properties')]
     #[ORM\JoinColumn(nullable: false)]
-    private $deal_type;
+    private ?DealType $deal_type = null;
 
     #[ORM\ManyToOne(targetEntity: Category::class, inversedBy: 'properties')]
     #[ORM\JoinColumn(nullable: false)]
-    private $category;
+    private ?Category $category = null;
 
     #[ORM\Column(type: Types::STRING, length: 255, nullable: true)]
-    private $slug;
+    private ?string $slug = null;
 
     #[ORM\Column(type: Types::SMALLINT, nullable: true)]
-    private $bathrooms_number;
+    private ?int $bathrooms_number = null;
 
     #[ORM\Column(type: Types::SMALLINT, nullable: true)]
-    private $bedrooms_number;
+    private ?int $bedrooms_number = null;
 
     #[ORM\Column(type: Types::SMALLINT, nullable: true)]
-    private $max_guests;
+    private ?int $max_guests = null;
 
     #[ORM\Column(type: Types::BOOLEAN, nullable: true)]
-    private $show_map;
+    private ?bool $show_map = null;
 
     #[ORM\Column(type: Types::INTEGER, nullable: true)]
-    private $price;
+    private ?int $price = null;
 
     #[ORM\Column(type: Types::STRING, length: 255, nullable: true)]
-    private $price_type;
+    private ?string $price_type = null;
 
     #[ORM\Column(type: Types::BOOLEAN, nullable: true)]
-    private $available_now;
+    private ?bool $available_now = null;
 
     #[ORM\Column(type: Types::STRING, length: 255, options: ['default' => 'pending'])]
     private string $state = 'published';
 
+    /**
+     * @var Collection<int, Photo>
+     */
     #[ORM\OneToMany(mappedBy: 'property', targetEntity: Photo::class, orphanRemoval: true)]
     #[ORM\OrderBy(['sort_order' => 'ASC'])]
-    private $photos;
+    private Collection $photos;
 
+    /**
+     * @var Collection<int, Feature>
+     */
     #[ORM\ManyToMany(targetEntity: Feature::class, inversedBy: 'properties')]
-    private $features;
+    private Collection $features;
 
     #[ORM\Column(type: Types::INTEGER)]
-    private $priority_number;
+    private ?int $priority_number = null;
 
     #[ORM\OneToOne(mappedBy: 'property', targetEntity: PropertyDescription::class, cascade: ['persist', 'remove'])]
-    private $propertyDescription;
+    private ?PropertyDescription $propertyDescription = null;
 
     public function __construct()
     {
@@ -202,6 +208,9 @@ class Property
         return $this;
     }
 
+    /**
+     * @return Collection<int, Photo>
+     */
     public function getPhotos(): Collection
     {
         return $this->photos;
@@ -230,6 +239,9 @@ class Property
         return $this;
     }
 
+    /**
+     * @return Collection<int, Feature>
+     */
     public function getFeatures(): Collection
     {
         return $this->features;

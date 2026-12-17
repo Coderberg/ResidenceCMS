@@ -16,10 +16,7 @@ use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
- * @method Page|null find($id, $lockMode = null, $lockVersion = null)
- * @method Page|null findOneBy(array $criteria, array $orderBy = null)
- * @method Page[]    findAll()
- * @method Page[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
+ * @extends ServiceEntityRepository<Page>
  */
 final class PageRepository extends ServiceEntityRepository
 {
@@ -50,6 +47,9 @@ final class PageRepository extends ServiceEntityRepository
         return (int) $limit->getSettingValue();
     }
 
+    /**
+     * @return PaginationInterface<int, Page>
+     */
     public function findLatest(Request $request): PaginationInterface
     {
         $qb = $this->createQueryBuilder('p')
@@ -58,6 +58,9 @@ final class PageRepository extends ServiceEntityRepository
         return $this->createPaginator($qb->getQuery(), $request);
     }
 
+    /**
+     * @return PaginationInterface<int, Page>
+     */
     private function createPaginator(Query $query, Request $request): PaginationInterface
     {
         $page = $request->query->getInt('page', 1);

@@ -7,9 +7,13 @@ namespace App\Security\Voter;
 use App\Entity\Property;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
+use Symfony\Component\Security\Core\Authorization\Voter\Vote;
 use Symfony\Component\Security\Core\Authorization\Voter\Voter;
 use Symfony\Component\Security\Core\User\UserInterface;
 
+/**
+ * @extends Voter<string, Property>
+ */
 final class PropertyVoter extends Voter
 {
     public function __construct(private readonly Security $security)
@@ -22,7 +26,7 @@ final class PropertyVoter extends Voter
             && $subject instanceof Property;
     }
 
-    protected function voteOnAttribute($attribute, $subject, TokenInterface $token): bool
+    protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token, ?Vote $vote = null): bool
     {
         /** @var Property $property */
         $property = $subject;

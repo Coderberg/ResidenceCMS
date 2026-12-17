@@ -77,7 +77,7 @@ final class PropertyController extends BaseController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $property = $service->contentToHtml($property, $isHtmlAllowed);
+            $property = $service->sanitizeHtml($property, $isHtmlAllowed);
             $service->update($property);
 
             return $this->redirectToRoute('user_photo_edit', ['id' => $property->getId()]);

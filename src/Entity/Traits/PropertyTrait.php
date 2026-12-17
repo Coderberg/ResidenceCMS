@@ -11,6 +11,9 @@ use Doctrine\ORM\Mapping as ORM;
 
 trait PropertyTrait
 {
+    /**
+     * @var Collection<int, Property>
+     */
     #[ORM\OneToMany(mappedBy: self::MAPPED_BY, targetEntity: Property::class)]
     private Collection $properties;
 
@@ -19,6 +22,9 @@ trait PropertyTrait
         $this->properties = new ArrayCollection();
     }
 
+    /**
+     * @return Collection<int, Property>
+     */
     protected function getProperties(): Collection
     {
         return $this->properties;

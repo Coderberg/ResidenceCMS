@@ -22,6 +22,9 @@ final class DealTypeFixtures extends Fixture
         $manager->flush();
     }
 
+    /**
+     * @return list<array{string, string}>
+     */
     private function getDealTypeData(): array
     {
         return [

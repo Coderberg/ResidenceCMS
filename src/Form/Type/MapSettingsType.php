@@ -30,7 +30,7 @@ final class MapSettingsType extends AbstractType
             ])
             ->add('map_zoom', null, [
                 'label' => 'label.settings.map_zoom',
-                'constraints' => [new Range(['min' => 0, 'max' => 19])],
+                'constraints' => [new Range(min: 0, max: 19)],
             ]);
     }
 

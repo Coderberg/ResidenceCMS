@@ -25,11 +25,17 @@ final class AuthTest extends PantherTestCase
         $this->assertSelectorTextContains('.alert-danger', 'Invalid credentials');
     }
 
+    /**
+     * @throws NoSuchElementException
+     * @throws TimeoutException
+     */
     public function testLoginAsUser(): void
     {
         $client = self::createPantherClient();
-        $crawler = $this->login($client, 'user', 'user');
+        $this->login($client, 'user', 'user');
 
+        // Fresh request avoids stale crawler after the post-login redirect
+        $crawler = $client->request('GET', '/en/user/property');
         $this->assertSelectorTextContains('h3', 'My properties');
         $this->assertCount(2, $crawler->filter('.card-title'));
 

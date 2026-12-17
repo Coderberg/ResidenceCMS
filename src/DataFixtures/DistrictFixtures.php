@@ -25,6 +25,9 @@ final class DistrictFixtures extends Fixture implements DependentFixtureInterfac
         $manager->flush();
     }
 
+    /**
+     * @return list<array{City, string, string}>
+     */
     private function getDistrictData(): array
     {
         return [

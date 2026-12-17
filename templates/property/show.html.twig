@@ -41,7 +41,7 @@
 
                     {{ include('property/partials/_overview.html.twig') }}
 
-                    {{ property.propertyDescription.content | raw }}
+                    {{ property.propertyDescription.content|sanitize_html }}
 
                     <div class="clearfix"></div>
 

@@ -23,6 +23,7 @@ use Symfony\Component\Security\Http\Authentication\UserAuthenticatorInterface;
 
 final class RegisterController extends BaseController implements AuthController
 {
+    /** @var array<string, mixed> */
     private readonly array $settings;
 
     public function __construct(

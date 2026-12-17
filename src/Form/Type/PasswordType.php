@@ -23,11 +23,11 @@ final class PasswordType extends AbstractType
                     'autofocus' => true,
                 ],
                 'label' => 'label.new_password',
-                'constraints' => [new Length(['min' => 5])],
+                'constraints' => [new Length(min: 5)],
             ])
             ->add('password_confirmation', null, [
                 'label' => 'label.confirm_password',
-                'constraints' => [new Length(['min' => 5]), new ConfirmPassword()],
+                'constraints' => [new Length(min: 5), new ConfirmPassword()],
             ]);
     }
 

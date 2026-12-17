@@ -33,6 +33,9 @@ final class InstallCommand extends Command
         return Command::SUCCESS;
     }
 
+    /**
+     * @return list<array{command: string, arguments: array<string, mixed>}>
+     */
     private function getCommands(): array
     {
         return [

@@ -9,10 +9,7 @@ use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
- * @method Neighborhood|null find($id, $lockMode = null, $lockVersion = null)
- * @method Neighborhood|null findOneBy(array $criteria, array $orderBy = null)
- * @method Neighborhood[]    findAll()
- * @method Neighborhood[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
+ * @extends ServiceEntityRepository<Neighborhood>
  */
 final class NeighborhoodRepository extends ServiceEntityRepository
 {

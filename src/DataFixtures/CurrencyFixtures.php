@@ -25,6 +25,9 @@ final class CurrencyFixtures extends Fixture
         $manager->flush();
     }
 
+    /**
+     * @return list<array{string, string, string, string}>
+     */
     private function getCurrencyData(): array
     {
         return [

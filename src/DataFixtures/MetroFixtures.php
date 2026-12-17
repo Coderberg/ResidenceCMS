@@ -25,6 +25,9 @@ final class MetroFixtures extends Fixture implements DependentFixtureInterface
         $manager->flush();
     }
 
+    /**
+     * @return list<array{City, string, string}>
+     */
     private function getMetroData(): array
     {
         return [

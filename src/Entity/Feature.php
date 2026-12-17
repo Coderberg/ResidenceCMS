@@ -19,8 +19,11 @@ class Feature
     #[ORM\Column(type: Types::STRING, length: 255)]
     private ?string $name = null;
 
+    /**
+     * @var Collection<int, Property>
+     */
     #[ORM\ManyToMany(targetEntity: Property::class, mappedBy: 'features')]
-    private $properties;
+    private Collection $properties;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $icon = null;
@@ -42,6 +45,9 @@ class Feature
         return $this;
     }
 
+    /**
+     * @return Collection<int, Property>
+     */
     public function getProperties(): Collection
     {
         return $this->properties;

@@ -4,8 +4,15 @@ declare(strict_types=1);
 
 namespace App\Utils;
 
-final class HtmlHelper
+use Symfony\Component\HtmlSanitizer\HtmlSanitizerInterface;
+
+final readonly class HtmlHelper
 {
+    public function __construct(
+        private HtmlSanitizerInterface $htmlSanitizer,
+    ) {
+    }
+
     public static function html2Text(string $html): string
     {
         $text = preg_replace('#<br\s*/?>#i', "\n", $html);
@@ -18,11 +25,8 @@ final class HtmlHelper
         return preg_replace("/\r\n|\r|\n/", '<br>', $text);
     }
 
-    public static function removeScriptsFromHtml(string $html): string
+    public function sanitizeHtml(string $html): string
     {
-        $sanitizedHtml = preg_replace('#<script(.*?)>(.*?)</script>#is', '', $html);
-        $sanitizedHtml = preg_replace('# on\w+="[^"]*"#i', '', (string) $sanitizedHtml);
-
-        return preg_replace("# on\w+='[^']*'#i", '', (string) $sanitizedHtml);
+        return $this->htmlSanitizer->sanitize($html);
     }
 }

@@ -9,10 +9,7 @@ use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
- * @method Menu|null find($id, $lockMode = null, $lockVersion = null)
- * @method Menu|null findOneBy(array $criteria, array $orderBy = null)
- * @method Menu[]    findAll()
- * @method Menu[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
+ * @extends ServiceEntityRepository<Menu>
  */
 final class MenuRepository extends ServiceEntityRepository
 {
@@ -21,11 +18,17 @@ final class MenuRepository extends ServiceEntityRepository
         parent::__construct($registry, Menu::class);
     }
 
+    /**
+     * @return list<Menu>
+     */
     public function findItems(): array
     {
         return $this->findBy([], ['sort_order' => 'ASC']);
     }
 
+    /**
+     * @param list<int|string> $items
+     */
     public function reorderItems(array $items): void
     {
         $i = 1;

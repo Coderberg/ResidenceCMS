@@ -24,6 +24,9 @@ final class PhotoFixtures extends Fixture implements DependentFixtureInterface
         $manager->flush();
     }
 
+    /**
+     * @return list<array{Property, int, string}>
+     */
     private function getPhotoData(): array
     {
         return [
