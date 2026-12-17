@@ -13,15 +13,15 @@ class PhotoRequirements extends Compound
     protected function getConstraints(array $options): array
     {
         return [
-            new NotBlank([
-                'message' => 'Please select a file to upload',
-            ]),
-            new File([
-                'maxSize' => '12M',
-                'mimeTypes' => [
+            new NotBlank(
+                message: 'Please select a file to upload',
+            ),
+            new File(
+                maxSize: '12M',
+                mimeTypes: [
                     'image/*',
                 ],
-            ]),
+            ),
         ];
     }
 }

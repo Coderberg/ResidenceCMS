@@ -126,6 +126,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, TwoFact
     /**
      * Removes sensitive data from the user.
      */
+    #[\Deprecated]
     public function eraseCredentials(): void
     {
         // if you had a plainPassword property, you'd nullify it here

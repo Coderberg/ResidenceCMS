@@ -34,18 +34,21 @@ final readonly class PasswordService
 
         /** @var User $user * */
         $user = $this->tokenStorage->getToken()->getUser();
-        $user->setPassword($request->get('password1'));
+        $user->setPassword($request->request->getString('password1'));
         $this->service->update($user);
     }
 
     private function findViolations(Request $request): ConstraintViolationListInterface
     {
-        $password1 = $this->validator->validate($request->get('password1'), [
-            new Assert\Length(null, 10),
+        $password1Value = $request->request->get('password1');
+        $password2Value = $request->request->get('password2');
+
+        $password1 = $this->validator->validate($password1Value, [
+            new Assert\Length(min: 10),
         ]);
 
-        $password2 = $this->validator->validate($request->get('password2'), [
-            new Assert\EqualTo($request->get('password1'), null, "Passwords Don't Match"),
+        $password2 = $this->validator->validate($password2Value, [
+            new Assert\EqualTo(value: $password1Value, message: "Passwords Don't Match"),
         ]);
 
         return \count($password1) > 0 ? $password1 : $password2;

@@ -36,9 +36,9 @@ final class RegistrationFormType extends AbstractType
                 'mapped' => false,
                 'label' => 'label.agree',
                 'constraints' => [
-                    new IsTrue([
-                        'message' => 'agree_terms',
-                    ]),
+                    new IsTrue(
+                        message: 'agree_terms',
+                    ),
                 ],
             ])
             ->add('password', SymfonyPasswordType::class, [
@@ -48,10 +48,10 @@ final class RegistrationFormType extends AbstractType
                 ],
                 'label' => 'label.password',
                 'constraints' => [
-                    new Length([
-                        'min' => 10,
-                        'max' => 4096,
-                    ]),
+                    new Length(
+                        min: 10,
+                        max: 4096,
+                    ),
                 ],
             ]);
     }

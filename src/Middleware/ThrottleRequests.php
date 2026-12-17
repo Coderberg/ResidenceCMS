@@ -6,11 +6,11 @@ namespace App\Middleware;
 
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
-use Symfony\Component\RateLimiter\RateLimiterFactory;
+use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 
 final readonly class ThrottleRequests
 {
-    public function __construct(private RateLimiterFactory $authLimiter)
+    public function __construct(private RateLimiterFactoryInterface $authLimiter)
     {
     }
 

@@ -24,7 +24,7 @@ final class UserEmailType extends AbstractType
                     'placeholder' => 'placeholder.enter_email',
                 ],
                 'label' => 'label.email',
-                'constraints' => [new Length(['min' => 5]), new RegisteredUser()],
+                'constraints' => [new Length(min: 5), new RegisteredUser()],
             ]);
     }
 

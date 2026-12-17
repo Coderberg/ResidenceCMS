@@ -42,8 +42,8 @@ final class GoogleAuthenticatorController extends AbstractController implements 
         try {
             /** @var User $user */
             $user = $this->getUser();
-            $authenticationCode = $request->get('authentication_code');
-            $secret = $request->get('secret');
+            $authenticationCode = $request->request->get('authentication_code');
+            $secret = $request->request->get('secret');
 
             $this->service->setSecret($user, $secret, $authenticationCode);
 

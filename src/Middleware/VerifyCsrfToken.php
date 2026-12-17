@@ -30,6 +30,7 @@ final readonly class VerifyCsrfToken
     private function getToken(Request $request)
     {
         return $request->headers->get('x-csrf-token')
-            ?? $request->get('csrf_token');
+            ?? $request->request->get('csrf_token')
+            ?? $request->query->get('csrf_token');
     }
 }
