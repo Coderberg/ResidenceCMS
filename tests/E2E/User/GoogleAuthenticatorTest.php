@@ -81,8 +81,9 @@ final class GoogleAuthenticatorTest extends PantherTestCase
     {
         $client = self::createPantherClient();
 
-        // Try to log in
-        $client->clickLink('Log in');
+        // Clear any leftover session from a previous test, then open the login form
+        $this->logout($client);
+        $client->request('GET', '/en/login');
         $crawler = $client->waitForVisibility('[name="login_form"]');
 
         // Enter credentials
@@ -112,10 +113,11 @@ final class GoogleAuthenticatorTest extends PantherTestCase
         $this->assertSelectorTextContains('h3', 'My properties');
 
         // Go to the Security page and disable Google Authenticator
-        $client->clickLink('Security');
+        $client->request('GET', '/en/user/security');
+        $client->waitFor('#setUpAuthenticatorButton');
 
         // Open the modal window
-        $client->clickLink('Set up Google Authenticator');
+        $client->executeScript('$("#setUpAuthenticatorButton").click()');
         $crawler = $client->waitForVisibility('#disable2fa');
 
         $crawler->filter('#disable2fa')->click();
@@ -134,13 +136,16 @@ final class GoogleAuthenticatorTest extends PantherTestCase
     {
         // Log In as a User
         $this->login($client, 'user', 'user');
-        $client->clickLink('Security');
-        $client->waitFor('[data-target="#setUpAuthenticator"]');
+        $client->waitFor('h3');
+        // Prefer direct navigation over clickLink — post-login DOM can still be settling
+        $client->request('GET', '/en/user/security');
+        $client->waitFor('#setUpAuthenticatorButton');
 
-        // Open the modal window
-        $client->clickLink('Set up Google Authenticator');
-        $crawler = $client->waitForVisibility('#generatedSecret');
-        $secret = $crawler->filter('#generatedSecret')->text();
+        // Open the modal window (jQuery handler fetches the secret via AJAX)
+        $client->executeScript('$("#setUpAuthenticatorButton").click()');
+        // #generatedSecret exists empty in the DOM; wait for the QR image which appears after AJAX
+        $crawler = $client->waitFor('#generatedQrCode img');
+        $secret = trim($crawler->filter('#generatedSecret')->text());
         $this->assertSame(52, mb_strlen($secret));
 
         self::$secret = $secret;

@@ -26,11 +26,12 @@ final class PasswordChangeTest extends PantherTestCase
         // Log In as a User
         $client = self::createPantherClient();
         $this->login($client, 'user', 'user');
-        $client->clickLink('Security');
+        $client->waitFor('h3');
+        $client->request('GET', '/en/user/security');
         $client->waitFor('[data-target="#changePassword"]');
 
         // Open the modal window
-        $client->clickLink('Change Password');
+        $client->executeScript('$(\'[data-target="#changePassword"]\').click()');
         $crawler = $client->waitForVisibility('#passwordForm');
 
         // Fill password
