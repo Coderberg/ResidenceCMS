@@ -7,10 +7,10 @@ namespace App\Transformer;
 use App\Entity\Property;
 use App\Utils\HtmlHelper;
 
-final class PropertyTransformer
+final readonly class PropertyTransformer
 {
     public function __construct(
-        private readonly HtmlHelper $htmlHelper,
+        private HtmlHelper $htmlHelper,
     ) {
     }
 

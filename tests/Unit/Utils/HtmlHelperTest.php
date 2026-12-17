@@ -80,9 +80,9 @@ final class HtmlHelperTest extends TestCase
             $sanitized = $this->htmlHelper->sanitizeHtml($payload);
             $this->assertDoesNotMatchRegularExpression(
                 '/(?:javascript|vbscript|data)\s*:/i',
-                html_entity_decode($sanitized, ENT_QUOTES | ENT_HTML5)
+                html_entity_decode($sanitized, \ENT_QUOTES | \ENT_HTML5)
             );
-            $this->assertStringNotContainsString('javascript:', html_entity_decode($sanitized, ENT_QUOTES | ENT_HTML5));
+            $this->assertStringNotContainsString('javascript:', html_entity_decode($sanitized, \ENT_QUOTES | \ENT_HTML5));
         }
     }
 

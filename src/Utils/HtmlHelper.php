@@ -6,10 +6,10 @@ namespace App\Utils;
 
 use Symfony\Component\HtmlSanitizer\HtmlSanitizerInterface;
 
-final class HtmlHelper
+final readonly class HtmlHelper
 {
     public function __construct(
-        private readonly HtmlSanitizerInterface $htmlSanitizer,
+        private HtmlSanitizerInterface $htmlSanitizer,
     ) {
     }
 
