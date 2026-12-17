@@ -9,6 +9,11 @@ use App\Utils\HtmlHelper;
 
 final class PropertyTransformer
 {
+    public function __construct(
+        private readonly HtmlHelper $htmlHelper,
+    ) {
+    }
+
     public function contentToHtml(Property $property): Property
     {
         return $this->transformContent($property, HtmlHelper::text2Html(...));
@@ -21,7 +26,7 @@ final class PropertyTransformer
 
     public function removeScriptsFromHtml(Property $property): Property
     {
-        return $this->transformContent($property, HtmlHelper::removeScriptsFromHtml(...));
+        return $this->transformContent($property, $this->htmlHelper->sanitizeHtml(...));
     }
 
     private function transformContent(Property $property, callable $transformFunction): Property

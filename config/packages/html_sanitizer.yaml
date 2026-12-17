@@ -1,0 +1,10 @@
+framework:
+    html_sanitizer:
+        sanitizers:
+            default:
+                allow_safe_elements: true
+                allow_relative_links: true
+                allowed_link_schemes: ['http', 'https', 'mailto']
+                force_attributes:
+                    a:
+                        rel: noopener noreferrer
