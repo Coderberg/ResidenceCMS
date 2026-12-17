@@ -33,6 +33,9 @@ final class FilterSettingsType extends AbstractType
         $resolver->setDefaults([]);
     }
 
+    /**
+     * @return array{choices: array<string, string>, attr: array{class: string}, label: string}
+     */
     private function getChoiceTypeFilterOptions(string $label): array
     {
         return [

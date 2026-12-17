@@ -10,10 +10,7 @@ use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
- * @method Settings|null find($id, $lockMode = null, $lockVersion = null)
- * @method Settings|null findOneBy(array $criteria, array $orderBy = null)
- * @method Settings[]    findAll()
- * @method Settings[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
+ * @extends ServiceEntityRepository<Settings>
  */
 final class SettingsRepository extends ServiceEntityRepository
 {
@@ -22,6 +19,9 @@ final class SettingsRepository extends ServiceEntityRepository
         parent::__construct($registry, Settings::class);
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function findAllAsArray(): array
     {
         $settings = $this->findAll();
@@ -54,6 +54,9 @@ final class SettingsRepository extends ServiceEntityRepository
             ->execute();
     }
 
+    /**
+     * @param array<string, mixed> $settings
+     */
     public function updateSettings(array $settings): void
     {
         foreach ($settings as $setting_name => $setting_value) {

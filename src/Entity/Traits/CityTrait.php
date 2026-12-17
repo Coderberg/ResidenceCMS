@@ -11,7 +11,7 @@ trait CityTrait
 {
     #[ORM\ManyToOne(targetEntity: City::class, inversedBy: self::INVERSED_BY)]
     #[ORM\JoinColumn(nullable: false)]
-    private $city;
+    private ?City $city = null;
 
     public function getCity(): ?City
     {

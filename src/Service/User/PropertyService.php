@@ -35,6 +35,9 @@ final class PropertyService extends Service
         parent::__construct($tokenManager, $requestStack, $em, $messageBus, $slugger);
     }
 
+    /**
+     * @return PaginationInterface<int, mixed>
+     */
     public function getUserProperties(Request $request): PaginationInterface
     {
         $searchParams = $this->transformer->transform($request);

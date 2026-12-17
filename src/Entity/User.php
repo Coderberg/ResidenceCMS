@@ -46,23 +46,29 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, TwoFact
     #[ORM\Column(type: Types::STRING)]
     private ?string $password = null;
 
+    /**
+     * @var array<int, string>
+     */
     #[ORM\Column(type: Types::JSON)]
     private array $roles = [];
 
+    /**
+     * @var Collection<int, Property>
+     */
     #[ORM\OneToMany(mappedBy: 'author', targetEntity: Property::class)]
-    private $properties;
+    private Collection $properties;
 
     #[ORM\Column(type: Types::STRING, length: 255, nullable: true)]
-    private $confirmation_token;
+    private ?string $confirmation_token = null;
 
     #[ORM\Column(type: Types::DATETIMETZ_MUTABLE, nullable: true)]
-    private $password_requested_at;
+    private ?\DateTimeInterface $password_requested_at = null;
 
     #[ORM\OneToOne(mappedBy: 'user', targetEntity: Profile::class, cascade: ['persist', 'remove'])]
     private ?Profile $profile = null;
 
     #[ORM\Column(type: Types::DATETIMETZ_MUTABLE, nullable: true)]
-    private $emailVerifiedAt;
+    private ?\DateTime $emailVerifiedAt = null;
 
     public function __construct()
     {
@@ -106,6 +112,8 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, TwoFact
 
     /**
      * Returns the roles or permissions granted to the user for security.
+     *
+     * @return array<int, string>
      */
     public function getRoles(): array
     {
@@ -118,6 +126,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, TwoFact
         return array_unique($roles);
     }
 
+    /**
+     * @param array<int, string> $roles
+     */
     public function setRoles(array $roles): void
     {
         $this->roles = $roles;
@@ -133,16 +144,25 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, TwoFact
         // $this->plainPassword = null;
     }
 
+    /**
+     * @return array{0: ?int, 1: ?string, 2: ?string}
+     */
     public function __serialize(): array
     {
         return [$this->id, $this->username, $this->password];
     }
 
+    /**
+     * @param array{0: ?int, 1: ?string, 2: ?string} $data
+     */
     public function __unserialize(array $data): void
     {
         [$this->id, $this->username, $this->password] = $data;
     }
 
+    /**
+     * @return Collection<int, Property>
+     */
     public function getProperties(): Collection
     {
         return $this->properties;
@@ -223,7 +243,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, TwoFact
 
     public function isVerified(): bool
     {
-        return null !== $this->emailVerifiedAt;
+        return $this->emailVerifiedAt instanceof \DateTime;
     }
 
     public function getEmailVerifiedAt(): ?\DateTime

@@ -35,6 +35,9 @@ final class CityController extends AbstractController implements AjaxController
         ]);
     }
 
+    /**
+     * @return list<array{id: int|null, name: string|null}>
+     */
     private function find(
         City $city,
         DistrictRepository|MetroRepository|NeighborhoodRepository $repository,

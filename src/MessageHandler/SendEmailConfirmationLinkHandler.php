@@ -62,6 +62,9 @@ final readonly class SendEmailConfirmationLinkHandler
         );
     }
 
+    /**
+     * @return array{signedUrl: string, expiresAtMessageKey: string, expiresAtMessageData: array<string, mixed>}
+     */
     private function createContext(VerifyEmailSignatureComponents $signatureComponents): array
     {
         return [

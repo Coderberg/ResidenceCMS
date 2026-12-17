@@ -11,10 +11,7 @@ use Doctrine\ORM\NoResultException;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
- * @method city|null find($id, $lockMode = null, $lockVersion = null)
- * @method city|null findOneBy(array $criteria, array $orderBy = null)
- * @method city[]    findAll()
- * @method city[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
+ * @extends ServiceEntityRepository<City>
  */
 final class CityRepository extends ServiceEntityRepository
 {

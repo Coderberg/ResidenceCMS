@@ -37,6 +37,9 @@ final class UserFixtures extends Fixture
         $manager->flush();
     }
 
+    /**
+     * @return list<array{string, string, string, string, list<string>}>
+     */
     private function getUserData(): array
     {
         return [

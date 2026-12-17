@@ -22,6 +22,9 @@ final class CategoryFixtures extends Fixture
         $manager->flush();
     }
 
+    /**
+     * @return list<array{string, string}>
+     */
     private function getCategoryData(): array
     {
         return [

@@ -10,6 +10,9 @@ use Symfony\Component\Security\Core\Authorization\Voter\Vote;
 use Symfony\Component\Security\Core\Authorization\Voter\Voter;
 use Symfony\Component\Security\Core\User\UserInterface;
 
+/**
+ * @extends Voter<string, mixed>
+ */
 final class UserVoter extends Voter
 {
     public const USE_HTML = 'USE_HTML';

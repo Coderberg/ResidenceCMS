@@ -9,10 +9,7 @@ use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
- * @method Metro|null find($id, $lockMode = null, $lockVersion = null)
- * @method Metro|null findOneBy(array $criteria, array $orderBy = null)
- * @method Metro[]    findAll()
- * @method Metro[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
+ * @extends ServiceEntityRepository<Metro>
  */
 final class MetroRepository extends ServiceEntityRepository
 {

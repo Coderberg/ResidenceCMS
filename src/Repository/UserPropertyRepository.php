@@ -9,6 +9,11 @@ use Knp\Component\Pager\Pagination\PaginationInterface;
 
 final class UserPropertyRepository extends PropertyRepository
 {
+    /**
+     * @param array<string, mixed> $params
+     *
+     * @return PaginationInterface<int, Property>
+     */
     public function findByUser(array $params): PaginationInterface
     {
         $qb = $this->createQueryBuilder('p')

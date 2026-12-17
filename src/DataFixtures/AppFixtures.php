@@ -21,6 +21,9 @@ final class AppFixtures extends Fixture
         $manager->flush();
     }
 
+    /**
+     * @return list<array{string, string}>
+     */
     public static function getData(): array
     {
         return [

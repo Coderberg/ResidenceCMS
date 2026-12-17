@@ -11,6 +11,9 @@ use Symfony\Component\Security\Core\Authorization\Voter\Vote;
 use Symfony\Component\Security\Core\Authorization\Voter\Voter;
 use Symfony\Component\Security\Core\User\UserInterface;
 
+/**
+ * @extends Voter<string, Property>
+ */
 final class PropertyVoter extends Voter
 {
     public function __construct(private readonly Security $security)

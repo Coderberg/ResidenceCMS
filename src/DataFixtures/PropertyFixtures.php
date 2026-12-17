@@ -62,6 +62,25 @@ final class PropertyFixtures extends Fixture implements DependentFixtureInterfac
         $manager->flush();
     }
 
+    /**
+     * @return list<array{
+     *     User,
+     *     DealType,
+     *     Category,
+     *     int|null,
+     *     int|null,
+     *     City,
+     *     District|null,
+     *     Neighborhood|null,
+     *     Metro|null,
+     *     string,
+     *     string,
+     *     string,
+     *     string,
+     *     int,
+     *     string
+     * }>
+     */
     private function getPropertyData(): array
     {
         return [

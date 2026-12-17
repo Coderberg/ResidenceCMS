@@ -28,6 +28,8 @@ final class SettingsService extends AbstractService
 
     /**
      * Update settings in database.
+     *
+     * @param array<string, mixed> $formData
      */
     public function updateSettings(array $formData): void
     {

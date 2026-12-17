@@ -26,6 +26,9 @@ final class EnterAuthCodeController implements TwoFactorFormRendererInterface
     ) {
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function site(Request $request): array
     {
         $settings = $this->settingsRepository->findAllAsArray();

@@ -24,7 +24,7 @@ class PropertyDescription
 
     #[ORM\OneToOne(inversedBy: 'propertyDescription', targetEntity: Property::class, cascade: ['persist', 'remove'])]
     #[ORM\JoinColumn(nullable: false)]
-    private $property;
+    private ?Property $property = null;
 
     public function getTitle(): ?string
     {

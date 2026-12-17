@@ -22,20 +22,32 @@ class City
     use EntityMetaTrait;
     use EntityNameTrait;
 
+    /**
+     * @var Collection<int, Property>
+     */
     #[ORM\OneToMany(mappedBy: 'city', targetEntity: Property::class)]
-    private $properties;
+    private Collection $properties;
 
+    /**
+     * @var Collection<int, District>
+     */
     #[ORM\OneToMany(mappedBy: 'city', targetEntity: District::class)]
     #[ORM\OrderBy(['name' => 'ASC'])]
-    private $districts;
+    private Collection $districts;
 
+    /**
+     * @var Collection<int, Neighborhood>
+     */
     #[ORM\OneToMany(mappedBy: 'city', targetEntity: Neighborhood::class)]
     #[ORM\OrderBy(['name' => 'ASC'])]
-    private $neighborhoods;
+    private Collection $neighborhoods;
 
+    /**
+     * @var Collection<int, Metro>
+     */
     #[ORM\OneToMany(mappedBy: 'city', targetEntity: Metro::class, orphanRemoval: true)]
     #[ORM\OrderBy(['name' => 'ASC'])]
-    private $metro_stations;
+    private Collection $metro_stations;
 
     #[ORM\Column(type: Types::STRING, length: 255, nullable: true)]
     private ?string $title = null;
@@ -48,6 +60,9 @@ class City
         $this->districts = new ArrayCollection();
     }
 
+    /**
+     * @return Collection<int, Property>
+     */
     public function getProperties(): Collection
     {
         return $this->properties;
@@ -76,6 +91,9 @@ class City
         return $this;
     }
 
+    /**
+     * @return Collection<int, Neighborhood>
+     */
     public function getNeighborhoods(): Collection
     {
         return $this->neighborhoods;
@@ -104,6 +122,9 @@ class City
         return $this;
     }
 
+    /**
+     * @return Collection<int, Metro>
+     */
     public function getMetroStations(): Collection
     {
         return $this->metro_stations;
@@ -132,6 +153,9 @@ class City
         return $this;
     }
 
+    /**
+     * @return Collection<int, District>
+     */
     public function getDistricts(): Collection
     {
         return $this->districts;

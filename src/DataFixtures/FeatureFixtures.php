@@ -22,6 +22,9 @@ final class FeatureFixtures extends Fixture
         $manager->flush();
     }
 
+    /**
+     * @return list<array{string, string|null}>
+     */
     private function getFeatureData(): array
     {
         return [

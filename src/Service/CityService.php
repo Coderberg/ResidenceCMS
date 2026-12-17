@@ -18,6 +18,9 @@ final readonly class CityService
     ) {
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function getSearchParams(Request $request, City $city): array
     {
         $searchParams = $this->transformer->transform($request);
@@ -26,11 +29,21 @@ final readonly class CityService
         return $searchParams;
     }
 
+    /**
+     * @param array<string, mixed> $searchParams
+     *
+     * @return PaginationInterface<int, mixed>
+     */
     public function getProperties(array $searchParams): PaginationInterface
     {
         return $this->repository->findByFilter($searchParams);
     }
 
+    /**
+     * @param array<string, mixed> $siteOptions
+     *
+     * @return array<string, mixed>
+     */
     public function decorateOptions(array $siteOptions, City $city): array
     {
         $siteOptions['title'] = $city->getTitle() ?? $siteOptions['title'];

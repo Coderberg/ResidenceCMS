@@ -23,6 +23,9 @@ final class MenuFixtures extends Fixture
         $manager->flush();
     }
 
+    /**
+     * @return list<array{string, string, string}>
+     */
     private function getMenuData(): array
     {
         return [

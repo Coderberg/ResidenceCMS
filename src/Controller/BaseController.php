@@ -24,6 +24,14 @@ abstract class BaseController extends AbstractController
     ) {
     }
 
+    /**
+     * @return array{
+     *     cities: list<City>,
+     *     features: list<Feature>,
+     *     categories: list<Category>,
+     *     deal_types: list<DealType>
+     * }
+     */
     private function searchFields(): array
     {
         // Get city
@@ -50,6 +58,9 @@ abstract class BaseController extends AbstractController
         ];
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function site(Request $request): array
     {
         $settings = $this->settingsRepository->findAllAsArray();

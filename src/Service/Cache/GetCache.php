@@ -20,6 +20,8 @@ trait GetCache
 {
     private FilesystemAdapter $cache;
     private ManagerRegistry $doctrine;
+
+    /** @var class-string */
     private string $persistentObjectName;
 
     public function __construct(ManagerRegistry $doctrine)
@@ -29,6 +31,8 @@ trait GetCache
     }
 
     /**
+     * @param class-string $class
+     *
      * @throws InvalidArgumentException
      */
     public function getCount(string $key, string $class): int

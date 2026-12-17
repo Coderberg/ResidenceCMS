@@ -11,10 +11,7 @@ use Doctrine\ORM\NoResultException;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
- * @method DealType|null find($id, $lockMode = null, $lockVersion = null)
- * @method DealType|null findOneBy(array $criteria, array $orderBy = null)
- * @method DealType[]    findAll()
- * @method DealType[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
+ * @extends ServiceEntityRepository<DealType>
  */
 final class DealTypeRepository extends ServiceEntityRepository
 {

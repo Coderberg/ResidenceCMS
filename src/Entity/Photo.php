@@ -17,11 +17,11 @@ class Photo
 
     #[ORM\ManyToOne(targetEntity: Property::class, inversedBy: 'photos')]
     #[ORM\JoinColumn(nullable: true)]
-    private $property;
+    private ?Property $property = null;
 
     #[ORM\Column(type: Types::STRING, length: 255)]
     #[Assert\File(mimeTypes: ['image/*'])]
-    private $photo;
+    private ?string $photo = null;
 
     #[ORM\Column(type: Types::INTEGER, nullable: true)]
     private ?int $sort_order = null;
@@ -38,7 +38,7 @@ class Photo
         return $this;
     }
 
-    public function getPhoto()
+    public function getPhoto(): ?string
     {
         return $this->photo;
     }

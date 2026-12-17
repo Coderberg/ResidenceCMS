@@ -17,6 +17,9 @@ trait MenuTrait
         $this->doctrine = $doctrine;
     }
 
+    /**
+     * @return array{menu: list<Menu>}
+     */
     protected function menu(Request $request): array
     {
         return [

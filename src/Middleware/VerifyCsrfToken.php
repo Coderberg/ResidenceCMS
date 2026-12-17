@@ -27,10 +27,12 @@ final readonly class VerifyCsrfToken
         return $this->tokenManager->isTokenValid(new CsrfToken('csrf_token', $token));
     }
 
-    private function getToken(Request $request)
+    private function getToken(Request $request): ?string
     {
-        return $request->headers->get('x-csrf-token')
+        $token = $request->headers->get('x-csrf-token')
             ?? $request->request->get('csrf_token')
             ?? $request->query->get('csrf_token');
+
+        return null === $token ? null : (string) $token;
     }
 }

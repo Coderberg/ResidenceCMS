@@ -16,10 +16,7 @@ use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\SecurityBundle\Security;
 
 /**
- * @method Property|null find($id, $lockMode = null, $lockVersion = null)
- * @method Property|null findOneBy(array $criteria, array $orderBy = null)
- * @method Property[]    findAll()
- * @method Property[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
+ * @extends ServiceEntityRepository<Property>
  */
 class PropertyRepository extends ServiceEntityRepository
 {
@@ -31,6 +28,9 @@ class PropertyRepository extends ServiceEntityRepository
         parent::__construct($registry, Property::class);
     }
 
+    /**
+     * @return list<Property>
+     */
     public function findAllPublished(): array
     {
         $qb = $this->createQueryBuilder('p');
@@ -63,6 +63,9 @@ class PropertyRepository extends ServiceEntityRepository
         return (int) $limit->getSettingValue();
     }
 
+    /**
+     * @return PaginationInterface<int, Property>
+     */
     protected function createPaginator(Query $query, int $page): PaginationInterface
     {
         return $this->paginator->paginate($query, $page, $this->findLimit());
