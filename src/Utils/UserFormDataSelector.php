@@ -26,4 +26,18 @@ final class UserFormDataSelector
             ? new \DateTime('now')
             : null;
     }
+
+    /**
+     * @param FormInterface<User> $form
+     */
+    public function getPlainPassword(FormInterface $form): ?string
+    {
+        $password = $form->get('password')->getData();
+
+        if (!\is_string($password) || '' === $password) {
+            return null;
+        }
+
+        return $password;
+    }
 }

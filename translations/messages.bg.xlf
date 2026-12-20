@@ -659,6 +659,10 @@
                 <source>label.confirm_password</source>
                 <target>Потвърди нова парола</target>
             </trans-unit>
+            <trans-unit id="help.password_keep_current">
+                <source>help.password_keep_current</source>
+                <target>Оставете празно, за да запазите текущата парола.</target>
+            </trans-unit>
             <trans-unit id="label.name">
                 <source>label.name</source>
                 <target>Име</target>

@@ -719,6 +719,10 @@
                 <source>label.confirm_password</source>
                 <target>Подтвердите новый пароль</target>
             </trans-unit>
+            <trans-unit id="help.password_keep_current">
+                <source>help.password_keep_current</source>
+                <target>Оставьте пустым, чтобы не менять текущий пароль.</target>
+            </trans-unit>
             <trans-unit id="label.name">
                 <source>label.name</source>
                 <target>Имя</target>

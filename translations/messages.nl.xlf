@@ -819,6 +819,10 @@
                 <source>label.new_password</source>
                 <target>Nieuw wachtwoord</target>
             </trans-unit>
+            <trans-unit id="help.password_keep_current" resname="help.password_keep_current">
+                <source>help.password_keep_current</source>
+                <target>Laat leeg om het huidige wachtwoord te behouden.</target>
+            </trans-unit>
             <trans-unit id="label.new_tab" resname="label.new_tab">
                 <source>label.new_tab</source>
                 <target>Openen in nieuw tabblad</target>

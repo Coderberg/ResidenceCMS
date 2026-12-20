@@ -719,6 +719,10 @@
 				<source>label.confirm_password</source>
 				<target>Új jelszó megerősítése</target>
 			</trans-unit>
+			<trans-unit id="help.password_keep_current">
+				<source>help.password_keep_current</source>
+				<target>Hagyja üresen, ha meg szeretné tartani a jelenlegi jelszót.</target>
+			</trans-unit>
 			<trans-unit id="label.name">
 				<source>label.name</source>
 				<target>Név</target>

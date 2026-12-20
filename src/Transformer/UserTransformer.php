@@ -13,9 +13,13 @@ final readonly class UserTransformer
     {
     }
 
-    public function transform(User $user): User
+    public function transform(User $user, bool $encodePassword = true): User
     {
         $user = $this->setRoles($user);
+
+        if (!$encodePassword) {
+            return $user;
+        }
 
         return $this->setEncodedPassword($user);
     }

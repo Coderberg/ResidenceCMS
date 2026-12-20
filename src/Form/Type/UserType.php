@@ -16,6 +16,8 @@ use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\PasswordType;
 use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\Form\FormEvent;
+use Symfony\Component\Form\FormEvents;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 /**
@@ -56,9 +58,23 @@ final class UserType extends AbstractType
                     'data' => null !== $options['data']->getEmailVerifiedAt(),
                 ]
             )
-            ->add('password', PasswordType::class, [
-                'label' => 'label.password',
-            ]);
+            ->add('password', PasswordType::class, $this->getPasswordOptions($options));
+
+        // Apply the password before validation, which also runs on POST_SUBMIT.
+        $builder->addEventListener(FormEvents::SUBMIT, $this->applyPlainPassword(...));
+    }
+
+    private function applyPlainPassword(FormEvent $event): void
+    {
+        $user = $event->getData();
+        if (!$user instanceof User) {
+            return;
+        }
+
+        $password = $event->getForm()->get('password')->getData();
+        if (\is_string($password) && '' !== $password) {
+            $user->setPassword($password);
+        }
     }
 
     /**
@@ -68,6 +84,34 @@ final class UserType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => User::class,
+            'require_password' => true,
         ]);
+        $resolver->setAllowedTypes('require_password', 'bool');
+    }
+
+    /**
+     * @param array<string, mixed> $options
+     *
+     * @return array<string, mixed>
+     */
+    private function getPasswordOptions(array $options): array
+    {
+        $requirePassword = (bool) $options['require_password'];
+
+        $passwordOptions = [
+            'label' => $requirePassword ? 'label.password' : 'label.new_password',
+            'required' => $requirePassword,
+            'mapped' => false,
+            'empty_data' => '',
+            'attr' => [
+                'autocomplete' => 'new-password',
+            ],
+        ];
+
+        if (!$requirePassword) {
+            $passwordOptions['help'] = 'help.password_keep_current';
+        }
+
+        return $passwordOptions;
     }
 }

@@ -26,6 +26,20 @@ final class UserTransformerTest extends KernelTestCase
         $this->assertTrue($passwordHasher->isPasswordValid($user, self::TEST_PASSWORD));
     }
 
+    public function testTransformKeepsPasswordWhenEncodingIsDisabled(): void
+    {
+        [$transformer] = $this->getDependencies();
+
+        $user = new User();
+        $user->setPassword(self::TEST_PASSWORD);
+        $transformer->transform($user);
+        $hashedPassword = $user->getPassword();
+
+        $transformer->transform($user, false);
+
+        $this->assertSame($hashedPassword, $user->getPassword());
+    }
+
     private function getDependencies(): array
     {
         self::bootKernel();

@@ -44,6 +44,10 @@ final class UserController extends BaseController
         if ($form->isSubmitted() && $form->isValid()) {
             $emailVerifiedAt = $selector->getEmailVerifiedAt($form);
             $user->setEmailVerifiedAt($emailVerifiedAt);
+            $plainPassword = $selector->getPlainPassword($form);
+            if (null !== $plainPassword) {
+                $user->setPassword($plainPassword);
+            }
             $service->create($user);
 
             /** @var SubmitButton $button */
@@ -73,7 +77,9 @@ final class UserController extends BaseController
     )]
     public function edit(Request $request, User $user, UserService $service, UserFormDataSelector $selector): Response
     {
-        $form = $this->createForm(UserType::class, $user);
+        $form = $this->createForm(UserType::class, $user, [
+            'require_password' => false,
+        ]);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
             if ($user->isVerified() !== $selector->getEmailVerified($form)) {
@@ -81,7 +87,12 @@ final class UserController extends BaseController
                 $user->setEmailVerifiedAt($emailVerifiedAt);
             }
 
-            $service->update($user);
+            $plainPassword = $selector->getPlainPassword($form);
+            if (null !== $plainPassword) {
+                $user->setPassword($plainPassword);
+            }
+
+            $service->update($user, null !== $plainPassword);
 
             return $this->redirectToRoute('admin_user');
         }
