@@ -85,3 +85,19 @@ jobs:
       - name: Check if any dependencies are compromised
         if: always() && steps.install.outcome == 'success'
         run: composer audit --abandoned=report --ansi
+
+  javascript:
+    name: JavaScript
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Checkout code"
+        uses: actions/checkout@v4
+
+      - name: "Install Bun"
+        uses: oven-sh/setup-bun@v2
+
+      - name: "Install JS dependencies"
+        run: bun ci
+
+      - name: "Lint JavaScript"
+        run: bun run lint

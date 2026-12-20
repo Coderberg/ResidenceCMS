@@ -1,0 +1,29 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "env": {
+    "browser": true,
+    "es2019": true,
+    "jquery": true
+  },
+  "globals": {
+    "ymaps": "readonly"
+  },
+  "ignorePatterns": [
+    "node_modules/**",
+    "vendor/**",
+    "var/**",
+    "public/build/**"
+  ],
+  "rules": {
+    "eqeqeq": ["error", "always"],
+    "no-console": "error",
+    "no-const-assign": "error",
+    "no-lonely-if": "error",
+    "no-unexpected-multiline": "error",
+    "no-unused-vars": "error",
+    "no-unreachable": "error",
+    "no-var": "error",
+    "operator-assignment": "error",
+    "prefer-destructuring": "error"
+  }
+}

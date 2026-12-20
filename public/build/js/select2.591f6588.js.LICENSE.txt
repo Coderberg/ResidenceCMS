@@ -1,0 +1,12 @@
+/*!
+ * jQuery JavaScript Library v3.8.0
+ * https://jquery.com/
+ *
+ * Copyright OpenJS Foundation and other contributors
+ * Released under the MIT license
+ * https://jquery.com/license/
+ *
+ * Date: 2026-11-17T15:47Z
+ */
+
+/*! Select2 4.2.0 | https://github.com/select2/select2/blob/master/LICENSE.md */

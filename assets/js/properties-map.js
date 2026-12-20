@@ -18,7 +18,7 @@ function escapeHtml(value) {
 function init() {
     const myMap = new ymaps.Map('map', {
         center: center,
-        zoom: zoom,
+        zoom: zoom
     });
 
     markers.forEach((marker) => {
@@ -27,17 +27,20 @@ function init() {
         const url = escapeHtml(marker.url);
         const label = escapeHtml(viewDetailsLabel);
 
-        const geoObject = new ymaps.GeoObject({
-            geometry: {
-                type: 'Point',
-                coordinates: [marker.lat, marker.lng],
+        const geoObject = new ymaps.GeoObject(
+            {
+                geometry: {
+                    type: 'Point',
+                    coordinates: [marker.lat, marker.lng]
+                },
+                properties: {
+                    hintContent: price,
+                    balloonContentHeader: price,
+                    balloonContentBody: `${category}<br><a href="${url}">${label}</a>`
+                }
             },
-            properties: {
-                hintContent: price,
-                balloonContentHeader: price,
-                balloonContentBody: `${category}<br><a href="${url}">${label}</a>`,
-            },
-        }, {preset: 'islands#blueHomeIcon'});
+            { preset: 'islands#blueHomeIcon' }
+        );
 
         myMap.geoObjects.add(geoObject);
     });
@@ -48,5 +51,5 @@ ymaps.ready(init);
 $map.css({
     width: '100%',
     height: '85vh',
-    'min-height': '400px',
+    'min-height': '400px'
 });
