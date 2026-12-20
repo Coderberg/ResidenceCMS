@@ -35,7 +35,7 @@ final class CurrencyControllerTest extends WebTestCase
         $this->assertSame(
             Response::HTTP_FOUND,
             $client->getResponse()->getStatusCode(),
-            $client->getResponse()->getContent()
+            (string) $client->getResponse()->getContent()
         );
         $currency = $this->getRepository($client, Currency::class)
             ->findOneBy([
@@ -69,7 +69,7 @@ final class CurrencyControllerTest extends WebTestCase
         $this->assertSame(
             Response::HTTP_FOUND,
             $client->getResponse()->getStatusCode(),
-            $client->getResponse()->getContent()
+            (string) $client->getResponse()->getContent()
         );
 
         $editedCurrency = $this->getRepository($client, Currency::class)
@@ -97,7 +97,7 @@ final class CurrencyControllerTest extends WebTestCase
         $this->assertSame(
             Response::HTTP_FOUND,
             $client->getResponse()->getStatusCode(),
-            $client->getResponse()->getContent()
+            (string) $client->getResponse()->getContent()
         );
 
         $this->assertNull($this->getRepository($client, Currency::class)->findOneBy([

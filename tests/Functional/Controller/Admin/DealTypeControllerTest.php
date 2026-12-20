@@ -36,7 +36,7 @@ final class DealTypeControllerTest extends WebTestCase
         $this->assertSame(
             Response::HTTP_FOUND,
             $client->getResponse()->getStatusCode(),
-            $client->getResponse()->getContent()
+            (string) $client->getResponse()->getContent()
         );
         $dealType = $this->getRepository($client, DealType::class)
             ->findOneBy([
@@ -70,7 +70,7 @@ final class DealTypeControllerTest extends WebTestCase
         $this->assertSame(
             Response::HTTP_FOUND,
             $client->getResponse()->getStatusCode(),
-            $client->getResponse()->getContent()
+            (string) $client->getResponse()->getContent()
         );
 
         $editedDealType = $this->getRepository($client, DealType::class)
@@ -98,7 +98,7 @@ final class DealTypeControllerTest extends WebTestCase
         $this->assertSame(
             Response::HTTP_FOUND,
             $client->getResponse()->getStatusCode(),
-            $client->getResponse()->getContent()
+            (string) $client->getResponse()->getContent()
         );
 
         $this->assertNull($this->getRepository($client, DealType::class)

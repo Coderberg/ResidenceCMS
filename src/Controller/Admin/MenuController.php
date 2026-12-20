@@ -10,6 +10,7 @@ use App\Form\Type\MenuType;
 use App\Repository\MenuRepository;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\SubmitButton;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -94,7 +95,7 @@ final class MenuController extends BaseController
         requirements: ['id' => Requirement::POSITIVE_INT],
         methods: ['GET', 'POST']
     )]
-    public function delete(Request $request, Menu $menu): Response
+    public function delete(Request $request, Menu $menu): RedirectResponse
     {
         if (!$this->isCsrfTokenValid('delete', $request->getPayload()->get('token'))) {
             return $this->redirectToRoute('admin_menu');

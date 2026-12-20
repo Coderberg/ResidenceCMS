@@ -29,7 +29,7 @@ final class UserTransformerTest extends KernelTestCase
     private function getDependencies(): array
     {
         self::bootKernel();
-        $container = static::getContainer();
+        $container = self::getContainer();
 
         return [
             $container->get(UserTransformer::class),

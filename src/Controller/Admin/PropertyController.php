@@ -10,6 +10,7 @@ use App\Form\Type\PropertyType;
 use App\Repository\FilterRepository;
 use App\Service\Admin\PropertyService;
 use App\Transformer\RequestToArrayTransformer;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -90,7 +91,7 @@ final class PropertyController extends BaseController
         methods: ['POST']
     )]
     #[IsGranted('ROLE_ADMIN')]
-    public function delete(Request $request, Property $property, PropertyService $service): Response
+    public function delete(Request $request, Property $property, PropertyService $service): RedirectResponse
     {
         if (!$this->isCsrfTokenValid('delete', $request->getPayload()->get('token'))) {
             return $this->redirectToRoute('admin_property');

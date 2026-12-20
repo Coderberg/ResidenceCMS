@@ -33,13 +33,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, TwoFact
      */
     final public const TOKEN_TTL = 43200;
 
-    /**
-     * @var string
-     */
     #[ORM\Column(type: Types::STRING, unique: true)]
     #[Assert\NotBlank]
     #[Assert\Length(min: 2, max: 50)]
-    private $username;
+    private ?string $username = null;
     #[ORM\Column(type: Types::STRING, unique: true)]
     #[Assert\Email]
     private ?string $email = null;

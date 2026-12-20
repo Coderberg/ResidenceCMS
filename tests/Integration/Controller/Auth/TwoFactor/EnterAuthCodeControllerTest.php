@@ -10,9 +10,17 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Twig\Environment;
+use Twig\Error\LoaderError;
+use Twig\Error\RuntimeError;
+use Twig\Error\SyntaxError;
 
 final class EnterAuthCodeControllerTest extends KernelTestCase
 {
+    /**
+     * @throws SyntaxError
+     * @throws RuntimeError
+     * @throws LoaderError
+     */
     public function testRenderFormReturnsTwigContent(): void
     {
         self::bootKernel();
@@ -32,13 +40,13 @@ final class EnterAuthCodeControllerTest extends KernelTestCase
 
         $controller = new EnterAuthCodeController(
             $twig,
-            static::getContainer()->get(SettingsRepository::class),
-            static::getContainer()->get('doctrine'),
+            self::getContainer()->get(SettingsRepository::class),
+            self::getContainer()->get('doctrine'),
         );
 
         $response = $controller->renderForm($request, []);
 
-        $this->assertSame(Response::HTTP_OK, $response->getStatusCode(), $response->getContent());
+        $this->assertSame(Response::HTTP_OK, $response->getStatusCode(), (string) $response->getContent());
         $this->assertStringContainsString('_auth_code', (string) $response->getContent());
         $this->assertStringContainsString('Google Authenticator', (string) $response->getContent());
     }
@@ -51,7 +59,7 @@ final class EnterAuthCodeControllerTest extends KernelTestCase
         $request->setLocale('en');
 
         /** @var EnterAuthCodeController $controller */
-        $controller = static::getContainer()->get(EnterAuthCodeController::class);
+        $controller = self::getContainer()->get(EnterAuthCodeController::class);
 
         $site = $controller->site($request);
 

@@ -26,7 +26,7 @@ final class DistrictControllerTest extends AbstractLocationControllerTest
         $this->assertSame(
             Response::HTTP_FOUND,
             $this->client->getResponse()->getStatusCode(),
-            $this->client->getResponse()->getContent()
+            (string) $this->client->getResponse()->getContent()
         );
         $district = $this->getRepository($this->client, District::class)->findOneBy([
             'slug' => self::SLUG,
@@ -38,7 +38,7 @@ final class DistrictControllerTest extends AbstractLocationControllerTest
     }
 
     /**
-     * This test changes the database contents by editing an District.
+     * This test changes the database contents by editing a District.
      */
     public function testAdminEditDistrict(): void
     {
@@ -57,7 +57,7 @@ final class DistrictControllerTest extends AbstractLocationControllerTest
         $this->assertSame(
             Response::HTTP_FOUND,
             $this->client->getResponse()->getStatusCode(),
-            $this->client->getResponse()->getContent()
+            (string) $this->client->getResponse()->getContent()
         );
 
         $editedDistrict = $this->getRepository($this->client, District::class)
@@ -84,7 +84,7 @@ final class DistrictControllerTest extends AbstractLocationControllerTest
         $this->assertSame(
             Response::HTTP_FOUND,
             $this->client->getResponse()->getStatusCode(),
-            $this->client->getResponse()->getContent()
+            (string) $this->client->getResponse()->getContent()
         );
 
         $this->assertNull($this->getRepository($this->client, District::class)

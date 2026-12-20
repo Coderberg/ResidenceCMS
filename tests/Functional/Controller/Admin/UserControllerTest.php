@@ -35,7 +35,7 @@ final class UserControllerTest extends WebTestCase
         $this->assertSame(
             Response::HTTP_FOUND,
             $client->getResponse()->getStatusCode(),
-            $client->getResponse()->getContent()
+            (string) $client->getResponse()->getContent()
         );
         $user = $this->getUser($client, 'test');
 
@@ -80,7 +80,7 @@ final class UserControllerTest extends WebTestCase
         $this->assertSame(
             Response::HTTP_FOUND,
             $client->getResponse()->getStatusCode(),
-            $client->getResponse()->getContent()
+            (string) $client->getResponse()->getContent()
         );
 
         $editedUser = $this->getRepository($client, User::class)->findOneBy([
@@ -115,7 +115,7 @@ final class UserControllerTest extends WebTestCase
         $this->assertSame(
             Response::HTTP_FOUND,
             $client->getResponse()->getStatusCode(),
-            $client->getResponse()->getContent()
+            (string) $client->getResponse()->getContent()
         );
 
         $this->assertNull($this->getUser($client, 'edited'));

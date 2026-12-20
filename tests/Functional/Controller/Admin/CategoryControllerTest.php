@@ -35,7 +35,7 @@ final class CategoryControllerTest extends WebTestCase
         $this->assertSame(
             Response::HTTP_FOUND,
             $client->getResponse()->getStatusCode(),
-            $client->getResponse()->getContent()
+            (string) $client->getResponse()->getContent()
         );
         $category = $this->getRepository($client, Category::class)
             ->findOneBy([
@@ -69,7 +69,7 @@ final class CategoryControllerTest extends WebTestCase
         $this->assertSame(
             Response::HTTP_FOUND,
             $client->getResponse()->getStatusCode(),
-            $client->getResponse()->getContent()
+            (string) $client->getResponse()->getContent()
         );
 
         $editedCategory = $this->getRepository($client, Category::class)
@@ -97,7 +97,7 @@ final class CategoryControllerTest extends WebTestCase
         $this->assertSame(
             Response::HTTP_FOUND,
             $client->getResponse()->getStatusCode(),
-            $client->getResponse()->getContent()
+            (string) $client->getResponse()->getContent()
         );
 
         $this->assertNull($this->getRepository($client, Category::class)

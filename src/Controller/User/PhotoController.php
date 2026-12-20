@@ -8,6 +8,7 @@ use App\Controller\BaseController;
 use App\Entity\Photo;
 use App\Entity\Property;
 use App\Service\FileUploader;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -42,7 +43,7 @@ final class PhotoController extends BaseController
         requirements: ['id' => Requirement::POSITIVE_INT],
         methods: ['POST']
     )]
-    public function delete(Request $request, Photo $photo, FileUploader $fileUploader): Response
+    public function delete(Request $request, Photo $photo, FileUploader $fileUploader): RedirectResponse
     {
         $property = $photo->getProperty();
 

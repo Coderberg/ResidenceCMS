@@ -38,7 +38,7 @@ final class MenuControllerTest extends WebTestCase
         $this->assertSame(
             Response::HTTP_FOUND,
             $client->getResponse()->getStatusCode(),
-            $client->getResponse()->getContent()
+            (string) $client->getResponse()->getContent()
         );
         $item = $this->getRepository($client, Menu::class)
             ->findOneBy([
@@ -74,7 +74,7 @@ final class MenuControllerTest extends WebTestCase
         $this->assertSame(
             Response::HTTP_FOUND,
             $client->getResponse()->getStatusCode(),
-            $client->getResponse()->getContent()
+            (string) $client->getResponse()->getContent()
         );
 
         $editedItem = $this->getRepository($client, Menu::class)
@@ -142,7 +142,7 @@ final class MenuControllerTest extends WebTestCase
         $this->assertSame(
             Response::HTTP_FOUND,
             $client->getResponse()->getStatusCode(),
-            $client->getResponse()->getContent()
+            (string) $client->getResponse()->getContent()
         );
 
         $this->assertNull($this->getRepository($client, Menu::class)->findOneBy([

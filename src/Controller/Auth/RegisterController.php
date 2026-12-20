@@ -17,6 +17,7 @@ use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Messenger\Exception\ExceptionInterface;
 use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Authentication\UserAuthenticatorInterface;
@@ -40,12 +41,16 @@ final class RegisterController extends BaseController implements AuthController
         $this->settings = $this->site($requestStack->getCurrentRequest());
     }
 
+    /**
+     * @throws ExceptionInterface
+     */
     #[Route('/register', name: 'register')]
     public function register(Request $request): ?Response
     {
         if ($this->security->isGranted('ROLE_USER')) {
             return $this->redirectToRoute('user_property');
-        } elseif ('1' !== $this->settings['anyone_can_register']) {
+        }
+        if ('1' !== $this->settings['anyone_can_register']) {
             $this->addFlash('danger', 'message.registration_suspended');
 
             return $this->redirectToRoute('property');

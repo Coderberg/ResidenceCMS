@@ -26,7 +26,7 @@ final class MetroControllerTest extends AbstractLocationControllerTest
         $this->assertSame(
             Response::HTTP_FOUND,
             $this->client->getResponse()->getStatusCode(),
-            $this->client->getResponse()->getContent()
+            (string) $this->client->getResponse()->getContent()
         );
         $station = $this->getRepository($this->client, Metro::class)->findOneBy([
             'slug' => self::SLUG,
@@ -54,7 +54,7 @@ final class MetroControllerTest extends AbstractLocationControllerTest
         ]);
 
         $this->client->submit($form);
-        $this->assertSame(Response::HTTP_FOUND, $this->client->getResponse()->getStatusCode(), $this->client->getResponse()->getContent());
+        $this->assertSame(Response::HTTP_FOUND, $this->client->getResponse()->getStatusCode(), (string) $this->client->getResponse()->getContent());
 
         $editedStation = $this->getRepository($this->client, Metro::class)
             ->findOneBy([
@@ -76,7 +76,7 @@ final class MetroControllerTest extends AbstractLocationControllerTest
 
         $crawler = $this->client->request(Request::METHOD_GET, '/en/admin/locations/metro');
         $this->client->submit($crawler->filter('#delete-metro-'.$station)->form());
-        $this->assertSame(Response::HTTP_FOUND, $this->client->getResponse()->getStatusCode(), $this->client->getResponse()->getContent());
+        $this->assertSame(Response::HTTP_FOUND, $this->client->getResponse()->getStatusCode(), (string) $this->client->getResponse()->getContent());
 
         $this->assertNull($this->getRepository($this->client, Metro::class)->findOneBy([
             'slug' => self::SLUG,

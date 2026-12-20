@@ -67,7 +67,7 @@
         "phpstan/phpstan-doctrine": "^2.0",
         "phpstan/phpstan-symfony": "^2.0",
         "phpunit/phpunit": "^9.6",
-        "rector/rector": "^2.0",
+        "rector/rector": "^2.9",
         "symfony/browser-kit": "^7.4",
         "symfony/css-selector": "^7.4",
         "symfony/debug-bundle": "^7.4",
@@ -115,9 +115,9 @@
     "scripts": {
         "php-cs-fixer": "php-cs-fixer fix",
         "lint": [
+            "rector process",
             "@php-cs-fixer",
-            "phpstan analyse --memory-limit=512M",
-            "rector process"
+            "phpstan analyse --memory-limit=512M"
         ],
         "auto-scripts": {
             "cache:clear": "symfony-cmd",

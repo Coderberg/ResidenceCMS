@@ -26,7 +26,7 @@ final class NeighborhoodControllerTest extends AbstractLocationControllerTest
         $this->assertSame(
             Response::HTTP_FOUND,
             $this->client->getResponse()->getStatusCode(),
-            $this->client->getResponse()->getContent()
+            (string) $this->client->getResponse()->getContent()
         );
         $neighborhood = $this->getRepository($this->client, Neighborhood::class)
             ->findOneBy([
@@ -39,7 +39,7 @@ final class NeighborhoodControllerTest extends AbstractLocationControllerTest
     }
 
     /**
-     * This test changes the database contents by editing an Neighborhood.
+     * This test changes the database contents by editing a Neighborhood.
      */
     public function testAdminEditNeighborhood(): void
     {
@@ -58,7 +58,7 @@ final class NeighborhoodControllerTest extends AbstractLocationControllerTest
         $this->assertSame(
             Response::HTTP_FOUND,
             $this->client->getResponse()->getStatusCode(),
-            $this->client->getResponse()->getContent()
+            (string) $this->client->getResponse()->getContent()
         );
 
         $editedNeighborhood = $this->getRepository($this->client, Neighborhood::class)
@@ -84,7 +84,7 @@ final class NeighborhoodControllerTest extends AbstractLocationControllerTest
         $this->assertSame(
             Response::HTTP_FOUND,
             $this->client->getResponse()->getStatusCode(),
-            $this->client->getResponse()->getContent()
+            (string) $this->client->getResponse()->getContent()
         );
 
         $this->assertNull($this->getRepository($this->client, Neighborhood::class)->findOneBy([

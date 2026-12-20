@@ -5,22 +5,15 @@ declare(strict_types=1);
 namespace App\Twig;
 
 use Symfony\Contracts\Translation\TranslatorInterface;
-use Twig\Extension\AbstractExtension;
-use Twig\TwigFilter;
+use Twig\Attribute\AsTwigFilter;
 
-final class AppExtension extends AbstractExtension
+final readonly class AppExtension
 {
-    public function __construct(private readonly TranslatorInterface $translator)
+    public function __construct(private TranslatorInterface $translator)
     {
     }
 
-    public function getFilters(): array
-    {
-        return [
-            new TwigFilter('page', $this->showPageNumber(...)),
-        ];
-    }
-
+    #[AsTwigFilter(name: 'page')]
     public function showPageNumber(int|string $number = 1): string
     {
         return ($number > 1) ? ' - '.$this->translator->trans('page').' '.$number : '';

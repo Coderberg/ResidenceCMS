@@ -39,11 +39,12 @@ final class ResetPasswordController extends BaseController implements AuthContro
     {
         /** @var ?User $user */
         $user = $repository->findOneBy(['confirmation_token' => $token]);
-
         if (!$user) {
             // Token not found.
             return new RedirectResponse($this->generateUrl('security_login'));
-        } elseif (!$user->isPasswordRequestNonExpired($user::TOKEN_TTL)) {
+        }
+
+        if (!$user->isPasswordRequestNonExpired($user::TOKEN_TTL)) {
             // Token has expired.
             $this->addFlash('danger', 'message.token_expired');
 

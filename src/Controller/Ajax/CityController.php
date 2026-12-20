@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace App\Controller\Ajax;
 
 use App\Entity\City;
+use App\Entity\District;
+use App\Entity\Metro;
+use App\Entity\Neighborhood;
 use App\Repository\DistrictRepository;
 use App\Repository\MetroRepository;
 use App\Repository\NeighborhoodRepository;
@@ -42,7 +45,7 @@ final class CityController extends AbstractController implements AjaxController
         City $city,
         DistrictRepository|MetroRepository|NeighborhoodRepository $repository,
     ): array {
-        return array_map(static fn ($entity) => [
+        return array_map(static fn (District|Metro|Neighborhood $entity): array => [
             'id' => $entity->getId(),
             'name' => $entity->getName(),
         ],

@@ -46,6 +46,10 @@ jobs:
         id: install
         run: vendor/bin/simple-phpunit install
 
+      - name: Rector
+        if: always() && steps.install.outcome == 'success'
+        run: vendor/bin/rector process --ansi
+
       - name: PHP-CS-Fixer
         if: always() && steps.install.outcome == 'success'
         run: vendor/bin/php-cs-fixer fix --diff --dry-run
@@ -53,10 +57,6 @@ jobs:
       - name: PHPStan
         if: always() && steps.install.outcome == 'success'
         run: vendor/bin/phpstan analyse --memory-limit=512M --ansi
-
-      - name: Rector
-        if: always() && steps.install.outcome == 'success'
-        run: vendor/bin/rector process --ansi
 
       - name: Lint YAML files
         if: always() && steps.install.outcome == 'success'

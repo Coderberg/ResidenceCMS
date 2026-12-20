@@ -24,7 +24,7 @@ final readonly class FileUploader
     private Filesystem $fileSystem;
 
     public function __construct(
-        #[Autowire('%images_directory%')]
+        #[Autowire(param: 'images_directory')]
         private string $targetDirectory,
     ) {
         $this->fileSystem = new Filesystem();

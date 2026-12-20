@@ -40,14 +40,14 @@ final class PageControllerTest extends WebTestCase
         $form = $crawler->selectButton('Submit')->form([
             'feedback[from_name]' => 'Tester',
             'feedback[from_email]' => 'test@test.com',
-            'feedback[message]' => 'Let\'s test it!',
+            'feedback[message]' => "Let's test it!",
         ]);
         $client->submit($form);
         $this->assertEmailCount(1);
         $this->assertSame(
             Response::HTTP_FOUND,
             $client->getResponse()->getStatusCode(),
-            $client->getResponse()->getContent()
+            (string) $client->getResponse()->getContent()
         );
     }
 }

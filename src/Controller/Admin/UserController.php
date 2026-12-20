@@ -12,6 +12,7 @@ use App\Service\Admin\UserService;
 use App\Utils\UserFormDataSelector;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\SubmitButton;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -92,7 +93,7 @@ final class UserController extends BaseController
     }
 
     /**
-     * Deletes an User entity.
+     * Deletes a User entity.
      */
     #[Route(
         path: '/user/{id}/delete',
@@ -101,7 +102,7 @@ final class UserController extends BaseController
         methods: ['POST']
     )]
     #[IsGranted('ROLE_ADMIN')]
-    public function delete(Request $request, User $user, UserService $service): Response
+    public function delete(Request $request, User $user, UserService $service): RedirectResponse
     {
         if (!$this->isCsrfTokenValid('delete', $request->getPayload()->get('token'))) {
             return $this->redirectToRoute('admin_user');
