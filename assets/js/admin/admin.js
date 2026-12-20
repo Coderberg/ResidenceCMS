@@ -1,6 +1,6 @@
 'use strict';
 
-import Cookies from 'js-cookie/src/js.cookie';
+import Cookies from 'js-cookie';
 import '../common/_delete_button';
 
 $(document).ready(() => {
@@ -23,9 +23,9 @@ $(document).ready(() => {
         e.preventDefault();
 
         if ($($body).is('.sidebar-toggled')) {
-            Cookies.set('sidebar-toggled', false);
+            Cookies.set('sidebar-toggled', 'false');
         } else {
-            Cookies.set('sidebar-toggled', true);
+            Cookies.set('sidebar-toggled', 'true');
         }
 
         $body.toggleClass('sidebar-toggled');

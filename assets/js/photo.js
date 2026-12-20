@@ -1,4 +1,5 @@
 import Dropzone from 'dropzone';
+import { escapeHtml } from './common/_escape_html';
 import 'jquery-ui-dist/jquery-ui.js';
 
 require('jquery-ui-touch-punch');
@@ -58,7 +59,9 @@ $(document).ready(function () {
                         window.location.reload();
                     })
                     .fail(function () {
-                        bootbox.alert('An error has occurred');
+                        bootbox.alert(
+                            escapeHtml('An error has occurred')
+                        );
                     });
             }
         });
