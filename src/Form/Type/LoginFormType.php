@@ -11,6 +11,9 @@ use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 
+/**
+ * @extends AbstractType<array<string, mixed>>
+ */
 final class LoginFormType extends AbstractType
 {
     public function __construct(private readonly AuthenticationUtils $helper)

@@ -59,6 +59,8 @@ final class PageRepository extends ServiceEntityRepository
     }
 
     /**
+     * @param Query<null, mixed> $query
+     *
      * @return PaginationInterface<int, Page>
      */
     private function createPaginator(Query $query, Request $request): PaginationInterface

@@ -14,6 +14,9 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\Length;
 use Symfony\Component\Validator\Constraints\Range;
 
+/**
+ * @extends AbstractType<array<string, mixed>>
+ */
 final class MainSettingsType extends AbstractType
 {
     private const CHOICES = [

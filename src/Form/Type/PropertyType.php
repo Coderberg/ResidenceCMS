@@ -34,6 +34,9 @@ use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
+/**
+ * @extends AbstractType<Property>
+ */
 final class PropertyType extends AbstractType
 {
     public function __construct(private readonly Security $security)
@@ -139,35 +142,28 @@ final class PropertyType extends AbstractType
             ->get('city')->addEventSubscriber(new UpdateMetroFieldSubscriber());
 
         if ($this->security->isGranted('ROLE_ADMIN')) {
-            $this->addFieldsForAdmin($builder);
+            $builder
+                ->add('priority_number', null, [
+                    'label' => 'label.priority_number',
+                    'required' => false,
+                ])
+                ->add('author', EntityType::class, [
+                    'class' => User::class,
+                    'choice_label' => 'profile.full_name',
+                    'label' => 'label.agent',
+                ])
+                ->add('state', ChoiceType::class, [
+                    'label' => 'label.moderation_status',
+                    'choices' => [
+                        'option.published' => 'published',
+                        'option.private' => 'private',
+                        'option.pending' => 'pending',
+                        'option.rejected' => 'rejected',
+                    ],
+                ]);
+
+            $builder->addEventSubscriber(new AddAgentFieldSubscriber($this->security));
         }
-    }
-
-    private function addFieldsForAdmin(FormBuilderInterface $builder): FormBuilderInterface
-    {
-        $builder
-            ->add('priority_number', null, [
-                'label' => 'label.priority_number',
-                'required' => false,
-            ])
-            ->add('author', EntityType::class, [
-                'class' => User::class,
-                'choice_label' => 'profile.full_name',
-                'label' => 'label.agent',
-            ])
-            ->add('state', ChoiceType::class, [
-                'label' => 'label.moderation_status',
-                'choices' => [
-                    'option.published' => 'published',
-                    'option.private' => 'private',
-                    'option.pending' => 'pending',
-                    'option.rejected' => 'rejected',
-                ],
-            ]);
-
-        $builder->addEventSubscriber(new AddAgentFieldSubscriber($this->security));
-
-        return $builder;
     }
 
     /**

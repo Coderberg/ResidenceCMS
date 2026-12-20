@@ -64,6 +64,8 @@ class PropertyRepository extends ServiceEntityRepository
     }
 
     /**
+     * @param Query<null, mixed> $query
+     *
      * @return PaginationInterface<int, Property>
      */
     protected function createPaginator(Query $query, int $page): PaginationInterface
