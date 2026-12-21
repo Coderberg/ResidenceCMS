@@ -28,7 +28,7 @@ final class DefaultControllerTest extends WebTestCase
         $client = self::createClient();
         $client->request(Request::METHOD_GET, $url);
         $response = $client->getResponse();
-        $this->assertSame(Response::HTTP_FOUND, $response->getStatusCode(), $response->getContent());
+        $this->assertSame(Response::HTTP_FOUND, $response->getStatusCode(), (string) $response->getContent());
         $this->assertSame(
             'http://localhost/en/login',
             $response->getTargetUrl(),
@@ -45,7 +45,7 @@ final class DefaultControllerTest extends WebTestCase
         $crawler = $client->request(Request::METHOD_GET, '/');
         $link = $crawler->filter(\sprintf('a[href="%s"]', $url))->link();
         $urlFound = $link->getUri();
-        if (false === mb_strpos($url, 'https://')) {
+        if (!str_contains($url, 'https://')) {
             $this->assertSame('http://localhost'.$url, $urlFound);
         } else {
             $this->assertSame($url, $urlFound);

@@ -9,6 +9,7 @@ use App\Tests\Helper\WebTestHelper;
 use Coderberg\GoogleAuthenticator;
 use Facebook\WebDriver\Exception\NoSuchElementException;
 use Facebook\WebDriver\Exception\TimeoutException;
+use Facebook\WebDriver\WebDriverBy;
 use Symfony\Component\Panther\Client;
 use Symfony\Component\Panther\DomCrawler\Crawler;
 use Symfony\Component\Panther\PantherTestCase;
@@ -23,6 +24,25 @@ final class GoogleAuthenticatorTest extends PantherTestCase
     private const HOMEPAGE_TITLE = 'Popular Listing';
 
     private static string $secret = 'initial';
+
+    /**
+     * @throws NoSuchElementException
+     * @throws TimeoutException
+     */
+    public function testEnableAuthenticatorWithoutCodeMarksFieldInvalid(): void
+    {
+        $client = self::createPantherClient();
+        $this->readSecret($client);
+
+        $client->findElement(WebDriverBy::cssSelector('#enable2fa'))->click();
+        $client->wait()->until(static fn (): bool => (bool) $client->executeScript(
+            'return document.querySelector("#authentication_code").classList.contains("is-invalid");'
+        ));
+
+        $this->assertSelectorExists('#authentication_code.is-invalid');
+        $this->logout($client);
+        $this->assertSelectorTextContains('.h3', self::HOMEPAGE_TITLE);
+    }
 
     /**
      * @throws NoSuchElementException

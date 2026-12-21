@@ -22,7 +22,7 @@
 ###> symfony/webpack-encore-bundle ###
 /node_modules/
 npm-debug.log
-yarn-error.log
+bun-debug.log
 ###< symfony/webpack-encore-bundle ###
 
 ###> friendsofphp/php-cs-fixer ###

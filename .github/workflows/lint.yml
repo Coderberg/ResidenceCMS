@@ -46,6 +46,10 @@ jobs:
         id: install
         run: vendor/bin/simple-phpunit install
 
+      - name: Rector
+        if: always() && steps.install.outcome == 'success'
+        run: vendor/bin/rector process --ansi
+
       - name: PHP-CS-Fixer
         if: always() && steps.install.outcome == 'success'
         run: vendor/bin/php-cs-fixer fix --diff --dry-run
@@ -53,10 +57,6 @@ jobs:
       - name: PHPStan
         if: always() && steps.install.outcome == 'success'
         run: vendor/bin/phpstan analyse --memory-limit=512M --ansi
-
-      - name: Rector
-        if: always() && steps.install.outcome == 'success'
-        run: vendor/bin/rector process --ansi
 
       - name: Lint YAML files
         if: always() && steps.install.outcome == 'success'
@@ -85,3 +85,19 @@ jobs:
       - name: Check if any dependencies are compromised
         if: always() && steps.install.outcome == 'success'
         run: composer audit --abandoned=report --ansi
+
+  javascript:
+    name: JavaScript
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Checkout code"
+        uses: actions/checkout@v4
+
+      - name: "Install Bun"
+        uses: oven-sh/setup-bun@v2
+
+      - name: "Install JS dependencies"
+        run: bun ci
+
+      - name: "Lint JavaScript"
+        run: bun run lint

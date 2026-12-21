@@ -659,6 +659,10 @@
                 <source>label.confirm_password</source>
                 <target>Потвърди нова парола</target>
             </trans-unit>
+            <trans-unit id="help.password_keep_current">
+                <source>help.password_keep_current</source>
+                <target>Оставете празно, за да запазите текущата парола.</target>
+            </trans-unit>
             <trans-unit id="label.name">
                 <source>label.name</source>
                 <target>Име</target>
@@ -1068,6 +1072,158 @@
                     За да възстановите паролата си, моля посетете %confirmationUrl%
                     С най-добри пожелания, Екипът.
                 </target>
+            </trans-unit>
+
+            <trans-unit id="2fa.buttons.authenticate">
+                <source>2fa.buttons.authenticate</source>
+                <target>Потвърди</target>
+            </trans-unit>
+            <trans-unit id="2fa.buttons.disable">
+                <source>2fa.buttons.disable</source>
+                <target>Изключи</target>
+            </trans-unit>
+            <trans-unit id="2fa.buttons.enable">
+                <source>2fa.buttons.enable</source>
+                <target>Включи двуфакторна автентикация</target>
+            </trans-unit>
+            <trans-unit id="2fa.errors.cannot_disable_ga">
+                <source>2fa.errors.cannot_disable_ga</source>
+                <target>Google Authenticator не може да бъде изключен</target>
+            </trans-unit>
+            <trans-unit id="2fa.errors.cannot_enable_ga">
+                <source>2fa.errors.cannot_enable_ga</source>
+                <target>Google Authenticator не може да бъде включен</target>
+            </trans-unit>
+            <trans-unit id="2fa.errors.incorrect_ga_code">
+                <source>2fa.errors.incorrect_ga_code</source>
+                <target>Кодът от Google Authenticator е грешен или е изтекъл</target>
+            </trans-unit>
+            <trans-unit id="2fa.errors.secret_is_already_set">
+                <source>2fa.errors.secret_is_already_set</source>
+                <target>Тайният ключ вече е зададен</target>
+            </trans-unit>
+            <trans-unit id="2fa.google_authenticator_code">
+                <source>2fa.google_authenticator_code</source>
+                <target>Код от Google Authenticator</target>
+            </trans-unit>
+            <trans-unit id="2fa.google_authenticator_code_label">
+                <source>2fa.google_authenticator_code_label</source>
+                <target>Въведете 6-цифрения код от Google Authenticator</target>
+            </trans-unit>
+            <trans-unit id="2fa.messages.active">
+                <source>2fa.messages.active</source>
+                <target>Двуфакторната автентикация е активна.</target>
+            </trans-unit>
+            <trans-unit id="2fa.messages.disabled">
+                <source>2fa.messages.disabled</source>
+                <target>Двуфакторната автентикация е изключена успешно</target>
+            </trans-unit>
+            <trans-unit id="2fa.messages.enabled">
+                <source>2fa.messages.enabled</source>
+                <target>Двуфакторната автентикация е включена успешно</target>
+            </trans-unit>
+            <trans-unit id="2fa.messages.scan">
+                <source>2fa.messages.scan</source>
+                <target>Първо сканирайте QR кода или въведете частния ключ в приложението, след което въведете кода за потвърждение от Google Authenticator в полето по-долу.</target>
+            </trans-unit>
+            <trans-unit id="action.cancel">
+                <source>action.cancel</source>
+                <target>Отказ</target>
+            </trans-unit>
+            <trans-unit id="action.register">
+                <source>action.register</source>
+                <target>Създай акаунт</target>
+            </trans-unit>
+            <trans-unit id="confirmation.email.message">
+                <source>confirmation.email.message</source>
+                <target>
+                    Здравейте!
+                    Моля, потвърдете имейл адреса си, като натиснете следната връзка:
+                    %signedUrl%
+
+                    Ако не можете да отворите връзката, копирайте и поставете URL адреса в браузъра.
+
+                    Тази връзка ще изтече след %expiresAt%.
+
+                    Ако не сте създавали акаунт, не е нужно да правите нищо повече.
+                    Поздрави!
+                </target>
+            </trans-unit>
+            <trans-unit id="confirmation.email.resend">
+                <source>confirmation.email.resend</source>
+                <target>Изпрати отново връзката за потвърждение</target>
+            </trans-unit>
+            <trans-unit id="confirmation.email.subject">
+                <source>confirmation.email.subject</source>
+                <target>Моля, потвърдете имейла си</target>
+            </trans-unit>
+            <trans-unit id="confirmation.email.success">
+                <source>confirmation.email.success</source>
+                <target>Писмото за потвърждение е изпратено до</target>
+            </trans-unit>
+            <trans-unit id="label.agree">
+                <source>label.agree</source>
+                <target>Съгласявам се с условията.</target>
+            </trans-unit>
+            <trans-unit id="label.email_verified">
+                <source>label.email_verified</source>
+                <target>Email потвърден</target>
+            </trans-unit>
+            <trans-unit id="label.settings.allow_html">
+                <source>label.settings.allow_html</source>
+                <target>Разреши на потребителите да използват HTML</target>
+            </trans-unit>
+            <trans-unit id="label.settings.anyone_can_register">
+                <source>label.settings.anyone_can_register</source>
+                <target>Всеки може да се регистрира</target>
+            </trans-unit>
+            <trans-unit id="label.settings.show_bottom_bar">
+                <source>label.settings.show_bottom_bar</source>
+                <target>Показване на долната лента</target>
+            </trans-unit>
+            <trans-unit id="label.settings.show_language_selector">
+                <source>label.settings.show_language_selector</source>
+                <target>Показване на избор на език</target>
+            </trans-unit>
+            <trans-unit id="menu.google_auth">
+                <source>menu.google_auth</source>
+                <target>Настрой Google Authenticator</target>
+            </trans-unit>
+            <trans-unit id="menu.security">
+                <source>menu.security</source>
+                <target>Сигурност</target>
+            </trans-unit>
+            <trans-unit id="message.confirm_email">
+                <source>message.confirm_email</source>
+                <target>
+                    За да използвате акаунта си, трябва да потвърдите имейл адреса си.
+                    Проверете пощата си и намерете писмото за потвърждение.
+                    Следвайте стъпките в писмото, за да потвърдите имейл адреса си.
+                </target>
+            </trans-unit>
+            <trans-unit id="message.email_verified">
+                <source>message.email_verified</source>
+                <target>Вашият имейл адрес е потвърден.</target>
+            </trans-unit>
+            <trans-unit id="message.registration_suspended">
+                <source>message.registration_suspended</source>
+                <target>Регистрацията на нови потребители е временно спряна.</target>
+            </trans-unit>
+            <trans-unit id="title.register">
+                <source>title.register</source>
+                <target>Регистрация</target>
+            </trans-unit>
+            <trans-unit id="title.security">
+                <source>title.security</source>
+                <target>Сигурност</target>
+            </trans-unit>
+            <trans-unit id="widget.call">
+                <source>widget.call</source>
+                <target>Обадете ни се</target>
+            </trans-unit>
+            <trans-unit id="widget.email_us">
+                <source>widget.email_us</source>
+                <target>Пишете ни</target>
             </trans-unit>
         </body>
     </file>

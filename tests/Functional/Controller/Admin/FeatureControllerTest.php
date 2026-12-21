@@ -34,7 +34,7 @@ final class FeatureControllerTest extends WebTestCase
         $this->assertSame(
             Response::HTTP_FOUND,
             $client->getResponse()->getStatusCode(),
-            $client->getResponse()->getContent()
+            (string) $client->getResponse()->getContent()
         );
         $feature = $this->getRepository($client, Feature::class)->findOneBy([
             'name' => self::FEATURE,
@@ -66,7 +66,7 @@ final class FeatureControllerTest extends WebTestCase
         $this->assertSame(
             Response::HTTP_FOUND,
             $client->getResponse()->getStatusCode(),
-            $client->getResponse()->getContent()
+            (string) $client->getResponse()->getContent()
         );
 
         $editedFeature = $this->getRepository($client, Feature::class)->findOneBy([
@@ -92,7 +92,7 @@ final class FeatureControllerTest extends WebTestCase
         $this->assertSame(
             Response::HTTP_FOUND,
             $client->getResponse()->getStatusCode(),
-            $client->getResponse()->getContent()
+            (string) $client->getResponse()->getContent()
         );
 
         $this->assertNull($this->getRepository($client, Feature::class)->findOneBy([

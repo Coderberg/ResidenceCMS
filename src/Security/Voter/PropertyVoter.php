@@ -54,7 +54,9 @@ final class PropertyVoter extends Voter
         // if the user is anonymous, do not grant access
         if (!$user instanceof UserInterface) {
             return false;
-        } elseif ($this->security->isGranted('ROLE_ADMIN')) {
+        }
+        // if the user is anonymous, do not grant access
+        if ($this->security->isGranted('ROLE_ADMIN')) {
             return true;
         }
 

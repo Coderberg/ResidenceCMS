@@ -9,6 +9,7 @@ use App\Tests\Helper\WebTestHelper;
 use Doctrine\Persistence\ObjectManager;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Symfony\Component\HttpFoundation\Request;
 use SymfonyCasts\Bundle\VerifyEmail\VerifyEmailHelper;
 use SymfonyCasts\Bundle\VerifyEmail\VerifyEmailHelperInterface;
 
@@ -22,7 +23,8 @@ final class VerificationControllerTest extends WebTestCase
 
     protected function setUp(): void
     {
-        $this->client = $client = $this->authAsUser($this);
+        $this->client = $this->authAsUser($this);
+        $client = $this->client;
         $this->entityManager = $client->getContainer()
             ->get('doctrine')
             ->getManager();
@@ -40,7 +42,7 @@ final class VerificationControllerTest extends WebTestCase
         $this->entityManager->flush();
 
         // Use incorrect link
-        $this->client->request(\Symfony\Component\HttpFoundation\Request::METHOD_GET, '/en/email/verify');
+        $this->client->request(Request::METHOD_GET, '/en/email/verify');
         $this->assertResponseRedirects('/en/user/property');
         $this->client->followRedirect();
 
@@ -50,12 +52,12 @@ final class VerificationControllerTest extends WebTestCase
         $this->assertFalse($user->isVerified());
 
         // Make sure an unverified user cannot add new properties
-        $this->client->request(\Symfony\Component\HttpFoundation\Request::METHOD_GET, '/en/user/property/new');
+        $this->client->request(Request::METHOD_GET, '/en/user/property/new');
         $this->assertResponseRedirects('/en/user/property');
 
         // Generate link
         $url = $this->generateEmailConfirmationLink($user);
-        $this->client->request(\Symfony\Component\HttpFoundation\Request::METHOD_GET, $url);
+        $this->client->request(Request::METHOD_GET, $url);
         $this->client->followRedirect();
 
         // Make sure the user is verified

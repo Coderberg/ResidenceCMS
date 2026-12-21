@@ -8,6 +8,7 @@ use App\Tests\Helper\PantherTestHelper;
 use App\Tests\Helper\WebTestHelper;
 use Facebook\WebDriver\Exception\NoSuchElementException;
 use Facebook\WebDriver\Exception\TimeoutException;
+use Facebook\WebDriver\WebDriverBy;
 use Symfony\Component\Panther\PantherTestCase;
 
 final class PasswordChangeTest extends PantherTestCase
@@ -16,6 +17,49 @@ final class PasswordChangeTest extends PantherTestCase
     use WebTestHelper;
 
     private const TEMP_PASSWORD = '123changePassword';
+
+    /**
+     * @throws NoSuchElementException
+     * @throws TimeoutException
+     */
+    public function testPasswordValidationDisablesSubmitUntilRulesPass(): void
+    {
+        $client = self::createPantherClient();
+        $this->login($client, 'user', 'user');
+        $client->request('GET', '/en/user/security');
+        $client->waitFor('[data-target="#changePassword"]');
+
+        $client->findElement(WebDriverBy::cssSelector('[data-target="#changePassword"]'))->click();
+        $client->waitForVisibility('#passwordForm');
+
+        $this->typeInto($client, '#password1', 'short');
+        $this->assertFalse($client->findElement(WebDriverBy::cssSelector('#password2'))->isEnabled());
+        $this->assertFalse($client->findElement(WebDriverBy::cssSelector('#savePassword'))->isEnabled());
+        $this->assertSelectorExists('[id="10char"].fa-times');
+
+        $this->typeInto($client, '#password1', self::TEMP_PASSWORD);
+        $client->waitForEnabled('#password2');
+        $this->assertSelectorExists('[id="10char"].fa-check');
+        $this->assertSelectorExists('#uppercase.fa-check');
+        $this->assertSelectorExists('#lowercase.fa-check');
+        $this->assertSelectorExists('#numbers.fa-check');
+        $this->assertFalse($client->findElement(WebDriverBy::cssSelector('#savePassword'))->isEnabled());
+
+        $this->typeInto($client, '#password2', 'does-not-match');
+        $this->assertSelectorExists('#match.fa-times');
+        $this->assertFalse($client->findElement(WebDriverBy::cssSelector('#savePassword'))->isEnabled());
+
+        $this->typeInto($client, '#password2', self::TEMP_PASSWORD);
+        $client->waitForEnabled('#savePassword');
+        $this->assertSelectorExists('#match.fa-check');
+
+        $client->findElement(WebDriverBy::cssSelector('#changePassword .close'))->click();
+        $client->waitForInvisibility('#passwordForm');
+        $client->findElement(WebDriverBy::cssSelector('[data-target="#changePassword"]'))->click();
+        $client->waitForVisibility('#passwordForm');
+        $this->assertSame('', $client->findElement(WebDriverBy::cssSelector('#password1'))->getAttribute('value'));
+        $this->assertFalse($client->findElement(WebDriverBy::cssSelector('#savePassword'))->isEnabled());
+    }
 
     /**
      * @throws NoSuchElementException

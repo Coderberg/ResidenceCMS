@@ -24,7 +24,8 @@ final class ResendVerificationControllerTest extends WebTestCase
 
     protected function setUp(): void
     {
-        $this->client = $client = $this->authAsUser($this);
+        $this->client = $this->authAsUser($this);
+        $client = $this->client;
         $this->entityManager = $client->getContainer()
             ->get('doctrine')
             ->getManager();

@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="nl" datatype="plaintext" original="file.ext">
+        <body>
+            <trans-unit id="password.mismatch">
+                <source>password.mismatch</source>
+                <target>De ingevoerde wachtwoorden komen niet overeen.</target>
+            </trans-unit>
+            <trans-unit id="agree_terms">
+                <source>agree_terms</source>
+                <target>U moet akkoord gaan met onze voorwaarden.</target>
+            </trans-unit>
+            <trans-unit id="user_not_found">
+                <source>user_not_found</source>
+                <target>We kunnen geen gebruiker vinden met dit e-mailadres.</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

@@ -9,11 +9,11 @@ use App\Controller\Auth\AuthController;
 use App\Middleware\ThrottleRequests;
 use App\Middleware\VerifyCsrfToken;
 use Scheb\TwoFactorBundle\Controller\FormController;
-use Symfony\Component\EventDispatcher\EventSubscriberInterface;
+use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpKernel\Event\ControllerEvent;
 use Symfony\Component\HttpKernel\KernelEvents;
 
-final readonly class ControllerSubscriber implements EventSubscriberInterface
+final readonly class ControllerSubscriber
 {
     public function __construct(
         private VerifyCsrfToken $verifyCsrfToken,
@@ -21,6 +21,7 @@ final readonly class ControllerSubscriber implements EventSubscriberInterface
     ) {
     }
 
+    #[AsEventListener(event: KernelEvents::CONTROLLER)]
     public function onKernelController(ControllerEvent $event): void
     {
         $controller = $event->getController();
@@ -33,12 +34,5 @@ final readonly class ControllerSubscriber implements EventSubscriberInterface
         } elseif ($controller instanceof AuthController || $controller instanceof FormController) {
             $this->throttleRequests->handle($event->getRequest());
         }
-    }
-
-    public static function getSubscribedEvents(): array
-    {
-        return [
-            KernelEvents::CONTROLLER => 'onKernelController',
-        ];
     }
 }

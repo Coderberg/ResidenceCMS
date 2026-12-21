@@ -543,6 +543,666 @@
                 <source>action.submit</source>
                 <target>Verstuur</target>
             </trans-unit>
+
+            <trans-unit id="2fa.buttons.authenticate" resname="2fa.buttons.authenticate">
+                <source>2fa.buttons.authenticate</source>
+                <target>Verifiëren</target>
+            </trans-unit>
+            <trans-unit id="2fa.buttons.disable" resname="2fa.buttons.disable">
+                <source>2fa.buttons.disable</source>
+                <target>Uitschakelen</target>
+            </trans-unit>
+            <trans-unit id="2fa.buttons.enable" resname="2fa.buttons.enable">
+                <source>2fa.buttons.enable</source>
+                <target>Tweestapsverificatie inschakelen</target>
+            </trans-unit>
+            <trans-unit id="2fa.errors.cannot_disable_ga" resname="2fa.errors.cannot_disable_ga">
+                <source>2fa.errors.cannot_disable_ga</source>
+                <target>Google Authenticator kan niet worden uitgeschakeld</target>
+            </trans-unit>
+            <trans-unit id="2fa.errors.cannot_enable_ga" resname="2fa.errors.cannot_enable_ga">
+                <source>2fa.errors.cannot_enable_ga</source>
+                <target>Google Authenticator kan niet worden ingeschakeld</target>
+            </trans-unit>
+            <trans-unit id="2fa.errors.incorrect_ga_code" resname="2fa.errors.incorrect_ga_code">
+                <source>2fa.errors.incorrect_ga_code</source>
+                <target>De Google Authenticator-code is onjuist of verlopen</target>
+            </trans-unit>
+            <trans-unit id="2fa.errors.secret_is_already_set" resname="2fa.errors.secret_is_already_set">
+                <source>2fa.errors.secret_is_already_set</source>
+                <target>De geheime sleutel is al ingesteld</target>
+            </trans-unit>
+            <trans-unit id="2fa.google_authenticator_code" resname="2fa.google_authenticator_code">
+                <source>2fa.google_authenticator_code</source>
+                <target>Google Authenticator-code</target>
+            </trans-unit>
+            <trans-unit id="2fa.google_authenticator_code_label" resname="2fa.google_authenticator_code_label">
+                <source>2fa.google_authenticator_code_label</source>
+                <target>Voer de 6-cijferige code uit Google Authenticator in</target>
+            </trans-unit>
+            <trans-unit id="2fa.messages.active" resname="2fa.messages.active">
+                <source>2fa.messages.active</source>
+                <target>Tweestapsverificatie is actief.</target>
+            </trans-unit>
+            <trans-unit id="2fa.messages.disabled" resname="2fa.messages.disabled">
+                <source>2fa.messages.disabled</source>
+                <target>Tweestapsverificatie is uitgeschakeld</target>
+            </trans-unit>
+            <trans-unit id="2fa.messages.enabled" resname="2fa.messages.enabled">
+                <source>2fa.messages.enabled</source>
+                <target>Tweestapsverificatie is ingeschakeld</target>
+            </trans-unit>
+            <trans-unit id="2fa.messages.scan" resname="2fa.messages.scan">
+                <source>2fa.messages.scan</source>
+                <target>Scan eerst de QR-code of voer de privésleutel in de app in, en voer daarna de verificatiecode uit de Google Authenticator-app in het veld hieronder in.</target>
+            </trans-unit>
+            <trans-unit id="action.cancel" resname="action.cancel">
+                <source>action.cancel</source>
+                <target>Annuleren</target>
+            </trans-unit>
+            <trans-unit id="action.continue" resname="action.continue">
+                <source>action.continue</source>
+                <target>Doorgaan</target>
+            </trans-unit>
+            <trans-unit id="action.finish_editing" resname="action.finish_editing">
+                <source>action.finish_editing</source>
+                <target>Bewerken afronden</target>
+            </trans-unit>
+            <trans-unit id="action.forgot_password" resname="action.forgot_password">
+                <source>action.forgot_password</source>
+                <target>Wachtwoord vergeten?</target>
+            </trans-unit>
+            <trans-unit id="action.publish" resname="action.publish">
+                <source>action.publish</source>
+                <target>Publiceren</target>
+            </trans-unit>
+            <trans-unit id="action.register" resname="action.register">
+                <source>action.register</source>
+                <target>Account aanmaken</target>
+            </trans-unit>
+            <trans-unit id="action.reorder_photos" resname="action.reorder_photos">
+                <source>action.reorder_photos</source>
+                <target>Foto's herschikken</target>
+            </trans-unit>
+            <trans-unit id="action.save_reordering" resname="action.save_reordering">
+                <source>action.save_reordering</source>
+                <target>Volgorde opslaan</target>
+            </trans-unit>
+            <trans-unit id="action.send_reset_link" resname="action.send_reset_link">
+                <source>action.send_reset_link</source>
+                <target>Link voor wachtwoordherstel versturen</target>
+            </trans-unit>
+            <trans-unit id="action.unpublish" resname="action.unpublish">
+                <source>action.unpublish</source>
+                <target>Publicatie intrekken</target>
+            </trans-unit>
+            <trans-unit id="click_save_reordering" resname="click_save_reordering">
+                <source>click_save_reordering</source>
+                <target>Klik op 'Volgorde opslaan' als u klaar bent.</target>
+            </trans-unit>
+            <trans-unit id="confirmation.email.message" resname="confirmation.email.message">
+                <source>confirmation.email.message</source>
+                <target>
+                    Hallo!
+                    Bevestig uw e-mailadres door op de volgende link te klikken:
+                    %signedUrl%
+
+                    Als de link niet werkt, kopieer en plak de URL in uw webbrowser.
+
+                    Deze link verloopt over %expiresAt%.
+
+                    Als u geen account hebt aangemaakt, hoeft u verder niets te doen.
+                    Met vriendelijke groet!
+                </target>
+            </trans-unit>
+            <trans-unit id="confirmation.email.resend" resname="confirmation.email.resend">
+                <source>confirmation.email.resend</source>
+                <target>Verificatielink opnieuw versturen</target>
+            </trans-unit>
+            <trans-unit id="confirmation.email.subject" resname="confirmation.email.subject">
+                <source>confirmation.email.subject</source>
+                <target>Bevestig uw e-mailadres</target>
+            </trans-unit>
+            <trans-unit id="confirmation.email.success" resname="confirmation.email.success">
+                <source>confirmation.email.success</source>
+                <target>Verificatie-e-mail is verzonden naar</target>
+            </trans-unit>
+            <trans-unit id="drag_photos" resname="drag_photos">
+                <source>drag_photos</source>
+                <target>Sleep foto's om ze te herschikken</target>
+            </trans-unit>
+            <trans-unit id="label.add_contact_form" resname="label.add_contact_form">
+                <source>label.add_contact_form</source>
+                <target>Contactformulier toevoegen</target>
+            </trans-unit>
+            <trans-unit id="label.address" resname="label.address">
+                <source>label.address</source>
+                <target>Adres</target>
+            </trans-unit>
+            <trans-unit id="label.agent" resname="label.agent">
+                <source>label.agent</source>
+                <target>Makelaar</target>
+            </trans-unit>
+            <trans-unit id="label.agree" resname="label.agree">
+                <source>label.agree</source>
+                <target>Ik ga akkoord met de voorwaarden.</target>
+            </trans-unit>
+            <trans-unit id="label.available_now" resname="label.available_now">
+                <source>label.available_now</source>
+                <target>Nu beschikbaar</target>
+            </trans-unit>
+            <trans-unit id="label.bathrooms_number" resname="label.bathrooms_number">
+                <source>label.bathrooms_number</source>
+                <target>Aantal badkamers</target>
+            </trans-unit>
+            <trans-unit id="label.category" resname="label.category">
+                <source>label.category</source>
+                <target>Categorie</target>
+            </trans-unit>
+            <trans-unit id="label.city" resname="label.city">
+                <source>label.city</source>
+                <target>Plaats</target>
+            </trans-unit>
+            <trans-unit id="label.code" resname="label.code">
+                <source>label.code</source>
+                <target>Code</target>
+            </trans-unit>
+            <trans-unit id="label.confirm_password" resname="label.confirm_password">
+                <source>label.confirm_password</source>
+                <target>Bevestig nieuw wachtwoord</target>
+            </trans-unit>
+            <trans-unit id="label.contact_email_address" resname="label.contact_email_address">
+                <source>label.contact_email_address</source>
+                <target>Contact-e-mailadres</target>
+            </trans-unit>
+            <trans-unit id="label.content" resname="label.content">
+                <source>label.content</source>
+                <target>Inhoud</target>
+            </trans-unit>
+            <trans-unit id="label.currency_title" resname="label.currency_title">
+                <source>label.currency_title</source>
+                <target>Valutanaam</target>
+            </trans-unit>
+            <trans-unit id="label.custom_icon" resname="label.custom_icon">
+                <source>label.custom_icon</source>
+                <target>Eigen pictogram (optioneel)</target>
+            </trans-unit>
+            <trans-unit id="label.deal_type" resname="label.deal_type">
+                <source>label.deal_type</source>
+                <target>Aanbiedingsvorm</target>
+            </trans-unit>
+            <trans-unit id="label.description" resname="label.description">
+                <source>label.description</source>
+                <target>Beschrijving</target>
+            </trans-unit>
+            <trans-unit id="label.district" resname="label.district">
+                <source>label.district</source>
+                <target>Wijk</target>
+            </trans-unit>
+            <trans-unit id="label.district_name" resname="label.district_name">
+                <source>label.district_name</source>
+                <target>Wijknaam</target>
+            </trans-unit>
+            <trans-unit id="label.email" resname="label.email">
+                <source>label.email</source>
+                <target>E-mail</target>
+            </trans-unit>
+            <trans-unit id="label.email_verified" resname="label.email_verified">
+                <source>label.email_verified</source>
+                <target>E-mail bevestigd</target>
+            </trans-unit>
+            <trans-unit id="label.feature" resname="label.feature">
+                <source>label.feature</source>
+                <target>Kenmerknaam</target>
+            </trans-unit>
+            <trans-unit id="label.features" resname="label.features">
+                <source>label.features</source>
+                <target>Kenmerken</target>
+            </trans-unit>
+            <trans-unit id="label.full_name" resname="label.full_name">
+                <source>label.full_name</source>
+                <target>Volledige naam</target>
+            </trans-unit>
+            <trans-unit id="label.latitude" resname="label.latitude">
+                <source>label.latitude</source>
+                <target>Breedtegraad</target>
+            </trans-unit>
+            <trans-unit id="label.link_text" resname="label.link_text">
+                <source>label.link_text</source>
+                <target>Linktekst</target>
+            </trans-unit>
+            <trans-unit id="label.locale" resname="label.locale">
+                <source>label.locale</source>
+                <target>Taal</target>
+            </trans-unit>
+            <trans-unit id="label.longitude" resname="label.longitude">
+                <source>label.longitude</source>
+                <target>Lengtegraad</target>
+            </trans-unit>
+            <trans-unit id="label.max_guests" resname="label.max_guests">
+                <source>label.max_guests</source>
+                <target>Max. gasten</target>
+            </trans-unit>
+            <trans-unit id="label.message" resname="label.message">
+                <source>label.message</source>
+                <target>Bericht</target>
+            </trans-unit>
+            <trans-unit id="label.meta_description" resname="label.meta_description">
+                <source>label.meta_description</source>
+                <target>Metabeschrijving</target>
+            </trans-unit>
+            <trans-unit id="label.meta_title" resname="label.meta_title">
+                <source>label.meta_title</source>
+                <target>Metatitel</target>
+            </trans-unit>
+            <trans-unit id="label.metro_station_name" resname="label.metro_station_name">
+                <source>label.metro_station_name</source>
+                <target>Naam metrostation</target>
+            </trans-unit>
+            <trans-unit id="label.moderation_status" resname="label.moderation_status">
+                <source>label.moderation_status</source>
+                <target>Moderatiestatus</target>
+            </trans-unit>
+            <trans-unit id="label.name" resname="label.name">
+                <source>label.name</source>
+                <target>Naam</target>
+            </trans-unit>
+            <trans-unit id="label.neighborhood" resname="label.neighborhood">
+                <source>label.neighborhood</source>
+                <target>Buurt</target>
+            </trans-unit>
+            <trans-unit id="label.neighborhood_name" resname="label.neighborhood_name">
+                <source>label.neighborhood_name</source>
+                <target>Buurtnaam</target>
+            </trans-unit>
+            <trans-unit id="label.new_password" resname="label.new_password">
+                <source>label.new_password</source>
+                <target>Nieuw wachtwoord</target>
+            </trans-unit>
+            <trans-unit id="help.password_keep_current" resname="help.password_keep_current">
+                <source>help.password_keep_current</source>
+                <target>Laat leeg om het huidige wachtwoord te behouden.</target>
+            </trans-unit>
+            <trans-unit id="label.new_tab" resname="label.new_tab">
+                <source>label.new_tab</source>
+                <target>Openen in nieuw tabblad</target>
+            </trans-unit>
+            <trans-unit id="label.nofollow" resname="label.nofollow">
+                <source>label.nofollow</source>
+                <target>Nofollow</target>
+            </trans-unit>
+            <trans-unit id="label.phone" resname="label.phone">
+                <source>label.phone</source>
+                <target>Telefoon</target>
+            </trans-unit>
+            <trans-unit id="label.photo" resname="label.photo">
+                <source>label.photo</source>
+                <target>Foto</target>
+            </trans-unit>
+            <trans-unit id="label.price" resname="label.price">
+                <source>label.price</source>
+                <target>Prijs</target>
+            </trans-unit>
+            <trans-unit id="label.price_type" resname="label.price_type">
+                <source>label.price_type</source>
+                <target>Prijstype</target>
+            </trans-unit>
+            <trans-unit id="label.priority_number" resname="label.priority_number">
+                <source>label.priority_number</source>
+                <target>Prioriteitsnummer in de lijst</target>
+            </trans-unit>
+            <trans-unit id="label.roles.admin" resname="label.roles.admin">
+                <source>label.roles.admin</source>
+                <target>Beheerdersrechten</target>
+            </trans-unit>
+            <trans-unit id="label.save_and_create_new" resname="label.save_and_create_new">
+                <source>label.save_and_create_new</source>
+                <target>Opslaan en nieuwe aanmaken</target>
+            </trans-unit>
+            <trans-unit id="label.settings.allow_html" resname="label.settings.allow_html">
+                <source>label.settings.allow_html</source>
+                <target>Gebruikers HTML laten gebruiken</target>
+            </trans-unit>
+            <trans-unit id="label.settings.anyone_can_register" resname="label.settings.anyone_can_register">
+                <source>label.settings.anyone_can_register</source>
+                <target>Iedereen kan zich registreren</target>
+            </trans-unit>
+            <trans-unit id="label.settings.code" resname="label.settings.code">
+                <source>label.settings.code</source>
+                <target>Aangepaste code in de header (Google Analytics enz.)</target>
+            </trans-unit>
+            <trans-unit id="label.settings.currency" resname="label.settings.currency">
+                <source>label.settings.currency</source>
+                <target>Valuta</target>
+            </trans-unit>
+            <trans-unit id="label.settings.custom_footer_text" resname="label.settings.custom_footer_text">
+                <source>label.settings.custom_footer_text</source>
+                <target>Aangepaste footertekst</target>
+            </trans-unit>
+            <trans-unit id="label.settings.fixed_top_navbar" resname="label.settings.fixed_top_navbar">
+                <source>label.settings.fixed_top_navbar</source>
+                <target>Vaste bovenste navigatiebalk</target>
+            </trans-unit>
+            <trans-unit id="label.settings.limit" resname="label.settings.limit">
+                <source>label.settings.limit</source>
+                <target>Aantal items per pagina</target>
+            </trans-unit>
+            <trans-unit id="label.settings.map_center" resname="label.settings.map_center">
+                <source>label.settings.map_center</source>
+                <target>Kaartcentrum</target>
+            </trans-unit>
+            <trans-unit id="label.settings.map_zoom" resname="label.settings.map_zoom">
+                <source>label.settings.map_zoom</source>
+                <target>Zoomniveau. Toegestane waarden: van 0 (de hele wereld) tot 19</target>
+            </trans-unit>
+            <trans-unit id="label.settings.name" resname="label.settings.name">
+                <source>label.settings.name</source>
+                <target>Sitenaam</target>
+            </trans-unit>
+            <trans-unit id="label.settings.show_bottom_bar" resname="label.settings.show_bottom_bar">
+                <source>label.settings.show_bottom_bar</source>
+                <target>Onderste balk tonen</target>
+            </trans-unit>
+            <trans-unit id="label.settings.show_filter_by_bedrooms" resname="label.settings.show_filter_by_bedrooms">
+                <source>label.settings.show_filter_by_bedrooms</source>
+                <target>Filter op slaapkamers tonen</target>
+            </trans-unit>
+            <trans-unit id="label.settings.show_filter_by_category" resname="label.settings.show_filter_by_category">
+                <source>label.settings.show_filter_by_category</source>
+                <target>Filter op categorie tonen</target>
+            </trans-unit>
+            <trans-unit id="label.settings.show_filter_by_city" resname="label.settings.show_filter_by_city">
+                <source>label.settings.show_filter_by_city</source>
+                <target>Filter op plaats tonen</target>
+            </trans-unit>
+            <trans-unit id="label.settings.show_filter_by_deal_type" resname="label.settings.show_filter_by_deal_type">
+                <source>label.settings.show_filter_by_deal_type</source>
+                <target>Filter op aanbiedingsvorm tonen</target>
+            </trans-unit>
+            <trans-unit id="label.settings.show_filter_by_features" resname="label.settings.show_filter_by_features">
+                <source>label.settings.show_filter_by_features</source>
+                <target>Filter op kenmerken tonen</target>
+            </trans-unit>
+            <trans-unit id="label.settings.show_filter_by_guests" resname="label.settings.show_filter_by_guests">
+                <source>label.settings.show_filter_by_guests</source>
+                <target>Filter op gasten tonen</target>
+            </trans-unit>
+            <trans-unit id="label.settings.show_language_selector" resname="label.settings.show_language_selector">
+                <source>label.settings.show_language_selector</source>
+                <target>Taalkiezer tonen</target>
+            </trans-unit>
+            <trans-unit id="label.settings.show_similar_properties" resname="label.settings.show_similar_properties">
+                <source>label.settings.show_similar_properties</source>
+                <target>Vergelijkbare huizen tonen</target>
+            </trans-unit>
+            <trans-unit id="label.settings.title" resname="label.settings.title">
+                <source>label.settings.title</source>
+                <target>Sitetitel</target>
+            </trans-unit>
+            <trans-unit id="label.settings.ymaps_key" resname="label.settings.ymaps_key">
+                <source>label.settings.ymaps_key</source>
+                <target>Yandex.Maps JavaScript API-sleutel</target>
+            </trans-unit>
+            <trans-unit id="label.show_in_menu" resname="label.show_in_menu">
+                <source>label.show_in_menu</source>
+                <target>Tonen in menu</target>
+            </trans-unit>
+            <trans-unit id="label.show_map" resname="label.show_map">
+                <source>label.show_map</source>
+                <target>Kaart tonen</target>
+            </trans-unit>
+            <trans-unit id="label.slug" resname="label.slug">
+                <source>label.slug</source>
+                <target>Slug</target>
+            </trans-unit>
+            <trans-unit id="label.symbol_left" resname="label.symbol_left">
+                <source>label.symbol_left</source>
+                <target>Symbool links</target>
+            </trans-unit>
+            <trans-unit id="label.symbol_right" resname="label.symbol_right">
+                <source>label.symbol_right</source>
+                <target>Symbool rechts</target>
+            </trans-unit>
+            <trans-unit id="label.title" resname="label.title">
+                <source>label.title</source>
+                <target>Titel</target>
+            </trans-unit>
+            <trans-unit id="label.url" resname="label.url">
+                <source>label.url</source>
+                <target>URL</target>
+            </trans-unit>
+            <trans-unit id="menu.account" resname="menu.account">
+                <source>menu.account</source>
+                <target>Account</target>
+            </trans-unit>
+            <trans-unit id="menu.google_auth" resname="menu.google_auth">
+                <source>menu.google_auth</source>
+                <target>Google Authenticator instellen</target>
+            </trans-unit>
+            <trans-unit id="menu.my_properties" resname="menu.my_properties">
+                <source>menu.my_properties</source>
+                <target>Mijn vastgoed</target>
+            </trans-unit>
+            <trans-unit id="menu.password" resname="menu.password">
+                <source>menu.password</source>
+                <target>Wachtwoord wijzigen</target>
+            </trans-unit>
+            <trans-unit id="menu.profile" resname="menu.profile">
+                <source>menu.profile</source>
+                <target>Mijn profiel</target>
+            </trans-unit>
+            <trans-unit id="menu.register" resname="menu.register">
+                <source>menu.register</source>
+                <target>Registreren</target>
+            </trans-unit>
+            <trans-unit id="menu.security" resname="menu.security">
+                <source>menu.security</source>
+                <target>Beveiliging</target>
+            </trans-unit>
+            <trans-unit id="menu.unpublished" resname="menu.unpublished">
+                <source>menu.unpublished</source>
+                <target>Niet gepubliceerd</target>
+            </trans-unit>
+            <trans-unit id="message.confirm_email" resname="message.confirm_email">
+                <source>message.confirm_email</source>
+                <target>
+                    Om uw account te gebruiken, moet u uw e-mailadres bevestigen.
+                    Controleer uw e-mail en zoek het bevestigingsbericht.
+                    Volg de stappen in het bericht om uw e-mailadres te bevestigen.
+                </target>
+            </trans-unit>
+            <trans-unit id="message.created" resname="message.created">
+                <source>message.created</source>
+                <target>Succesvol aangemaakt</target>
+            </trans-unit>
+            <trans-unit id="message.deleted" resname="message.deleted">
+                <source>message.deleted</source>
+                <target>Succesvol verwijderd</target>
+            </trans-unit>
+            <trans-unit id="message.email_verified" resname="message.email_verified">
+                <source>message.email_verified</source>
+                <target>Uw e-mailadres is bevestigd.</target>
+            </trans-unit>
+            <trans-unit id="message.emailed_reset_link" resname="message.emailed_reset_link">
+                <source>message.emailed_reset_link</source>
+                <target>We hebben u een link voor wachtwoordherstel gemaild.</target>
+            </trans-unit>
+            <trans-unit id="message.password_has_been_reset" resname="message.password_has_been_reset">
+                <source>message.password_has_been_reset</source>
+                <target>Het wachtwoord is gewijzigd. U kunt nu inloggen met het nieuwe wachtwoord.</target>
+            </trans-unit>
+            <trans-unit id="message.registration_suspended" resname="message.registration_suspended">
+                <source>message.registration_suspended</source>
+                <target>Registratie van nieuwe gebruikers is tijdelijk opgeschort.</target>
+            </trans-unit>
+            <trans-unit id="message.token_expired" resname="message.token_expired">
+                <source>message.token_expired</source>
+                <target>Sorry, uw token is verlopen. Probeer het opnieuw.</target>
+            </trans-unit>
+            <trans-unit id="message.updated" resname="message.updated">
+                <source>message.updated</source>
+                <target>Succesvol bijgewerkt</target>
+            </trans-unit>
+            <trans-unit id="message.uploaded" resname="message.uploaded">
+                <source>message.uploaded</source>
+                <target>Foto succesvol geüpload</target>
+            </trans-unit>
+            <trans-unit id="message.was_sent" resname="message.was_sent">
+                <source>message.was_sent</source>
+                <target>Uw bericht is succesvol verzonden. Bedankt.</target>
+            </trans-unit>
+            <trans-unit id="option.all" resname="option.all">
+                <source>option.all</source>
+                <target>Alle</target>
+            </trans-unit>
+            <trans-unit id="option.off" resname="option.off">
+                <source>option.off</source>
+                <target>Uit</target>
+            </trans-unit>
+            <trans-unit id="option.on" resname="option.on">
+                <source>option.on</source>
+                <target>Aan</target>
+            </trans-unit>
+            <trans-unit id="option.pending" resname="option.pending">
+                <source>option.pending</source>
+                <target>In afwachting van beoordeling</target>
+            </trans-unit>
+            <trans-unit id="option.private" resname="option.private">
+                <source>option.private</source>
+                <target>Privé</target>
+            </trans-unit>
+            <trans-unit id="option.published" resname="option.published">
+                <source>option.published</source>
+                <target>Gepubliceerd</target>
+            </trans-unit>
+            <trans-unit id="option.rejected" resname="option.rejected">
+                <source>option.rejected</source>
+                <target>Afgewezen</target>
+            </trans-unit>
+            <trans-unit id="password.change" resname="password.change">
+                <source>password.change</source>
+                <target>Wachtwoord wijzigen</target>
+            </trans-unit>
+            <trans-unit id="password.length" resname="password.length">
+                <source>password.length</source>
+                <target>Minimaal 10 tekens</target>
+            </trans-unit>
+            <trans-unit id="password.lowercase" resname="password.lowercase">
+                <source>password.lowercase</source>
+                <target>Kleine letters</target>
+            </trans-unit>
+            <trans-unit id="password.match" resname="password.match">
+                <source>password.match</source>
+                <target>Wachtwoorden komen overeen</target>
+            </trans-unit>
+            <trans-unit id="password.numbers" resname="password.numbers">
+                <source>password.numbers</source>
+                <target>Cijfers</target>
+            </trans-unit>
+            <trans-unit id="password.progress" resname="password.progress">
+                <source>password.progress</source>
+                <target>Wachtwoord wordt gewijzigd...</target>
+            </trans-unit>
+            <trans-unit id="password.uppercase" resname="password.uppercase">
+                <source>password.uppercase</source>
+                <target>Hoofdletters</target>
+            </trans-unit>
+            <trans-unit id="placeholder.enter_email" resname="placeholder.enter_email">
+                <source>placeholder.enter_email</source>
+                <target>Voer uw e-mailadres in</target>
+            </trans-unit>
+            <trans-unit id="placeholder.example_icon" resname="placeholder.example_icon">
+                <source>placeholder.example_icon</source>
+                <target>bijv. &lt;i class=&quot;fas fa-check&quot;&gt;&lt;/i&gt;</target>
+            </trans-unit>
+            <trans-unit id="placeholder.map_center_example" resname="placeholder.map_center_example">
+                <source>placeholder.map_center_example</source>
+                <target>bijv. 27.188534, -81.128735</target>
+            </trans-unit>
+            <trans-unit id="placeholder.select_city" resname="placeholder.select_city">
+                <source>placeholder.select_city</source>
+                <target>Selecteer een plaats</target>
+            </trans-unit>
+            <trans-unit id="placeholder.select_district" resname="placeholder.select_district">
+                <source>placeholder.select_district</source>
+                <target>Selecteer een wijk</target>
+            </trans-unit>
+            <trans-unit id="placeholder.select_metro_station" resname="placeholder.select_metro_station">
+                <source>placeholder.select_metro_station</source>
+                <target>Selecteer een metrostation</target>
+            </trans-unit>
+            <trans-unit id="placeholder.select_neighborhood" resname="placeholder.select_neighborhood">
+                <source>placeholder.select_neighborhood</source>
+                <target>Selecteer een buurt</target>
+            </trans-unit>
+            <trans-unit id="processing" resname="processing">
+                <source>processing</source>
+                <target>Even geduld...</target>
+            </trans-unit>
+            <trans-unit id="resetting.email.message" resname="resetting.email.message">
+                <source>resetting.email.message</source>
+                <target>
+                    Hallo %username%!
+                    Om uw wachtwoord te herstellen, gaat u naar %confirmationUrl%
+                    Met vriendelijke groet, het team.
+                </target>
+            </trans-unit>
+            <trans-unit id="resetting.email.subject" resname="resetting.email.subject">
+                <source>resetting.email.subject</source>
+                <target>Wachtwoord herstellen</target>
+            </trans-unit>
+            <trans-unit id="title.menu" resname="title.menu">
+                <source>title.menu</source>
+                <target>Menu</target>
+            </trans-unit>
+            <trans-unit id="title.my_profile" resname="title.my_profile">
+                <source>title.my_profile</source>
+                <target>Mijn profiel</target>
+            </trans-unit>
+            <trans-unit id="title.my_properties" resname="title.my_properties">
+                <source>title.my_properties</source>
+                <target>Mijn vastgoed</target>
+            </trans-unit>
+            <trans-unit id="title.register" resname="title.register">
+                <source>title.register</source>
+                <target>Registreren</target>
+            </trans-unit>
+            <trans-unit id="title.reset_password" resname="title.reset_password">
+                <source>title.reset_password</source>
+                <target>Wachtwoord herstellen</target>
+            </trans-unit>
+            <trans-unit id="title.security" resname="title.security">
+                <source>title.security</source>
+                <target>Beveiliging</target>
+            </trans-unit>
+            <trans-unit id="title.set_new_pass" resname="title.set_new_pass">
+                <source>title.set_new_pass</source>
+                <target>Nieuw wachtwoord instellen</target>
+            </trans-unit>
+            <trans-unit id="title.settings.header_image_label" resname="title.settings.header_image_label">
+                <source>title.settings.header_image_label</source>
+                <target>Headerafbeelding</target>
+            </trans-unit>
+            <trans-unit id="title.settings.logo_image_label" resname="title.settings.logo_image_label">
+                <source>title.settings.logo_image_label</source>
+                <target>Sitelogo</target>
+            </trans-unit>
+            <trans-unit id="title.settings.map_settings" resname="title.settings.map_settings">
+                <source>title.settings.map_settings</source>
+                <target>Kaartinstellingen</target>
+            </trans-unit>
+            <trans-unit id="widget.all_features" resname="widget.all_features">
+                <source>widget.all_features</source>
+                <target>Alle kenmerken</target>
+            </trans-unit>
+            <trans-unit id="widget.call" resname="widget.call">
+                <source>widget.call</source>
+                <target>Bel ons</target>
+            </trans-unit>
+            <trans-unit id="widget.email_us" resname="widget.email_us">
+                <source>widget.email_us</source>
+                <target>E-mail ons</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

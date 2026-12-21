@@ -9,6 +9,7 @@ use App\Entity\Page;
 use App\Form\Type\PageType;
 use App\Repository\PageRepository;
 use App\Service\Admin\PageService;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -86,7 +87,7 @@ final class PageController extends BaseController
         methods: ['POST']
     )]
     #[IsGranted('ROLE_ADMIN')]
-    public function delete(Request $request, Page $page, PageService $pageService): Response
+    public function delete(Request $request, Page $page, PageService $pageService): RedirectResponse
     {
         if (!$this->isCsrfTokenValid('delete', $request->getPayload()->get('token'))) {
             return $this->redirectToRoute('admin_page');

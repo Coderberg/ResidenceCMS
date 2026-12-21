@@ -21,18 +21,18 @@ final class SimilarRepository extends PropertyRepository
         if (!$this->isModuleEnabled()) {
             return [];
         }
-
         if ($property->getNeighborhood() instanceof Neighborhood) {
             // Find in a small area
             $result = $this->findByArea($property, 'neighborhood');
-
-            if ([] === $result && $property->getDistrict()) {
+            if ([] === $result && $property->getDistrict() instanceof District) {
                 // Find in a larger area
                 $result = $this->findByArea($property);
             }
 
             return $result;
-        } elseif ($property->getDistrict() instanceof District) {
+        }
+
+        if ($property->getDistrict() instanceof District) {
             return $this->findByArea($property);
         }
 

@@ -14,7 +14,7 @@ trait EntityNameTrait
     private ?string $name = null;
 
     #[ORM\Column(type: Types::STRING, length: 255)]
-    #[Assert\Regex(pattern: '/^[a-zA-Z0-9_-]+$/')]
+    #[Assert\Regex(pattern: '/^[a-zA-Z0-9_-]+$/', htmlPattern: '[a-zA-Z0-9_\-]+')]
     private ?string $slug = null;
 
     public function getName(): ?string

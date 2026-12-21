@@ -719,6 +719,10 @@
                 <source>label.confirm_password</source>
                 <target>Подтвердите новый пароль</target>
             </trans-unit>
+            <trans-unit id="help.password_keep_current">
+                <source>help.password_keep_current</source>
+                <target>Оставьте пустым, чтобы не менять текущий пароль.</target>
+            </trans-unit>
             <trans-unit id="label.name">
                 <source>label.name</source>
                 <target>Имя</target>
@@ -789,8 +793,7 @@
             </trans-unit>
             <trans-unit id="label.priority_number.help">
                 <source>label.priority_number.help</source>
-                <target>The default priority is zero; relative to the default a priority can be higher (positive
-                    numbers) or lower (negative numbers).
+                <target>Приоритет по умолчанию равен нулю; относительно значения по умолчанию приоритет может быть выше (положительные числа) или ниже (отрицательные числа).
                 </target>
             </trans-unit>
             <trans-unit id="label.agent">
@@ -1099,7 +1102,7 @@
             </trans-unit>
             <trans-unit id="all_rights_reserved">
                 <source>all_rights_reserved</source>
-                <target>All Rights Reserved</target>
+                <target>Все права защищены</target>
             </trans-unit>
             <trans-unit id="drag_photos">
                 <source>drag_photos</source>

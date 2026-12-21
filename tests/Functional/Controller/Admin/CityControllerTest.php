@@ -29,7 +29,7 @@ final class CityControllerTest extends AbstractLocationControllerTest
         $this->assertSame(
             Response::HTTP_FOUND,
             $this->client->getResponse()->getStatusCode(),
-            $this->client->getResponse()->getContent()
+            (string) $this->client->getResponse()->getContent()
         );
         $city = $this->getRepository($this->client, City::class)
             ->findOneBy([
@@ -66,7 +66,7 @@ final class CityControllerTest extends AbstractLocationControllerTest
         $this->assertSame(
             Response::HTTP_FOUND,
             $this->client->getResponse()->getStatusCode(),
-            $this->client->getResponse()->getContent()
+            (string) $this->client->getResponse()->getContent()
         );
 
         $editedCity = $this->getRepository($this->client, City::class)
@@ -94,7 +94,7 @@ final class CityControllerTest extends AbstractLocationControllerTest
         $this->assertSame(
             Response::HTTP_FOUND,
             $this->client->getResponse()->getStatusCode(),
-            $this->client->getResponse()->getContent()
+            (string) $this->client->getResponse()->getContent()
         );
 
         $this->assertNull($this->getRepository($this->client, City::class)

@@ -9,6 +9,7 @@ use App\Tests\Helper\WebTestHelper;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 final class UserControllerTest extends WebTestCase
 {
@@ -35,7 +36,7 @@ final class UserControllerTest extends WebTestCase
         $this->assertSame(
             Response::HTTP_FOUND,
             $client->getResponse()->getStatusCode(),
-            $client->getResponse()->getContent()
+            (string) $client->getResponse()->getContent()
         );
         $user = $this->getUser($client, 'test');
 
@@ -69,18 +70,23 @@ final class UserControllerTest extends WebTestCase
 
         $crawler = $client->request(Request::METHOD_GET, '/en/admin/user/'.$user.'/edit');
 
+        $this->assertNull($crawler->filter('#user_password')->attr('required'));
+        $this->assertSelectorTextContains('form', 'Leave empty to keep the current password.');
+
+        $originalPassword = $this->getUser($client, 'test')?->getPassword();
+
         $form = $crawler->selectButton('Save changes')->form([
             'user[roles]' => ['ROLE_ADMIN'],
             'user[username]' => 'edited',
             'user[email_verified]' => false,
-            'user[password]' => 'test',
+            'user[password]' => '',
         ]);
 
         $client->submit($form);
         $this->assertSame(
             Response::HTTP_FOUND,
             $client->getResponse()->getStatusCode(),
-            $client->getResponse()->getContent()
+            (string) $client->getResponse()->getContent()
         );
 
         $editedUser = $this->getRepository($client, User::class)->findOneBy([
@@ -89,6 +95,34 @@ final class UserControllerTest extends WebTestCase
 
         $this->assertSame('edited', $editedUser->getUsername());
         $this->assertNull($editedUser->getEmailVerifiedAt());
+        $this->assertSame($originalPassword, $editedUser->getPassword());
+    }
+
+    public function testAdminEditUserPassword(): void
+    {
+        $client = $this->authAsAdmin($this);
+        $user = $this->getUser($client, 'edited');
+        $this->assertNotNull($user);
+        $originalPassword = $user->getPassword();
+
+        $crawler = $client->request(Request::METHOD_GET, '/en/admin/user/'.$user->getId().'/edit');
+        $form = $crawler->selectButton('Save changes')->form([
+            'user[password]' => 'new-password',
+        ]);
+        $client->submit($form);
+
+        $this->assertSame(
+            Response::HTTP_FOUND,
+            $client->getResponse()->getStatusCode(),
+            (string) $client->getResponse()->getContent()
+        );
+
+        $editedUser = $this->getUser($client, 'edited');
+        $this->assertNotNull($editedUser);
+        $this->assertNotSame($originalPassword, $editedUser->getPassword());
+
+        $passwordHasher = $client->getContainer()->get(UserPasswordHasherInterface::class);
+        $this->assertTrue($passwordHasher->isPasswordValid($editedUser, 'new-password'));
     }
 
     public function testAdminPermissions(): void
@@ -115,7 +149,7 @@ final class UserControllerTest extends WebTestCase
         $this->assertSame(
             Response::HTTP_FOUND,
             $client->getResponse()->getStatusCode(),
-            $client->getResponse()->getContent()
+            (string) $client->getResponse()->getContent()
         );
 
         $this->assertNull($this->getUser($client, 'edited'));

@@ -7,6 +7,7 @@ namespace App\Tests\Functional\Controller\Admin\Settings;
 use App\Entity\Settings;
 use App\Tests\Helper\WebTestHelper;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 final class HeaderSettingsControllerTest extends WebTestCase
@@ -19,7 +20,7 @@ final class HeaderSettingsControllerTest extends WebTestCase
     {
         $client = $this->authAsAdmin($this);
 
-        $crawler = $client->request(\Symfony\Component\HttpFoundation\Request::METHOD_GET, self::SETTINGS_PAGE_PATH);
+        $crawler = $client->request(Request::METHOD_GET, self::SETTINGS_PAGE_PATH);
         $this->assertSelectorTextContains('html', 'Header settings');
 
         $image = __DIR__.'/../../../../../public/uploads/images/full/demo/1.jpeg';
@@ -34,7 +35,7 @@ final class HeaderSettingsControllerTest extends WebTestCase
     {
         $client = $this->authAsAdmin($this);
 
-        $crawler = $client->request(\Symfony\Component\HttpFoundation\Request::METHOD_GET, self::SETTINGS_PAGE_PATH);
+        $crawler = $client->request(Request::METHOD_GET, self::SETTINGS_PAGE_PATH);
         $this->assertSelectorTextContains('html', 'Header settings');
 
         $image = __DIR__.'/../../../../../public/images/logo-square.png';
@@ -49,14 +50,14 @@ final class HeaderSettingsControllerTest extends WebTestCase
     {
         $client = $this->authAsAdmin($this);
 
-        $crawler = $client->request(\Symfony\Component\HttpFoundation\Request::METHOD_GET, self::SETTINGS_PAGE_PATH);
+        $crawler = $client->request(Request::METHOD_GET, self::SETTINGS_PAGE_PATH);
         $this->assertSelectorExists('.remove-header_image');
         $client->submit($crawler->filter('#delete-form-header_image')->form());
 
         $this->assertSame(
             Response::HTTP_FOUND,
             $client->getResponse()->getStatusCode(),
-            $client->getResponse()->getContent()
+            (string) $client->getResponse()->getContent()
         );
     }
 
@@ -64,14 +65,14 @@ final class HeaderSettingsControllerTest extends WebTestCase
     {
         $client = $this->authAsAdmin($this);
 
-        $crawler = $client->request(\Symfony\Component\HttpFoundation\Request::METHOD_GET, self::SETTINGS_PAGE_PATH);
+        $crawler = $client->request(Request::METHOD_GET, self::SETTINGS_PAGE_PATH);
         $this->assertSelectorExists('.remove-logo_image');
         $client->submit($crawler->filter('#delete-form-logo_image')->form());
 
         $this->assertSame(
             Response::HTTP_FOUND,
             $client->getResponse()->getStatusCode(),
-            $client->getResponse()->getContent()
+            (string) $client->getResponse()->getContent()
         );
     }
 

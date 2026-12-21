@@ -30,9 +30,9 @@ final class UserService extends AbstractService
         $this->addFlash('success', 'message.created');
     }
 
-    public function update(User $user): void
+    public function update(User $user, bool $encodePassword = true): void
     {
-        $user = $this->transformer->transform($user);
+        $user = $this->transformer->transform($user, $encodePassword);
         $this->save($user);
         $this->addFlash('success', 'message.updated');
     }

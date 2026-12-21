@@ -58,7 +58,18 @@ Encore
     //.splitEntryChunks()
 
     // enables Sass/SCSS support
-    .enableSassLoader()
+    .enableSassLoader((options) => {
+        // Bootstrap 4 still uses the legacy Sass API; keep the build output quiet.
+        options.sassOptions = {
+            quietDeps: true,
+            silenceDeprecations: [
+                'import',
+                'global-builtin',
+                'color-functions',
+                'if-function'
+            ]
+        };
+    })
 
     // uncomment if you use TypeScript
     //.enableTypeScriptLoader()

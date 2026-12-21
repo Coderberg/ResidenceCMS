@@ -36,4 +36,11 @@ final class SluggerTest extends TestCase
         yield ['Lorem Ipsum №69!', 'lorem-ipsum-69', 'lorem-ipsum-no69'];
         yield ['Magyar nyelvű szöveg', 'magyar-nyelvu-szoveg', 'magyar-nyelvu-szoveg'];
     }
+
+    public function testAsciiFallbackTransliteratesText(): void
+    {
+        $method = new \ReflectionMethod(Slugger::class, 'ascii');
+
+        $this->assertSame('Russkii tekst', $method->invoke(null, 'Русский текст'));
+    }
 }

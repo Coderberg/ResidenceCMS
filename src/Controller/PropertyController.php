@@ -105,7 +105,7 @@ final class PropertyController extends BaseController
             return $default;
         }
 
-        $parts = array_map('trim', explode(',', $value, 2));
+        $parts = array_map(trim(...), explode(',', $value, 2));
 
         if (2 !== \count($parts)) {
             return $default;
@@ -139,7 +139,8 @@ final class PropertyController extends BaseController
     ): Response {
         if (!$url->isCanonical($property, $request)) {
             return $this->redirect($url->generateCanonical($property), Response::HTTP_MOVED_PERMANENTLY);
-        } elseif ($url->isRefererFromCurrentHost($request)) {
+        }
+        if ($url->isRefererFromCurrentHost($request)) {
             $showBackButton = true;
         }
 
