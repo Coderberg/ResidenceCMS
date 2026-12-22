@@ -58,17 +58,19 @@ final class AdminJsTest extends PantherTestCase
         $client->wait()->until(static fn (): bool => 'e2e-js-category' === $client->executeScript('return document.querySelector("#category_slug").value;'));
 
         $client->findElement(WebDriverBy::cssSelector('button.btn-primary'))->click();
-        $client->waitFor('table');
+        $client->waitForElementToContain('table', self::CATEGORY_NAME);
         $this->assertSelectorTextContains('table', self::CATEGORY_NAME);
 
         try {
-            $this->categoryRow($client)->filter('[data-type="delete"]')->click();
+            $this->clickCategoryDelete($client);
             $this->cancelBootbox($client);
             $this->assertSelectorTextContains('table', self::CATEGORY_NAME);
 
-            $this->categoryRow($client)->filter('[data-type="delete"]')->click();
+            $this->clickCategoryDelete($client);
+            $this->preparePageReloadCheck($client);
             $this->confirmBootbox($client);
-            $client->waitFor('table');
+            $this->waitForPageReload($client);
+            $client->waitForElementToNotContain('table', self::CATEGORY_NAME);
             $this->assertSelectorTextNotContains('table', self::CATEGORY_NAME);
         } finally {
             $this->deleteCategoryIfPresent($client);
@@ -146,26 +148,29 @@ final class AdminJsTest extends PantherTestCase
         $this->login($client, 'admin', 'admin');
         $client->request('GET', '/en/admin/settings/header');
         $client->waitFor('.js-photo-dropzone, .remove-logo_image');
+        $this->waitForJQuery($client);
 
         if ($client->getCrawler()->filter('.remove-logo_image')->count() > 0) {
+            $this->preparePageReloadCheck($client);
             $client->findElement(WebDriverBy::cssSelector('.remove-logo_image'))->click();
             $this->confirmBootbox($client);
-            $client->waitFor('.js-photo-dropzone');
+            $this->waitForPageReload($client);
+            $client->waitFor('.dz-hidden-input');
         }
 
+        $this->preparePageReloadCheck($client);
         $this->uploadToDropzone($client, $this->fixtureFile('images/logo-square.png'), 0);
+        // Dropzone reloads the page after the queue completes.
+        $this->waitForPageReload($client);
         $client->waitFor('.remove-logo_image');
         $this->assertSelectorExists('.remove-logo_image');
 
+        $this->preparePageReloadCheck($client);
         $client->findElement(WebDriverBy::cssSelector('.remove-logo_image'))->click();
         $this->confirmBootbox($client);
-        $client->wait()->until(static fn (): bool => 0 === (int) $client->executeScript(
-            'return document.querySelectorAll(".remove-logo_image").length;'
-        ));
-        $client->waitFor('.js-photo-dropzone, .dz-hidden-input');
-        $this->assertGreaterThan(0, (int) $client->executeScript(
-            'return document.querySelectorAll(".js-photo-dropzone, .dz-hidden-input").length;'
-        ));
+        $this->waitForPageReload($client);
+        $client->waitFor('.dz-hidden-input');
+        $this->assertSelectorExists('.js-photo-dropzone, .dz-hidden-input');
     }
 
     private function categoryRow(Client $client): \Symfony\Component\DomCrawler\Crawler
@@ -175,17 +180,27 @@ final class AdminJsTest extends PantherTestCase
         );
     }
 
+    private function clickCategoryDelete(Client $client): void
+    {
+        $client->waitFor('table');
+        $this->waitForJQuery($client);
+        $this->categoryRow($client)->filter('[data-type="delete"]')->click();
+    }
+
     private function deleteCategoryIfPresent(Client $client): void
     {
         $client->request('GET', '/en/admin/category');
         $client->waitFor('table');
+        $this->waitForJQuery($client);
 
         if (0 === $this->categoryRow($client)->count()) {
             return;
         }
 
         $this->categoryRow($client)->filter('[data-type="delete"]')->click();
+        $this->preparePageReloadCheck($client);
         $this->confirmBootbox($client);
-        $client->waitFor('table');
+        $this->waitForPageReload($client);
+        $client->waitForElementToNotContain('table', self::CATEGORY_NAME);
     }
 }
