@@ -59,7 +59,7 @@ Encore
 
     // enables Sass/SCSS support
     .enableSassLoader((options) => {
-        // Bootstrap 4 still uses the legacy Sass API; keep the build output quiet.
+        // Bootstrap 5 still uses the legacy Sass @import API; keep the build output quiet.
         options.sassOptions = {
             quietDeps: true,
             silenceDeprecations: [

@@ -137,7 +137,7 @@ final class GoogleAuthenticatorTest extends PantherTestCase
         $client->waitFor('#setUpAuthenticatorButton');
 
         // Open the modal window
-        $client->executeScript('$("#setUpAuthenticatorButton").click()');
+        $client->findElement(WebDriverBy::cssSelector('#setUpAuthenticatorButton'))->click();
         $crawler = $client->waitForVisibility('#disable2fa');
 
         $crawler->filter('#disable2fa')->click();
@@ -162,7 +162,7 @@ final class GoogleAuthenticatorTest extends PantherTestCase
         $client->waitFor('#setUpAuthenticatorButton');
 
         // Open the modal window (jQuery handler fetches the secret via AJAX)
-        $client->executeScript('$("#setUpAuthenticatorButton").click()');
+        $client->findElement(WebDriverBy::cssSelector('#setUpAuthenticatorButton'))->click();
         // #generatedSecret exists empty in the DOM; wait for the QR image which appears after AJAX
         $crawler = $client->waitFor('#generatedQrCode img');
         $secret = mb_trim($crawler->filter('#generatedSecret')->text());

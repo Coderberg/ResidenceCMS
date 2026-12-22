@@ -32,7 +32,7 @@ class AddDistrictFieldSubscriber implements EventSubscriberInterface
                 'placeholder' => 'placeholder.select_district',
                 'choice_label' => 'name',
                 'attr' => [
-                    'class' => 'form-control',
+                    'class' => 'form-select',
                 ],
                 'required' => false,
                 'label' => 'label.district',

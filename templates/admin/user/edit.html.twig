@@ -8,7 +8,7 @@
         <div class="card-header"><i class="fas fa-edit text-danger"></i> {{ 'title.edit_user' | trans }}</div>
         <div class="card-body">
 
-            {% form_theme form 'bootstrap_4_layout.html.twig' %}
+            {% form_theme form 'bootstrap_5_layout.html.twig' %}
 
             {{ form_start(form) }}
             {{ form_row(form.roles) }}
@@ -19,7 +19,7 @@
             {{ form_row(form.email_verified) }}
             {{ form_row(form.password) }}
 
-            <div class="form-group">
+            <div class="mb-3">
 
                 <button type="submit" class="btn btn-primary">
                     {{ 'action.save' | trans }}

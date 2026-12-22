@@ -20,7 +20,7 @@
                 <div class="card">
                     <div class="card-body">
                         {% set language = page.locale|locale_name(page.locale)|u.title %}
-                        <span class="float-right badge badge-info">{{ language }}</span>
+                        <span class="float-end badge text-bg-info">{{ language }}</span>
                         <h4 class="card-title">
                             <a href="{{ path('page', { 'slug':  page.slug }) }}">{{ page.title }}</a>
                         </h4>

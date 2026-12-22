@@ -10,11 +10,11 @@
     <div class="container">
         <div class="search_form">
             <form action="{{ path('property') }}" method="get">
-                <div class="form-row justify-content-end">
+                <div class="row justify-content-end">
 
                     {% if site.show_filter_by_city == '1' %}
                         <div class="col-lg-3 mb-2">
-                            <select name="city" class="form-control form-control-lg" aria-label="{{ 'city'|trans }}">
+                            <select name="city" class="form-select form-select-lg" aria-label="{{ 'city'|trans }}">
                                 <option value="0">{{ 'city'|trans }}</option>
 
                                 {% for city in site.cities %}
@@ -32,7 +32,7 @@
 
                     {% if site.show_filter_by_deal_type == '1' %}
                         <div class="col-lg-3 mb-2">
-                            <select name="deal_type" class="form-control form-control-lg"
+                            <select name="deal_type" class="form-select form-select-lg"
                                     aria-label="{{ 'deal_type'|trans }}">
                                 <option value="0">{{ 'deal_type'|trans }}</option>
 
@@ -52,7 +52,7 @@
 
                     {% if site.show_filter_by_category == '1' %}
                         <div class="col-lg-3 mb-2">
-                            <select name="category" class="form-control form-control-lg"
+                            <select name="category" class="form-select form-select-lg"
                                     aria-label="{{ 'category'|trans }}">
                                 <option value="0">{{ 'category'|trans }}</option>
 
@@ -71,7 +71,7 @@
 
                     {% if site.show_filter_by_bedrooms == '1' %}
                         <div class="col-lg-3 mb-2">
-                            <select name="bedrooms" class="form-control form-control-lg"
+                            <select name="bedrooms" class="form-select form-select-lg"
                                     aria-label="{{ 'label.bedrooms_number'|trans }}">
                                 <option value="0">{{ 'property.bedrooms'|trans }}</option>
                                 <option value="0">{{ 'option.any'|trans }}</option>
@@ -93,7 +93,7 @@
 
                     {% if site.show_filter_by_guests == '1' %}
                         <div class="col-lg-3 mb-2">
-                            <select name="guests" class="form-control form-control-lg"
+                            <select name="guests" class="form-select form-select-lg"
                                     aria-label="{{ 'label.guests'|trans }}">
                                 <option value="0">{{ 'label.guests'|trans }}</option>
                                 <option value="0">{{ 'option.any'|trans }}</option>
@@ -109,7 +109,7 @@
 
                     {% if site.show_filter_by_features == '1' %}
                         <div class="col-lg-3 mb-2">
-                            <select name="feature" class="form-control form-control-lg"
+                            <select name="feature" class="form-select form-select-lg"
                                     aria-label="{{ 'feature'|trans }}">
                                 <option value="0">{{ 'feature'|trans }}</option>
 
@@ -124,7 +124,7 @@
                     {% endif %}
 
                     <div class="col-lg-3 mb-2">
-                        <button class="btn btn-block btn-lg btn-primary">
+                        <button class="btn w-100 btn-lg btn-primary">
                             <i class="fas fa-search"></i> {{ 'action.search'|trans }}
                         </button>
                     </div>

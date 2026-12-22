@@ -38,7 +38,7 @@ body.body {
   color: #28a745;
 }
 
-.form-group > div > ul > li {
+.mb-3 > div > ul > li {
   color: $red;
 }
 
@@ -94,7 +94,8 @@ body.body {
   position: relative;
   padding: 48px 0;
 
-  .form-control-lg {
+  .form-control-lg,
+  .form-select-lg {
     height: 3.5rem;
   }
 

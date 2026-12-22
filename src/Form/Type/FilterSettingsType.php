@@ -47,7 +47,7 @@ final class FilterSettingsType extends AbstractType
                 'option.on' => '1',
             ],
             'attr' => [
-                'class' => 'form-control',
+                'class' => 'form-select',
             ],
             'label' => $label,
         ];

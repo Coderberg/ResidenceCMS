@@ -101,7 +101,7 @@ final class PropertyControllerTest extends WebTestCase
 
         // Expects 3 fields in the filter on Homepage
         $crawler = $client->request(Request::METHOD_GET, '/en/');
-        $this->assertCount(3, $crawler->filter('.form-control'));
+        $this->assertCount(3, $crawler->filter('.form-select'));
         $this->assertSelectorTextNotContains('.search_form', 'Feature');
 
         // Disable 1 field
@@ -109,7 +109,7 @@ final class PropertyControllerTest extends WebTestCase
 
         // Expects 2 fields in the filter on Homepage
         $crawler = $client->request(Request::METHOD_GET, '/en/');
-        $this->assertCount(2, $crawler->filter('.form-control'));
+        $this->assertCount(2, $crawler->filter('.form-select'));
         $this->assertSelectorTextNotContains('.search_form', 'City');
 
         // Enable 2 fields
@@ -118,7 +118,7 @@ final class PropertyControllerTest extends WebTestCase
 
         // Expects 4 fields in the filter on Homepage
         $crawler = $client->request(Request::METHOD_GET, '/en/');
-        $this->assertCount(4, $crawler->filter('.form-control'));
+        $this->assertCount(4, $crawler->filter('.form-select'));
         $this->assertSelectorTextContains('.search_form', 'City');
         $this->assertSelectorTextContains('.search_form', 'Bedrooms');
 
@@ -127,7 +127,7 @@ final class PropertyControllerTest extends WebTestCase
 
         // Expects 3 fields in the filter on Homepage
         $crawler = $client->request(Request::METHOD_GET, '/en/');
-        $this->assertCount(3, $crawler->filter('.form-control'));
+        $this->assertCount(3, $crawler->filter('.form-select'));
         $this->assertSelectorTextNotContains('.search_form', 'Bedrooms');
 
         // Enable filter by features
@@ -135,7 +135,7 @@ final class PropertyControllerTest extends WebTestCase
 
         // Expects 4 fields in the filter on Homepage
         $crawler = $client->request(Request::METHOD_GET, '/');
-        $this->assertCount(4, $crawler->filter('.form-control'));
+        $this->assertCount(4, $crawler->filter('.form-select'));
         $this->assertSelectorTextContains('.search_form', 'Feature');
 
         // Disable filter by features
@@ -143,6 +143,6 @@ final class PropertyControllerTest extends WebTestCase
 
         // Expects 3 fields in the filter on Homepage
         $crawler = $client->request(Request::METHOD_GET, '/');
-        $this->assertCount(3, $crawler->filter('.form-control'));
+        $this->assertCount(3, $crawler->filter('.form-select'));
     }
 }

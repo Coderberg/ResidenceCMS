@@ -56,20 +56,20 @@ final class PageType extends AbstractType
             ])
             ->add('show_in_menu', null, [
                 'attr' => [
-                    'class' => 'custom-control-input',
+                    'class' => 'form-check-input',
                 ],
                 'label' => 'label.show_in_menu',
                 'label_attr' => [
-                    'class' => 'custom-control-label',
+                    'class' => 'form-check-label',
                 ],
             ])
             ->add('add_contact_form', null, [
                 'attr' => [
-                    'class' => 'custom-control-input',
+                    'class' => 'form-check-input',
                 ],
                 'label' => 'label.add_contact_form',
                 'label_attr' => [
-                    'class' => 'custom-control-label',
+                    'class' => 'form-check-label',
                 ],
             ])
             ->add('contact_email_address', null, [

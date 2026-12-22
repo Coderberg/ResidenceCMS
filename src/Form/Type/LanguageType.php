@@ -17,7 +17,7 @@ final class LanguageType extends AbstractType
     {
         $resolver->setDefaults([
             'attr' => [
-                'class' => 'form-control',
+                'class' => 'form-select',
             ],
             'choice_loader' => null,
             'choices' => [

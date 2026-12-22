@@ -27,9 +27,9 @@ final class PasswordChangeTest extends PantherTestCase
         $client = self::createPantherClient();
         $this->login($client, 'user', 'user');
         $client->request('GET', '/en/user/security');
-        $client->waitFor('[data-target="#changePassword"]');
+        $client->waitFor('[data-bs-target="#changePassword"]');
 
-        $client->findElement(WebDriverBy::cssSelector('[data-target="#changePassword"]'))->click();
+        $client->findElement(WebDriverBy::cssSelector('[data-bs-target="#changePassword"]'))->click();
         $client->waitForVisibility('#passwordForm');
 
         $this->typeInto($client, '#password1', 'short');
@@ -53,9 +53,9 @@ final class PasswordChangeTest extends PantherTestCase
         $client->waitForEnabled('#savePassword');
         $this->assertSelectorExists('#match.fa-check');
 
-        $client->findElement(WebDriverBy::cssSelector('#changePassword .close'))->click();
+        $client->findElement(WebDriverBy::cssSelector('#changePassword .btn-close'))->click();
         $client->waitForInvisibility('#passwordForm');
-        $client->findElement(WebDriverBy::cssSelector('[data-target="#changePassword"]'))->click();
+        $client->findElement(WebDriverBy::cssSelector('[data-bs-target="#changePassword"]'))->click();
         $client->waitForVisibility('#passwordForm');
         $this->assertSame('', $client->findElement(WebDriverBy::cssSelector('#password1'))->getAttribute('value'));
         $this->assertFalse($client->findElement(WebDriverBy::cssSelector('#savePassword'))->isEnabled());
@@ -72,10 +72,10 @@ final class PasswordChangeTest extends PantherTestCase
         $this->login($client, 'user', 'user');
         $client->waitFor('h3');
         $client->request('GET', '/en/user/security');
-        $client->waitFor('[data-target="#changePassword"]');
+        $client->waitFor('[data-bs-target="#changePassword"]');
 
         // Open the modal window
-        $client->executeScript('$(\'[data-target="#changePassword"]\').click()');
+        $client->findElement(WebDriverBy::cssSelector('[data-bs-target="#changePassword"]'))->click();
         $crawler = $client->waitForVisibility('#passwordForm');
 
         // Fill password

@@ -33,7 +33,7 @@ class UpdateMetroFieldSubscriber implements EventSubscriberInterface
                 'placeholder' => 'placeholder.select_metro_station',
                 'choice_label' => 'name',
                 'attr' => [
-                    'class' => 'form-control',
+                    'class' => 'form-select',
                 ],
                 'required' => false,
                 'label' => 'label.metro_station_name',

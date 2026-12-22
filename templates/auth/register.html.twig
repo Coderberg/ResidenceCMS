@@ -16,7 +16,7 @@
                 <div class="card-header">{{ 'title.register' | trans }}</div>
                 <div class="card-body">
 
-                    {% form_theme registrationForm 'bootstrap_4_layout.html.twig' %}
+                    {% form_theme registrationForm 'bootstrap_5_layout.html.twig' %}
 
                     {{ form_start(registrationForm) }}
                     {{ form_row(registrationForm.username) }}
@@ -24,7 +24,7 @@
                     {{ form_row(registrationForm.password) }}
                     {{ form_row(registrationForm.agreeTerms) }}
 
-                    <div class="form-group row mb-0">
+                    <div class="row mb-0">
                         <div class="col-md-12">
                             <button type="submit" class="btn btn-primary">
                                 {{ 'action.register'|trans }}

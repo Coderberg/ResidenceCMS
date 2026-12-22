@@ -1,1 +1,51 @@
-@import "~ekko-lightbox/dist/ekko-lightbox";
+.ekko-lightbox {
+  .modal-content {
+    background: transparent;
+  }
+
+  .modal-header {
+    justify-content: flex-end;
+    padding: 0.5rem 0;
+  }
+
+  .ekko-lightbox-image {
+    max-height: 85vh;
+  }
+
+  .ekko-lightbox-nav-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    pointer-events: none;
+  }
+
+  .ekko-lightbox-nav-overlay a {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    color: #fff;
+    font-size: 30px;
+    opacity: 0;
+    transition: opacity 0.5s;
+    pointer-events: auto;
+    text-decoration: none;
+  }
+
+  .ekko-lightbox-nav-overlay a span {
+    padding: 0 30px;
+  }
+
+  .ekko-lightbox-nav-overlay a:last-child span {
+    margin-left: auto;
+    text-align: right;
+  }
+
+  .ekko-lightbox-nav-overlay a:hover,
+  .ekko-lightbox-nav-overlay a:focus {
+    opacity: 1;
+  }
+
+  .ekko-lightbox-nav-overlay a.disabled {
+    visibility: hidden;
+  }
+}

@@ -26,7 +26,7 @@ final class ResettingControllerTest extends WebTestCase
 
         $client->submit($form);
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('.form-error-message', "We can't find a user with that e-mail address.");
+        $this->assertSelectorTextContains('.invalid-feedback', "We can't find a user with that e-mail address.");
 
         $form = $crawler->selectButton('Send Password Reset Link')->form([
             'user_email[email]' => 'admin@admin.com',

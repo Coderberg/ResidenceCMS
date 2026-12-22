@@ -36,7 +36,7 @@ class AddAgentFieldSubscriber implements EventSubscriberInterface
                 'class' => User::class,
                 'choice_label' => 'profile.full_name',
                 'attr' => [
-                    'class' => 'form-control',
+                    'class' => 'form-select',
                 ],
                 'label' => 'label.agent',
                 'data' => $this->security->getUser(),

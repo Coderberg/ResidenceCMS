@@ -39,7 +39,7 @@ final class PropertyShowJsTest extends PantherTestCase
         $client->waitForVisibility('.ekko-lightbox, .modal.show');
         $this->assertSelectorExists('.ekko-lightbox, .modal.show img');
         $client->executeScript(
-            'document.querySelector(".ekko-lightbox .close, .modal.show [data-dismiss=modal], .modal.show .close")?.click();'
+            'document.querySelector(".ekko-lightbox .btn-close, .modal.show [data-bs-dismiss=modal], .modal.show .btn-close")?.click();'
         );
         $client->getKeyboard()->pressKey(WebDriverKeys::ESCAPE);
         $client->waitForInvisibility('.ekko-lightbox, .modal.show');

@@ -5,7 +5,7 @@
 {% block stylesheets %}
     {{ encore_entry_link_tags('css/select2') }}
 
-    <link href="{{ asset('libs/summernote/0.8.20/summernote-bs4.css') }}" rel="stylesheet"/>
+    <link href="{{ asset('libs/summernote/0.8.20/summernote-bs5.css') }}" rel="stylesheet"/>
 {% endblock %}
 
 {% block body %}
@@ -17,7 +17,7 @@
 
         <div class="card-body">
 
-            {% form_theme form 'bootstrap_4_layout.html.twig' %}
+            {% form_theme form 'bootstrap_5_layout.html.twig' %}
 
             {{ form_start(form) }}
 
@@ -70,7 +70,7 @@
             {{ form_row(form.property_description.meta_title) }}
             {{ form_row(form.property_description.meta_description) }}
 
-            <div class="form-group row">
+            <div class="mb-3 row">
                 <div class="col-md-6 col-lg-8 mb-3">
                     {{ form_row(form.address) }}
                 </div>
@@ -100,25 +100,25 @@
 
             {{ form_row(form.available_now) }}
 
-            <div class="form-group">
+            <div class="mb-3">
                 {{ form_row(form.features) }}
 
-                <p><small><a class="ml-2" href="{{ path('admin_feature') }}">
+                <p><small><a class="ms-2" href="{{ path('admin_feature') }}">
                             {{ 'action.edit'|trans }} {{ 'features'|trans }}
                         </a></small></p>
             </div>
 
-            <div class="form-group">
+            <div class="mb-3">
                 {{ form_row(form.priority_number) }}
 
-                <p><small class="ml-2">{{ 'label.priority_number.help'|trans }}</small></p>
+                <p><small class="ms-2">{{ 'label.priority_number.help'|trans }}</small></p>
             </div>
 
             {{ form_row(form.author) }}
             {{ form_row(form.property_description.content) }}
             {{ form_row(form.state) }}
 
-            <div class="form-group">
+            <div class="mb-3">
 
                 <button type="submit" class="btn btn-primary">
                     {{ 'action.save' | trans }}
@@ -138,6 +138,6 @@
     {{ encore_entry_script_tags('js/city') }}
     {{ encore_entry_script_tags('js/select2') }}
 
-    <script src="{{ asset('libs/summernote/0.8.20/summernote-bs4.min.js') }}"></script>
+    <script src="{{ asset('libs/summernote/0.8.20/summernote-bs5.min.js') }}"></script>
 
 {% endblock %}

@@ -36,20 +36,20 @@ final class MenuType extends AbstractType
             ->add('locale', LanguageType::class)
             ->add('nofollow', null, [
                 'attr' => [
-                    'class' => 'custom-control-input',
+                    'class' => 'form-check-input',
                 ],
                 'label' => 'label.nofollow',
                 'label_attr' => [
-                    'class' => 'custom-control-label',
+                    'class' => 'form-check-label',
                 ],
             ])
             ->add('new_tab', null, [
                 'attr' => [
-                    'class' => 'custom-control-input',
+                    'class' => 'form-check-input',
                 ],
                 'label' => 'label.new_tab',
                 'label_attr' => [
-                    'class' => 'custom-control-label',
+                    'class' => 'form-check-label',
                 ],
             ]);
     }

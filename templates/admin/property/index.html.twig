@@ -15,10 +15,10 @@
         </div>
 
         <div class="col-12 col-lg-6 col-md-6 col-sm-auto">
-            <div class="form-group row justify-content-end">
-                <label for="sort_by" class="col-auto col-form-label">{{ 'label.sort_by'|trans }}:</label>
+            <div class="mb-3 row justify-content-end">
+                <label class="col-auto col-form-label" for="sort_by">{{ 'label.sort_by'|trans }}:</label>
                 <div class="col-auto">
-                    <select class="form-control" id="sort_by" name="sort_by">
+                    <select class="form-select" id="sort_by" name="sort_by">
                         <option value="id" {% if searchParams.sort_by == 'id' %} selected{% endif %}>
                             {{ 'option.latest'|trans }}
                         </option>
@@ -29,8 +29,8 @@
                     </select>
                 </div>
 
-                <div class="col-auto pl-0">
-                    <select class="form-control" id="state" name="state" aria-label="{{ 'label.moderation_status'|trans }}">
+                <div class="col-auto ps-0">
+                    <select class="form-select" id="state" name="state" aria-label="{{ 'label.moderation_status'|trans }}">
                         <option value="published" {% if searchParams.state == 'published' %} selected{% endif %}>
                             {{ 'option.published'|trans }}
                         </option>
