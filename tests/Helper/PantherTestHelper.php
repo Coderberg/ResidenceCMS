@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Helper;
 
+use Facebook\WebDriver\Exception\WebDriverException;
 use Facebook\WebDriver\WebDriverBy;
 use Symfony\Component\DomCrawler\Crawler;
 use Symfony\Component\Panther\Client as PantherClient;
@@ -36,7 +37,41 @@ trait PantherTestHelper
 
     public function waitForJQuery(PantherClient $client): void
     {
-        $client->wait()->until(static fn (): bool => 0 === (int) $client->executeScript('return window.jQuery ? jQuery.active : 0;'));
+        $client->wait()->until(static function () use ($client): bool {
+            try {
+                return true === $client->executeScript(
+                    'return document.readyState === "complete" && !!window.jQuery && 0 === jQuery.active;'
+                );
+            } catch (WebDriverException) {
+                return false;
+            }
+        });
+    }
+
+    /**
+     * Remember the current document so a later full reload can be detected.
+     */
+    public function preparePageReloadCheck(PantherClient $client): void
+    {
+        $client->executeScript('window.__pantherReloadMarker = true;');
+    }
+
+    /**
+     * Wait until the marked document is gone and the next document is ready.
+     */
+    public function waitForPageReload(PantherClient $client): void
+    {
+        $client->wait()->until(static function () use ($client): bool {
+            try {
+                return true === $client->executeScript(
+                    'return typeof window.__pantherReloadMarker === "undefined" && document.readyState === "complete";'
+                );
+            } catch (WebDriverException) {
+                return false;
+            }
+        });
+
+        $this->waitForJQuery($client);
     }
 
     public function selectByVisibleText(PantherClient $client, string $selector, string $text): void
@@ -71,7 +106,9 @@ trait PantherTestHelper
     public function confirmBootbox(PantherClient $client): void
     {
         $client->waitForVisibility('.bootbox.modal');
+        $client->waitForVisibility('.bootbox .btn-danger, .bootbox .btn-primary');
         $client->findElement(WebDriverBy::cssSelector('.bootbox .btn-danger, .bootbox .btn-primary'))->click();
+        $client->waitForInvisibility('.bootbox.modal');
     }
 
     public function cancelBootbox(PantherClient $client): void

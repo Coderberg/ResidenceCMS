@@ -7,6 +7,7 @@ namespace App\Tests\E2E\User;
 use App\Tests\Helper\PantherTestHelper;
 use Facebook\WebDriver\Exception\NoSuchElementException;
 use Facebook\WebDriver\Exception\TimeoutException;
+use Facebook\WebDriver\Exception\WebDriverException;
 use Symfony\Component\Panther\Client;
 use Symfony\Component\Panther\PantherTestCase;
 
@@ -25,14 +26,16 @@ final class PhotoJsTest extends PantherTestCase
         $photoPage = $this->openUserPhotoPage($client);
 
         $initialIds = $this->photoIds($client);
+        $this->preparePageReloadCheck($client);
         $this->uploadToDropzone($client, $this->fixtureFile('images/bg.jpg'));
-        $client->wait()->until(fn (): bool => \count($this->photoIds($client)) > \count($initialIds));
+        // Dropzone reloads the page after the queue completes.
+        $this->waitForPageReload($client);
+        $this->waitForPhotoManagerReady($client);
 
         $uploadedIds = $this->photoIds($client);
         $newIds = array_values(array_diff($uploadedIds, $initialIds));
         $this->assertCount(1, $newIds);
 
-        $client->waitFor('.dz-hidden-input');
         $client->executeScript(\sprintf(
             'window.jQuery("#%s [data-type=delete]").trigger("click");',
             $newIds[0]
@@ -40,19 +43,18 @@ final class PhotoJsTest extends PantherTestCase
         $this->cancelBootbox($client);
         $this->assertSame($uploadedIds, $this->photoIds($client));
 
+        $this->preparePageReloadCheck($client);
         $client->executeScript(\sprintf(
             'window.jQuery("#%s [data-type=delete]").trigger("click");',
             $newIds[0]
         ));
         $this->confirmBootbox($client);
-        $client->wait()->until(fn (): bool => $this->photoIds($client) === $initialIds);
+        $this->waitForPageReload($client);
+        $this->waitForPhotoManagerReady($client);
         $this->assertSame($initialIds, $this->photoIds($client));
 
-        $client->waitFor('.dz-hidden-input');
         $firstPhotoId = $initialIds[0];
-        $client->waitFor('.btn-reorder');
-        $client->executeScript('document.querySelector(".btn-reorder").click();');
-        $client->waitForVisibility('.reorder-help');
+        $this->enterPhotoReorderMode($client);
         $this->assertStringContainsString(
             'Save reordering',
             (string) $client->executeScript('return document.querySelector(".btn-reorder").textContent;')
@@ -62,23 +64,15 @@ final class PhotoJsTest extends PantherTestCase
             'const list = document.querySelector(".reorder-ul");
             list.appendChild(list.firstElementChild);'
         );
-        $client->executeScript('document.querySelector(".btn-reorder").click();');
-        $client->wait()->until(static function () use ($client, $firstPhotoId): bool {
-            $currentFirst = $client->executeScript('return document.querySelector(".reorder-ul li")?.id;');
+        $this->savePhotoOrder($client);
+        $this->assertNotSame($firstPhotoId, $this->photoIds($client)[0]);
 
-            return \is_string($currentFirst) && $currentFirst !== $firstPhotoId;
-        });
-
-        $client->waitFor('.dz-hidden-input');
-        $client->waitFor('.btn-reorder');
-        $client->executeScript('document.querySelector(".btn-reorder").click();');
-        $client->waitForVisibility('.reorder-help');
+        $this->enterPhotoReorderMode($client);
         $client->executeScript(
             'const list = document.querySelector(".reorder-ul");
             list.insertBefore(list.lastElementChild, list.firstElementChild);'
         );
-        $client->executeScript('document.querySelector(".btn-reorder").click();');
-        $client->wait()->until(fn (): bool => $this->photoIds($client) === $initialIds);
+        $this->savePhotoOrder($client);
         $this->assertSame($initialIds, $this->photoIds($client));
         $this->assertNotSame('', $photoPage);
     }
@@ -93,9 +87,34 @@ final class PhotoJsTest extends PantherTestCase
 
         $photoPage = '/en/user/photo/'.$matches[1].'/edit';
         $client->request('GET', $photoPage);
-        $client->waitFor('.js-photo-dropzone, .dz-hidden-input');
+        $this->waitForPhotoManagerReady($client);
 
         return $photoPage;
+    }
+
+    private function waitForPhotoManagerReady(Client $client): void
+    {
+        // Dropzone creates the hidden file input after photo.js runs on document ready.
+        $client->waitFor('.dz-hidden-input');
+        $client->waitFor('.btn-reorder');
+        $client->waitForEnabled('.btn-reorder');
+        $this->waitForJQuery($client);
+    }
+
+    private function enterPhotoReorderMode(Client $client): void
+    {
+        $this->waitForPhotoManagerReady($client);
+        $client->executeScript('document.querySelector(".btn-reorder").click();');
+        $client->waitForVisibility('.reorder-help');
+    }
+
+    private function savePhotoOrder(Client $client): void
+    {
+        $this->preparePageReloadCheck($client);
+        $client->executeScript('document.querySelector(".btn-reorder").click();');
+        // Saving posts the new order over AJAX and then reloads the page.
+        $this->waitForPageReload($client);
+        $this->waitForPhotoManagerReady($client);
     }
 
     /**
@@ -103,10 +122,14 @@ final class PhotoJsTest extends PantherTestCase
      */
     private function photoIds(Client $client): array
     {
-        /** @var list<string> $ids */
-        $ids = $client->executeScript(
-            'return Array.from(document.querySelectorAll(".reorder-ul li")).map((item) => item.id);'
-        );
+        try {
+            /** @var list<string> $ids */
+            $ids = $client->executeScript(
+                'return Array.from(document.querySelectorAll(".reorder-ul li")).map((item) => item.id);'
+            );
+        } catch (WebDriverException) {
+            return [];
+        }
 
         return $ids;
     }

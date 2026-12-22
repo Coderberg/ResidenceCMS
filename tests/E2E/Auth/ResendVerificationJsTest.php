@@ -57,7 +57,7 @@ final class ResendVerificationJsTest extends PantherTestCase
             'user[password]' => self::USERNAME,
         ]);
         $client->submit($form);
-        $client->waitFor('table');
+        $client->waitForElementToContain('table', self::USERNAME);
         $this->assertSelectorTextContains('table', self::USERNAME);
         $this->logout($client);
     }
@@ -67,6 +67,7 @@ final class ResendVerificationJsTest extends PantherTestCase
         $this->login($client, 'admin', 'admin');
         $crawler = $client->request('GET', '/en/admin/user');
         $client->waitFor('table');
+        $this->waitForJQuery($client);
 
         $row = $crawler->filter('tr')->reduce(
             static fn ($node): bool => str_contains($node->text(), self::USERNAME)
@@ -79,8 +80,10 @@ final class ResendVerificationJsTest extends PantherTestCase
         }
 
         $row->filter('[data-type="delete"]')->click();
+        $this->preparePageReloadCheck($client);
         $this->confirmBootbox($client);
-        $client->waitFor('table');
+        $this->waitForPageReload($client);
+        $client->waitForElementToNotContain('table', self::USERNAME);
         $this->assertSelectorTextNotContains('table', self::USERNAME);
         $this->logout($client);
     }
