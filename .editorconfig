@@ -1,4 +1,7 @@
-; top-most EditorConfig file
+# EditorConfig helps developers define and maintain consistent
+# coding styles between different editors and IDEs
+# editorconfig.org
+
 root = true
 
 ; Unix-style newlines
@@ -12,8 +15,12 @@ trim_trailing_whitespace = true
 indent_style = space
 indent_size = 4
 
-[*.php]
-ij_php_comma_after_last_array_element = true
-ij_php_blank_lines_before_return_statement = 1
-ij_php_blank_lines_after_opening_tag = 1
-ij_php_space_after_type_cast = true
+[**/{Dockerfile,Caddyfile,*.sh}]
+indent_style = tab
+
+[{compose.*yaml,.devcontainer/compose.*yaml,.github/**/*.yaml}]
+indent_size = 2
+
+[**.md]
+indent_size = unset
+indent_style = unset
