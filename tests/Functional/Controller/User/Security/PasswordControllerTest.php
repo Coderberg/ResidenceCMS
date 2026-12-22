@@ -13,8 +13,8 @@ final class PasswordControllerTest extends WebTestCase
 {
     use WebTestHelper;
 
-    private const TEMP_PASSWORD = 'TestPassword123';
-    private const ENDPOINT = '/en/user/password';
+    private const string TEMP_PASSWORD = 'TestPassword123';
+    private const string ENDPOINT = '/en/user/password';
 
     public function testPasswordChangeWithoutToken(): void
     {

@@ -15,7 +15,7 @@ final class ResendVerificationJsTest extends PantherTestCase
 {
     use PantherTestHelper;
 
-    private const USERNAME = 'e2eunverified';
+    private const string USERNAME = 'e2eunverified';
 
     /**
      * @throws NoSuchElementException

@@ -25,28 +25,28 @@ class City
     /**
      * @var Collection<int, Property>
      */
-    #[ORM\OneToMany(mappedBy: 'city', targetEntity: Property::class)]
+    #[ORM\OneToMany(targetEntity: Property::class, mappedBy: 'city')]
     private Collection $properties;
 
     /**
      * @var Collection<int, District>
      */
-    #[ORM\OneToMany(mappedBy: 'city', targetEntity: District::class)]
-    #[ORM\OrderBy(['name' => 'ASC'])]
+    #[ORM\OneToMany(targetEntity: District::class, mappedBy: 'city')]
+    #[ORM\OrderBy(['name' => \SortDirection::Ascending])]
     private Collection $districts;
 
     /**
      * @var Collection<int, Neighborhood>
      */
-    #[ORM\OneToMany(mappedBy: 'city', targetEntity: Neighborhood::class)]
-    #[ORM\OrderBy(['name' => 'ASC'])]
+    #[ORM\OneToMany(targetEntity: Neighborhood::class, mappedBy: 'city')]
+    #[ORM\OrderBy(['name' => \SortDirection::Ascending])]
     private Collection $neighborhoods;
 
     /**
      * @var Collection<int, Metro>
      */
-    #[ORM\OneToMany(mappedBy: 'city', targetEntity: Metro::class, orphanRemoval: true)]
-    #[ORM\OrderBy(['name' => 'ASC'])]
+    #[ORM\OneToMany(targetEntity: Metro::class, mappedBy: 'city', orphanRemoval: true)]
+    #[ORM\OrderBy(['name' => \SortDirection::Ascending])]
     private Collection $metro_stations;
 
     #[ORM\Column(type: Types::STRING, length: 255, nullable: true)]

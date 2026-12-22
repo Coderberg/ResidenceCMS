@@ -12,8 +12,8 @@ final class MapSettingsControllerTest extends WebTestCase
 {
     use WebTestHelper;
 
-    private const MAP_SETTINGS_PAGE = '/en/admin/settings/map';
-    private const TEST_KEY = 'Yandex Maps Key';
+    private const string MAP_SETTINGS_PAGE = '/en/admin/settings/map';
+    private const string TEST_KEY = 'Yandex Maps Key';
 
     public function testAdminEditSettings(): void
     {

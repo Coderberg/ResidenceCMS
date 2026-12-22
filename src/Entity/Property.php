@@ -22,7 +22,7 @@ class Property
     use EntityLocationTrait;
     use EntityTimestampableTrait;
 
-    final public const INVERSED_BY = 'properties';
+    final public const string INVERSED_BY = 'properties';
 
     #[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'properties')]
     #[ORM\JoinColumn(nullable: false)]
@@ -66,8 +66,8 @@ class Property
     /**
      * @var Collection<int, Photo>
      */
-    #[ORM\OneToMany(mappedBy: 'property', targetEntity: Photo::class, orphanRemoval: true)]
-    #[ORM\OrderBy(['sort_order' => 'ASC'])]
+    #[ORM\OneToMany(targetEntity: Photo::class, mappedBy: 'property', orphanRemoval: true)]
+    #[ORM\OrderBy(['sort_order' => \SortDirection::Ascending])]
     private Collection $photos;
 
     /**
@@ -79,7 +79,7 @@ class Property
     #[ORM\Column(type: Types::INTEGER)]
     private ?int $priority_number = null;
 
-    #[ORM\OneToOne(mappedBy: 'property', targetEntity: PropertyDescription::class, cascade: ['persist', 'remove'])]
+    #[ORM\OneToOne(targetEntity: PropertyDescription::class, mappedBy: 'property', cascade: ['persist', 'remove'])]
     private ?PropertyDescription $propertyDescription = null;
 
     public function __construct()

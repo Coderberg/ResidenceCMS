@@ -16,7 +16,7 @@ final class PasswordChangeTest extends PantherTestCase
     use PantherTestHelper;
     use WebTestHelper;
 
-    private const TEMP_PASSWORD = '123changePassword';
+    private const string TEMP_PASSWORD = '123changePassword';
 
     /**
      * @throws NoSuchElementException

@@ -20,7 +20,7 @@ class Profile
     #[ORM\Column(type: Types::STRING, length: 255, nullable: true)]
     private ?string $phone = null;
 
-    #[ORM\OneToOne(inversedBy: 'profile', targetEntity: User::class, cascade: ['persist', 'remove'])]
+    #[ORM\OneToOne(targetEntity: User::class, inversedBy: 'profile', cascade: ['persist', 'remove'])]
     #[ORM\JoinColumn(nullable: false)]
     private ?User $user = null;
 

@@ -11,7 +11,7 @@ use App\Entity\Settings;
 
 final class SimilarRepository extends PropertyRepository
 {
-    public const NUM_ITEMS = 6;
+    public const int NUM_ITEMS = 6;
 
     /**
      * @return list<Property>

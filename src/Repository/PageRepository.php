@@ -53,7 +53,7 @@ final class PageRepository extends ServiceEntityRepository
     public function findLatest(Request $request): PaginationInterface
     {
         $qb = $this->createQueryBuilder('p')
-            ->orderBy('p.id', 'DESC');
+            ->orderBy('p.id', \SortDirection::Descending);
 
         return $this->createPaginator($qb->getQuery(), $request);
     }

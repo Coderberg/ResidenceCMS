@@ -21,8 +21,8 @@ class Neighborhood
     use EntityNameTrait;
     use PropertyTrait;
 
-    final public const MAPPED_BY = 'neighborhood';
-    final public const INVERSED_BY = 'neighborhoods';
-    final public const GETTER = 'getNeighborhood';
-    final public const SETTER = 'setNeighborhood';
+    final public const string MAPPED_BY = 'neighborhood';
+    final public const string INVERSED_BY = 'neighborhoods';
+    final public const string GETTER = 'getNeighborhood';
+    final public const string SETTER = 'setNeighborhood';
 }

@@ -11,9 +11,9 @@ use Doctrine\Persistence\ObjectManager;
 
 final class PageFixtures extends Fixture
 {
-    private const ABOUT_US_SLUG = 'About Us';
+    private const string ABOUT_US_SLUG = 'About Us';
 
-    private const CONTACT_SLUG = 'Contact';
+    private const string CONTACT_SLUG = 'Contact';
 
     public function load(ObjectManager $manager): void
     {

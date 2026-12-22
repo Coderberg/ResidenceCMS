@@ -25,7 +25,7 @@ final class UserPropertyRepository extends PropertyRepository
             $qb->andWhere("p.state != 'published'");
         }
 
-        $qb->orderBy('p.id', 'DESC')
+        $qb->orderBy('p.id', \SortDirection::Descending)
             ->setParameter('id', $params['user']);
 
         return $this->createPaginator($qb->getQuery(), $params['page']);

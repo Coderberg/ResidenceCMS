@@ -6,10 +6,13 @@ namespace App\Validator;
 
 use Symfony\Component\Validator\Constraint;
 
-/**
- * @Annotation
- */
 class ConfirmPassword extends Constraint
 {
-    public string $message = 'password.mismatch';
+    public function __construct(
+        public string $message = 'password.mismatch',
+        ?array $groups = null,
+        mixed $payload = null,
+    ) {
+        parent::__construct(null, $groups, $payload);
+    }
 }

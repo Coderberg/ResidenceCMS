@@ -21,14 +21,14 @@ final class ConfirmPasswordValidatorTest extends ConstraintValidatorTestCase
 
     public function testNullIsValid(): void
     {
-        $this->validator->validate(null, new ConfirmPassword());
+        $this->validate(null, new ConfirmPassword());
 
         $this->assertNoViolation();
     }
 
     public function testEmptyStringIsValid(): void
     {
-        $this->validator->validate('', new ConfirmPassword());
+        $this->validate('', new ConfirmPassword());
 
         $this->assertNoViolation();
     }
@@ -37,7 +37,7 @@ final class ConfirmPasswordValidatorTest extends ConstraintValidatorTestCase
     {
         $this->setRoot($this->createPasswordForm('secret'));
 
-        $this->validator->validate('secret', new ConfirmPassword());
+        $this->validate('secret', new ConfirmPassword());
 
         $this->assertNoViolation();
     }
@@ -46,7 +46,7 @@ final class ConfirmPasswordValidatorTest extends ConstraintValidatorTestCase
     {
         $this->setRoot($this->createPasswordForm('secret'));
 
-        $this->validator->validate('other', new ConfirmPassword());
+        $this->validate('other', new ConfirmPassword());
 
         $this->buildViolation('password.mismatch')
             ->atPath('property.path.password_confirmation')

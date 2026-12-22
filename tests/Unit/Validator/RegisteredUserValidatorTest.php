@@ -26,14 +26,14 @@ final class RegisteredUserValidatorTest extends ConstraintValidatorTestCase
 
     public function testNullIsValid(): void
     {
-        $this->validator->validate(null, new RegisteredUser());
+        $this->validate(null, new RegisteredUser());
 
         $this->assertNoViolation();
     }
 
     public function testEmptyStringIsValid(): void
     {
-        $this->validator->validate('', new RegisteredUser());
+        $this->validate('', new RegisteredUser());
 
         $this->assertNoViolation();
     }
@@ -42,7 +42,7 @@ final class RegisteredUserValidatorTest extends ConstraintValidatorTestCase
     {
         $this->userRepository->method('findOneBy')->willReturn(new User());
 
-        $this->validator->validate('admin@admin.com', new RegisteredUser());
+        $this->validate('admin@admin.com', new RegisteredUser());
 
         $this->assertNoViolation();
     }
@@ -52,7 +52,7 @@ final class RegisteredUserValidatorTest extends ConstraintValidatorTestCase
         $this->userRepository->method('findOneBy')->willReturn(null);
         $constraint = new RegisteredUser();
 
-        $this->validator->validate('missing@example.com', $constraint);
+        $this->validate('missing@example.com', $constraint);
 
         $this->buildViolation($constraint->message)->assertRaised();
     }

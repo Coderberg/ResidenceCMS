@@ -21,8 +21,8 @@ class District
     use EntityNameTrait;
     use PropertyTrait;
 
-    final public const MAPPED_BY = 'district';
-    final public const INVERSED_BY = 'districts';
-    final public const GETTER = 'getDistrict';
-    final public const SETTER = 'setDistrict';
+    final public const string MAPPED_BY = 'district';
+    final public const string INVERSED_BY = 'districts';
+    final public const string GETTER = 'getDistrict';
+    final public const string SETTER = 'setDistrict';
 }

@@ -15,7 +15,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class GoogleAuthenticatorController extends AbstractController implements AjaxController
 {
-    private const ENDPOINT = '/user/google_authenticator_code';
+    private const string ENDPOINT = '/user/google_authenticator_code';
 
     public function __construct(private readonly GoogleAuthenticatorService $service)
     {

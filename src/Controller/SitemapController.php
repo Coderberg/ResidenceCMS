@@ -12,7 +12,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class SitemapController extends AbstractController
 {
-    private const DEFAULTS = ['_format' => 'xml'];
+    private const array DEFAULTS = ['_format' => 'xml'];
 
     #[Route(path: '/sitemap.xml', name: 'sitemap', defaults: self::DEFAULTS)]
     public function siteMap(): Response

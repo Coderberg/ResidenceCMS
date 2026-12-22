@@ -14,8 +14,8 @@ final class CurrencyControllerTest extends WebTestCase
 {
     use WebTestHelper;
 
-    private const CURRENCY = 'NEW';
-    private const EDITED = 'EDT';
+    private const string CURRENCY = 'NEW';
+    private const string EDITED = 'EDT';
 
     /**
      * This test changes the database contents by creating a new Currency.

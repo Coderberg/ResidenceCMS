@@ -14,9 +14,9 @@ final class CategoryControllerTest extends WebTestCase
 {
     use WebTestHelper;
 
-    private const NAME = 'Test';
-    private const SLUG = 'test';
-    private const EDITED_NAME = 'Edited';
+    private const string NAME = 'Test';
+    private const string SLUG = 'test';
+    private const string EDITED_NAME = 'Edited';
 
     /**
      * This test changes the database contents by creating a new Category.

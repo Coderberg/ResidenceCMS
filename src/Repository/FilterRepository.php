@@ -53,8 +53,8 @@ final class FilterRepository extends PropertyRepository
 
         // Sort by
         ('id' === $params['sort_by'])
-            ? $qb->orderBy('p.id', 'DESC')
-            : $qb->orderBy('p.priority_number', 'DESC');
+            ? $qb->orderBy('p.id', \SortDirection::Descending)
+            : $qb->orderBy('p.priority_number', \SortDirection::Descending);
 
         return $this->createPaginator($qb->getQuery(), $params['page']);
     }

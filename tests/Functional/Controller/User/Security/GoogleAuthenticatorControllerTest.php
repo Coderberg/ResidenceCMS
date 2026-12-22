@@ -15,9 +15,9 @@ final class GoogleAuthenticatorControllerTest extends WebTestCase
 {
     use WebTestHelper;
 
-    private const ENDPOINT = '/en/user/google_authenticator_code';
+    private const string ENDPOINT = '/en/user/google_authenticator_code';
 
-    private const SECRET = 'KHVG3HBMNEHEKMBIK3RKPJTFJOE2WTESRUZDYQLPSTKUVBFWSVKA';
+    private const string SECRET = 'KHVG3HBMNEHEKMBIK3RKPJTFJOE2WTESRUZDYQLPSTKUVBFWSVKA';
 
     public function testAuthCodeWithoutCsrfToken(): void
     {

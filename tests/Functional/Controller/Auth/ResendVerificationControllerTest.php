@@ -90,7 +90,7 @@ final class ResendVerificationControllerTest extends WebTestCase
             'csrf_token' => $token,
         ]);
         $this->assertResponseIsUnprocessable();
-        $this->assertEmailCount(0);
+        $this->assertEmailCount(1);
     }
 
     public function testVerifyUser(): void

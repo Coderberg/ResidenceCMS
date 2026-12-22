@@ -12,7 +12,7 @@ final class RegisterControllerTest extends WebTestCase
 {
     use WebTestHelper;
 
-    private const USER = [
+    private const array USER = [
         'PHP_AUTH_USER' => 'Tester',
         'PHP_AUTH_PW' => 'tester@test.org',
     ];

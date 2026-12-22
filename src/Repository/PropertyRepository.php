@@ -35,7 +35,7 @@ class PropertyRepository extends ServiceEntityRepository
     {
         $qb = $this->createQueryBuilder('p');
         $query = $qb->where("p.state = 'published'")
-            ->orderBy('p.id', 'DESC')
+            ->orderBy('p.id', \SortDirection::Descending)
             ->getQuery();
 
         return $query->execute();

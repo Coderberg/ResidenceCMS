@@ -15,10 +15,10 @@ final class PageControllerTest extends WebTestCase
 {
     use WebTestHelper;
 
-    private const TITLE = 'Test';
-    private const SLUG = 'test';
-    private const LOCALE = 'en';
-    private const EDITED_TITLE = 'Edited';
+    private const string TITLE = 'Test';
+    private const string SLUG = 'test';
+    private const string LOCALE = 'en';
+    private const string EDITED_TITLE = 'Edited';
 
     /**
      * This test changes the database contents by creating a new Page.

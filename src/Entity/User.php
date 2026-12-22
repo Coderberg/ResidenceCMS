@@ -27,11 +27,11 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, TwoFact
     /**
      * Requests older than this many seconds will be considered expired.
      */
-    final public const RETRY_TTL = 3600;
+    final public const int RETRY_TTL = 3600;
     /**
      * Maximum time that the confirmation token will be valid.
      */
-    final public const TOKEN_TTL = 43200;
+    final public const int TOKEN_TTL = 43200;
 
     #[ORM\Column(type: Types::STRING, unique: true)]
     #[Assert\NotBlank]
@@ -52,7 +52,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, TwoFact
     /**
      * @var Collection<int, Property>
      */
-    #[ORM\OneToMany(mappedBy: 'author', targetEntity: Property::class)]
+    #[ORM\OneToMany(targetEntity: Property::class, mappedBy: 'author')]
     private Collection $properties;
 
     #[ORM\Column(type: Types::STRING, length: 255, nullable: true)]
@@ -61,7 +61,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, TwoFact
     #[ORM\Column(type: Types::DATETIMETZ_MUTABLE, nullable: true)]
     private ?\DateTimeInterface $password_requested_at = null;
 
-    #[ORM\OneToOne(mappedBy: 'user', targetEntity: Profile::class, cascade: ['persist', 'remove'])]
+    #[ORM\OneToOne(targetEntity: Profile::class, mappedBy: 'user', cascade: ['persist', 'remove'])]
     private ?Profile $profile = null;
 
     #[ORM\Column(type: Types::DATETIMETZ_MUTABLE, nullable: true)]
@@ -129,16 +129,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, TwoFact
     public function setRoles(array $roles): void
     {
         $this->roles = $roles;
-    }
-
-    /**
-     * Removes sensitive data from the user.
-     */
-    #[\Deprecated]
-    public function eraseCredentials(): void
-    {
-        // if you had a plainPassword property, you'd nullify it here
-        // $this->plainPassword = null;
     }
 
     /**

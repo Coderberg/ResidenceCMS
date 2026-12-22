@@ -1,12 +1,12 @@
 ![GitHub](https://img.shields.io/github/license/mashape/apistatus.svg) [![Scrutinizer Code Quality](https://scrutinizer-ci.com/g/Coderberg/ResidenceCMS/badges/quality-score.png?b=master)](https://scrutinizer-ci.com/g/Coderberg/ResidenceCMS/?branch=master) [![Testing with MySQL](https://github.com/Coderberg/ResidenceCMS/actions/workflows/mysql.yml/badge.svg)](https://github.com/Coderberg/ResidenceCMS/actions/workflows/mysql.yml)
 
-ResidenceCMS is a fast and lightweight Property Management System on top of [Symfony 7][1].
+ResidenceCMS is a fast and lightweight Property Management System on top of [Symfony 8][1].
 
 ![GitHub](https://raw.githubusercontent.com/Coderberg/ResidenceCMS/master/docs/images/screenshot.png)
 
 ## Requirements
 
-- PHP 8.4 or higher;
+- PHP 8.4.1 or higher;
 - PDO PHP Extension;
 - GD PHP extension
 - MySQL >= 5.7;

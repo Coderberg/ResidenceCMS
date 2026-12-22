@@ -19,7 +19,7 @@ use Symfony\Component\Validator\Constraints\Range;
  */
 final class MainSettingsType extends AbstractType
 {
-    private const CHOICES = [
+    private const array CHOICES = [
         'option.off' => '0',
         'option.on' => '1',
     ];

@@ -19,7 +19,7 @@ class DealType
     use EntityNameTrait;
     use PropertyTrait;
 
-    final public const MAPPED_BY = 'deal_type';
-    final public const GETTER = 'getDealType';
-    final public const SETTER = 'setDealType';
+    final public const string MAPPED_BY = 'deal_type';
+    final public const string GETTER = 'getDealType';
+    final public const string SETTER = 'setDealType';
 }

@@ -15,7 +15,7 @@ final class AdminJsTest extends PantherTestCase
 {
     use PantherTestHelper;
 
-    private const CATEGORY_NAME = 'E2E JS Category';
+    private const string CATEGORY_NAME = 'E2E JS Category';
 
     /**
      * @throws NoSuchElementException

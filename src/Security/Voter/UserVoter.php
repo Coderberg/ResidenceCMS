@@ -15,7 +15,7 @@ use Symfony\Component\Security\Core\User\UserInterface;
  */
 final class UserVoter extends Voter
 {
-    public const USE_HTML = 'USE_HTML';
+    public const string USE_HTML = 'USE_HTML';
 
     public function __construct(private readonly SettingsRepository $repository)
     {

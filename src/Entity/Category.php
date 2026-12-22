@@ -19,7 +19,7 @@ class Category
     use EntityNameTrait;
     use PropertyTrait;
 
-    final public const MAPPED_BY = 'category';
-    final public const GETTER = 'getCategory';
-    final public const SETTER = 'setCategory';
+    final public const string MAPPED_BY = 'category';
+    final public const string GETTER = 'getCategory';
+    final public const string SETTER = 'setCategory';
 }

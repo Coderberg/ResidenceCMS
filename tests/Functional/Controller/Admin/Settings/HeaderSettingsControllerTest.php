@@ -14,7 +14,7 @@ final class HeaderSettingsControllerTest extends WebTestCase
 {
     use WebTestHelper;
 
-    private const SETTINGS_PAGE_PATH = '/en/admin/settings/header';
+    private const string SETTINGS_PAGE_PATH = '/en/admin/settings/header';
 
     public function testUploadHeaderImage(): void
     {

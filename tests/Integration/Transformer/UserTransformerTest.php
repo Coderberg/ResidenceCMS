@@ -11,7 +11,7 @@ use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 final class UserTransformerTest extends KernelTestCase
 {
-    private const TEST_PASSWORD = 'My.Test@password';
+    private const string TEST_PASSWORD = 'My.Test@password';
 
     public function testTransform(): void
     {

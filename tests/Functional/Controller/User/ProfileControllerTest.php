@@ -13,7 +13,7 @@ final class ProfileControllerTest extends WebTestCase
 {
     use WebTestHelper;
 
-    private const TEST_DATA = [
+    private const array TEST_DATA = [
         'name' => 'Kristina R Maxwell',
         'phone' => '404-518-8373',
     ];

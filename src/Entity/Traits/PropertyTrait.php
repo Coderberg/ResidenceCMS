@@ -14,7 +14,7 @@ trait PropertyTrait
     /**
      * @var Collection<int, Property>
      */
-    #[ORM\OneToMany(mappedBy: self::MAPPED_BY, targetEntity: Property::class)]
+    #[ORM\OneToMany(targetEntity: Property::class, mappedBy: self::MAPPED_BY)]
     private Collection $properties;
 
     public function __construct()

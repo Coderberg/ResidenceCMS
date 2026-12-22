@@ -14,10 +14,10 @@ final class MenuControllerTest extends WebTestCase
 {
     use WebTestHelper;
 
-    private const TITLE = 'Custom Menu Item';
-    private const URL = '/?custom-link';
-    private const LOCALE = 'en';
-    private const EDITED_TITLE = 'Edited';
+    private const string TITLE = 'Custom Menu Item';
+    private const string URL = '/?custom-link';
+    private const string LOCALE = 'en';
+    private const string EDITED_TITLE = 'Edited';
 
     /**
      * This test changes the database contents by creating a new Item.

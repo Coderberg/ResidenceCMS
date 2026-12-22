@@ -19,9 +19,9 @@ final class GoogleAuthenticatorTest extends PantherTestCase
     use PantherTestHelper;
     use WebTestHelper;
 
-    private const PRIMARY_BUTTON = '.btn-primary';
+    private const string PRIMARY_BUTTON = '.btn-primary';
 
-    private const HOMEPAGE_TITLE = 'Popular Listing';
+    private const string HOMEPAGE_TITLE = 'Popular Listing';
 
     private static string $secret = 'initial';
 

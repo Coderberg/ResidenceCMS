@@ -14,8 +14,8 @@ final class FeatureControllerTest extends WebTestCase
 {
     use WebTestHelper;
 
-    private const FEATURE = 'New feature';
-    private const EDITED = 'Edited feature';
+    private const string FEATURE = 'New feature';
+    private const string EDITED = 'Edited feature';
 
     /**
      * This test changes the database contents by creating a new Feature.

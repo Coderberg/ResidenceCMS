@@ -9,7 +9,7 @@ use Symfony\Component\HttpFoundation\Request;
 
 final class SitemapControllerTest extends WebTestCase
 {
-    private const CONTENT_TYPE = 'text/xml; charset=UTF-8';
+    private const string CONTENT_TYPE = 'text/xml; charset=UTF-8';
 
     public function testSitemap(): void
     {

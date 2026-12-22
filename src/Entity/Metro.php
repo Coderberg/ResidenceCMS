@@ -21,8 +21,8 @@ class Metro
     use EntityNameTrait;
     use PropertyTrait;
 
-    final public const MAPPED_BY = 'metro_station';
-    final public const INVERSED_BY = 'metro_stations';
-    final public const GETTER = 'getMetroStation';
-    final public const SETTER = 'setMetroStation';
+    final public const string MAPPED_BY = 'metro_station';
+    final public const string INVERSED_BY = 'metro_stations';
+    final public const string GETTER = 'getMetroStation';
+    final public const string SETTER = 'setMetroStation';
 }
