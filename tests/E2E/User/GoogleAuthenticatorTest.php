@@ -165,7 +165,7 @@ final class GoogleAuthenticatorTest extends PantherTestCase
         $client->executeScript('$("#setUpAuthenticatorButton").click()');
         // #generatedSecret exists empty in the DOM; wait for the QR image which appears after AJAX
         $crawler = $client->waitFor('#generatedQrCode img');
-        $secret = trim($crawler->filter('#generatedSecret')->text());
+        $secret = mb_trim($crawler->filter('#generatedSecret')->text());
         $this->assertSame(52, mb_strlen($secret));
 
         self::$secret = $secret;

@@ -6,7 +6,7 @@
     "minimum-stability": "stable",
     "prefer-stable": true,
     "require": {
-        "php": "^8.2",
+        "php": "^8.4",
         "ext-ctype": "*",
         "ext-gd": "*",
         "doctrine/annotations": "^2.0",
@@ -79,7 +79,7 @@
     },
     "config": {
         "platform": {
-            "php": "8.2"
+            "php": "8.4"
         },
         "optimize-autoloader": true,
         "preferred-install": {

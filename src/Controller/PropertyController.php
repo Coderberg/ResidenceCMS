@@ -55,7 +55,7 @@ final class PropertyController extends BaseController
             $markers[] = [
                 'lat' => $latitude,
                 'lng' => $longitude,
-                'price' => trim(\sprintf(
+                'price' => mb_trim(\sprintf(
                     '%s%s %s',
                     $currency->getSymbolLeft() ?? '',
                     (string) $property->getPrice(),
@@ -83,11 +83,11 @@ final class PropertyController extends BaseController
 
     private function parseCoordinate(?string $value): ?float
     {
-        if (null === $value || '' === trim($value)) {
+        if (null === $value || '' === mb_trim($value)) {
             return null;
         }
 
-        if (!preg_match('/^-?\d{1,3}(\.\d{1,15})?$/', trim($value))) {
+        if (!preg_match('/^-?\d{1,3}(\.\d{1,15})?$/', mb_trim($value))) {
             return null;
         }
 
@@ -101,7 +101,7 @@ final class PropertyController extends BaseController
     {
         $default = [27.188534, -81.128735];
 
-        if (null === $value || '' === trim($value)) {
+        if (null === $value || '' === mb_trim($value)) {
             return $default;
         }
 

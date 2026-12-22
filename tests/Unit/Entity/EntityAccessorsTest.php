@@ -202,7 +202,6 @@ final class EntityAccessorsTest extends TestCase
         $user->setEmail('tester@example.com');
         $user->setPassword('secret');
         $user->setRoles(['ROLE_ADMIN']);
-        $user->eraseCredentials();
         $user->addProperty($property);
         $user->addProperty($property);
 
