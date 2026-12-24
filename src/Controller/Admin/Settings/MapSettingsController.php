@@ -14,7 +14,8 @@ final class MapSettingsController extends AbstractSettingsController
     #[Route(path: '/admin/settings/map', name: 'admin_map_settings')]
     public function mapSettings(Request $request): Response
     {
-        $form = $this->createForm(MapSettingsType::class, $this->settings);
+        $settings = $this->loadSettings();
+        $form = $this->createForm(MapSettingsType::class, $settings);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
             $this->service->updateSettings($form->getNormData());
@@ -23,7 +24,7 @@ final class MapSettingsController extends AbstractSettingsController
         }
 
         return $this->render('admin/settings/map_settings.html.twig', [
-            'site' => $this->settings,
+            'site' => $settings,
             'form' => $form,
         ]);
     }

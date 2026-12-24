@@ -15,7 +15,7 @@ final class HeaderSettingsController extends AbstractSettingsController
     #[Route(path: '/admin/settings/header', name: 'admin_header_settings')]
     public function changeHeaderImage(Request $request): Response
     {
-        $settings = $this->settings;
+        $settings = $this->loadSettings();
 
         $form = $this->createForm(FilterSettingsType::class, $settings);
         $form->handleRequest($request);

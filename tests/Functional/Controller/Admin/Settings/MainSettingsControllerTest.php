@@ -14,6 +14,24 @@ final class MainSettingsControllerTest extends WebTestCase
 {
     use WebTestHelper;
 
+    public function testAdminSettingsPageCanBeOpenedTwiceWithoutKernelReboot(): void
+    {
+        $client = $this->authAsAdmin($this);
+        $client->disableReboot();
+
+        $client->request(\Symfony\Component\HttpFoundation\Request::METHOD_GET, '/en/admin/settings');
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorExists('#main_settings_currency');
+
+        $crawler = $client->request(\Symfony\Component\HttpFoundation\Request::METHOD_GET, '/en/admin/settings');
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorExists('#main_settings_currency');
+
+        $form = $crawler->selectButton('Save changes')->form();
+        $client->submit($form);
+        $this->assertResponseRedirects('/en/admin/settings');
+    }
+
     public function testAdminEditSettings(): void
     {
         $client = $this->authAsAdmin($this);

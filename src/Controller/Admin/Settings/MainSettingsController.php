@@ -14,7 +14,8 @@ final class MainSettingsController extends AbstractSettingsController
     #[Route(path: '/admin/settings', name: 'admin_settings')]
     public function settings(Request $request): Response
     {
-        $form = $this->createForm(MainSettingsType::class, $this->settings);
+        $settings = $this->loadSettings();
+        $form = $this->createForm(MainSettingsType::class, $settings);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
             $this->service->updateSettings($form->getNormData());
@@ -23,7 +24,7 @@ final class MainSettingsController extends AbstractSettingsController
         }
 
         return $this->render('admin/settings/main_settings.html.twig', [
-            'site' => $this->settings,
+            'site' => $settings,
             'form' => $form,
         ]);
     }

@@ -10,15 +10,19 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 
 abstract class AbstractSettingsController extends AbstractController
 {
-    /**
-     * @var array<string, mixed>
-     */
-    protected array $settings;
-
     public function __construct(
         protected SettingsRepository $repository,
         protected SettingsService $service,
     ) {
-        $this->settings = $this->repository->findAllAsArray();
+    }
+
+    /**
+     * Read settings on each request so Doctrine entities stay managed in worker mode.
+     *
+     * @return array<string, mixed>
+     */
+    protected function loadSettings(): array
+    {
+        return $this->repository->findAllAsArray();
     }
 }
