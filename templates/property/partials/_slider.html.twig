@@ -18,6 +18,10 @@
     <!-- Bootstrap Slider -->
     <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
 
+        <div class="gallery-counter" aria-live="polite">
+            <span class="gallery-counter-current">1</span>/{{ number_of_photos }}
+        </div>
+
         <!-- Carousel indicators -->
         <div class="carousel-indicators">
             {% for i in 0..number_of_photos-1 %}

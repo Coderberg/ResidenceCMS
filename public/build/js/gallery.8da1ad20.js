@@ -1,0 +1,1 @@
+(Array.isArray(self.webpackChunk)?self.webpackChunk:self.webpackChunk=[]).push([[921],{373(){const e=document.getElementById("carouselExampleIndicators"),t=e?.querySelector(".gallery-counter-current");e&&t&&e.addEventListener("slide.bs.carousel",e=>{t.textContent=String(e.to+1)})}},e=>{e(373)}]);

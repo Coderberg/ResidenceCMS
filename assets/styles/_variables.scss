@@ -1,6 +1,54 @@
-
 // Body
-$body-bg: #f5f5fa;
+$body-bg: #eef2f6;
+$body-color: #202124;
+
+// Surfaces stay light against the cooler page background (Bootstrap 5.3 inherits body-bg).
+$card-bg: rgba(255, 255, 255, .88);
+$input-bg: rgba(255, 255, 255, .88);
+$dropdown-bg: rgba(255, 255, 255, .90);
+$modal-content-bg: rgba(255, 255, 255, .92);
+$list-group-bg: rgba(255, 255, 255, .88);
+$pagination-bg: rgba(255, 255, 255, .88);
+$popover-bg: rgba(255, 255, 255, .92);
+
+// Theme
+$primary: #1a73e8;
+$secondary: #5f6368;
+$success: #188038;
+$danger: #d93025;
+
+$border-color: #dadce0;
+$border-radius: .5rem;
+$border-radius-sm: .375rem;
+$border-radius-lg: .75rem;
+$border-radius-xl: 1rem;
+
+$link-color: #1a73e8;
+$link-hover-color: #174ea6;
+
+$headings-color: #202124;
+$headings-font-weight: 500;
+
+$btn-font-weight: 500;
+$btn-box-shadow: none;
+$btn-active-box-shadow: none;
+
+$input-border-color: #dadce0;
+$input-box-shadow: none;
+$input-focus-border-color: #1a73e8;
+$form-select-box-shadow: none;
+
+$card-border-width: 0;
+$card-border-radius: 1rem;
+$card-cap-bg: rgba(255, 255, 255, .55);
+
+$dropdown-box-shadow: 0 1px 2px rgba(60, 64, 67, .3), 0 2px 6px 2px rgba(60, 64, 67, .15);
+$dropdown-border-color: #e8eaed;
+
+$pagination-border-color: #dadce0;
+$pagination-hover-bg: #f1f3f4;
+$pagination-active-bg: #1a73e8;
+$pagination-active-border-color: #1a73e8;
 
 // Code
 $code-color: #212529 !default;
@@ -11,3 +59,4 @@ $lead-font-size: 2.5rem !default;
 
 // Fonts
 $fa-font-path: "../fonts";
+$font-family-sans-serif: Roboto, "Google Sans", system-ui, -apple-system, "Segoe UI", "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";

@@ -24,6 +24,12 @@
         "/build/js/ekko-lightbox.00b1ca7f.js"
       ]
     },
+    "js/gallery": {
+      "js": [
+        "/build/runtime.601eebe6.js",
+        "/build/js/gallery.8da1ad20.js"
+      ]
+    },
     "js/map": {
       "js": [
         "/build/runtime.601eebe6.js",
@@ -107,7 +113,7 @@
         "/build/runtime.601eebe6.js"
       ],
       "css": [
-        "/build/css/app.c2faf90f.css"
+        "/build/css/app.479f460c.css"
       ]
     },
     "css/admin": {
@@ -115,7 +121,7 @@
         "/build/runtime.601eebe6.js"
       ],
       "css": [
-        "/build/css/admin.bf2c8d4d.css"
+        "/build/css/admin.e8100f54.css"
       ]
     },
     "css/ekko-lightbox": {
@@ -131,7 +137,7 @@
         "/build/runtime.601eebe6.js"
       ],
       "css": [
-        "/build/css/city.830c14fb.css"
+        "/build/css/city.3882458d.css"
       ]
     },
     "css/detail": {
@@ -139,7 +145,7 @@
         "/build/runtime.601eebe6.js"
       ],
       "css": [
-        "/build/css/detail.ecb4a0d7.css"
+        "/build/css/detail.aaac47fc.css"
       ]
     },
     "css/photo": {
@@ -147,7 +153,7 @@
         "/build/runtime.601eebe6.js"
       ],
       "css": [
-        "/build/css/photo.79908831.css"
+        "/build/css/photo.a88baf3e.css"
       ]
     },
     "css/select2": {
@@ -155,7 +161,7 @@
         "/build/runtime.601eebe6.js"
       ],
       "css": [
-        "/build/css/select2.bbd75e9b.css"
+        "/build/css/select2.83c7cb43.css"
       ]
     },
     "css/bottom-bar": {
@@ -163,7 +169,7 @@
         "/build/runtime.601eebe6.js"
       ],
       "css": [
-        "/build/css/bottom-bar.11c02950.css"
+        "/build/css/bottom-bar.6ebb3f2a.css"
       ]
     },
     "css/security": {
@@ -171,7 +177,7 @@
         "/build/runtime.601eebe6.js"
       ],
       "css": [
-        "/build/css/security.64e38d75.css"
+        "/build/css/security.a8bdb6ab.css"
       ]
     }
   }

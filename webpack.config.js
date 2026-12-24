@@ -24,6 +24,7 @@ Encore
     .addEntry('js/admin', './assets/js/admin/admin.js')
     .addEntry('js/auth', './assets/js/auth/auth.js')
     .addEntry('js/ekko-lightbox', './assets/js/ekko-lightbox.js')
+    .addEntry('js/gallery', './assets/js/gallery.js')
     .addEntry('js/map', './assets/js/map.js')
     .addEntry('js/properties-map', './assets/js/properties-map.js')
     .addEntry('js/menu-sorting', './assets/js/admin/menu-sorting.js')

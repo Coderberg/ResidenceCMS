@@ -10,32 +10,88 @@ $fa-font-path: "~@fortawesome/fontawesome-free/webfonts";
 @import '~@fortawesome/fontawesome-free/scss/regular';
 @import '~@fortawesome/fontawesome-free/scss/solid';
 
-body.body {
-  margin-top: 56px !important;
+:root {
+  --glass-bg: rgba(255, 255, 255, .78);
+  --glass-bg-strong: rgba(255, 255, 255, .88);
+  --glass-border: rgba(255, 255, 255, .62);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, .78);
+  --glass-shadow: 0 10px 30px rgba(32, 33, 36, .10);
+  --glass-blur: 22px;
 }
 
-.navbar {
-  box-shadow: 0 2px 2px 0 rgba(0, 0, 0, .16), 0 2px 10px 0 rgba(0, 0, 0, .12);
+body {
+  letter-spacing: .01em;
+  background-color: #eef2f6;
+  background-image:
+    radial-gradient(1100px 520px at 8% -8%, rgba(26, 115, 232, .16), transparent 58%),
+    radial-gradient(900px 480px at 100% 0%, rgba(66, 133, 244, .10), transparent 52%),
+    radial-gradient(800px 420px at 80% 100%, rgba(24, 128, 56, .08), transparent 55%);
+  background-attachment: fixed;
+}
+
+body.body {
+  // Padding keeps the fixed navbar offset from collapsing with the first
+  // content margin, which would otherwise leave headings flush under the menu.
+  margin-top: 0 !important;
+  padding-top: 56px !important;
+}
+
+.navbar,
+.navbar.bg-white {
+  // Keep dropdowns above the homepage header and glass cards.
+  z-index: 1030;
+  background: var(--glass-bg) !important;
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), 0 8px 24px rgba(32, 33, 36, .06);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.45);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.45);
 
   &-brand {
     padding: 0;
+    font-weight: 500;
+    letter-spacing: -.01em;
+    color: #202124;
 
     img {
       max-height: 40px;
     }
   }
+
+  .nav-link {
+    color: #3c4043;
+    font-weight: 500;
+
+    &:hover,
+    &:focus {
+      color: #1a73e8;
+    }
+  }
+}
+
+.dropdown-menu {
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.4);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.4);
 }
 
 .attribute {
-  margin: 0 4px 0 0;
-  padding: 8px 6px;
-  font-size: 14px;
-  color: #757575;
-  border-radius: 4px;
+  display: inline-block;
+  margin: 0 6px 6px 0;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #3c4043;
+  background: rgba(255, 255, 255, .76);
+  border: 1px solid rgba(255, 255, 255, .7);
+  border-radius: 999px;
+  box-shadow: var(--glass-highlight);
 }
 
 .icon-green i {
-  color: #28a745;
+  color: #188038;
 }
 
 .mb-3 > div > ul > li {
@@ -43,22 +99,100 @@ body.body {
 }
 
 .card {
-  border: 0;
-  box-shadow: 0 0 8px rgba(0, 0, 0, 0.12);
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  backdrop-filter: blur(18px) saturate(1.35);
+  -webkit-backdrop-filter: blur(18px) saturate(1.35);
+  transition: box-shadow .2s ease, border-color .2s ease, background-color .2s ease;
+}
+
+.card > .carousel .carousel-inner,
+.card > .carousel .carousel-item img,
+.card > a > .card-img-top,
+.card > .card-img-top {
+  border-top-left-radius: calc(var(--bs-card-border-radius) - 1px);
+  border-top-right-radius: calc(var(--bs-card-border-radius) - 1px);
+}
+
+.card:has(.property-box-img):hover {
+  background: rgba(255, 255, 255, .94);
+  border-color: rgba(255, 255, 255, .82);
+  box-shadow: var(--glass-highlight), 0 14px 34px rgba(32, 33, 36, .14);
 }
 
 .card-header {
-  background: rgba(0, 0, 0, .03);
-  border-color: transparent;
+  background: rgba(255, 255, 255, .55);
+  border-color: rgba(255, 255, 255, .45);
+  font-weight: 500;
+  color: #202124;
+}
+
+.card-title a {
+  color: #202124;
+  text-decoration: none;
+
+  &:hover,
+  &:focus {
+    color: #1a73e8;
+  }
+}
+
+.card-body .small {
+  color: #5f6368;
 }
 
 #map {
   width: 100%;
   height: 640px;
+  border-radius: .75rem;
 }
 
 .invalid-feedback {
   display: block;
+}
+
+.form-control,
+.form-select {
+  background-color: rgba(255, 255, 255, .88);
+  border-color: rgba(95, 99, 104, .28);
+  box-shadow: var(--glass-highlight);
+}
+
+.btn-light {
+  --bs-btn-bg: rgba(255, 255, 255, .86);
+  --bs-btn-border-color: rgba(255, 255, 255, .75);
+  --bs-btn-hover-bg: rgba(255, 255, 255, .9);
+  --bs-btn-hover-border-color: rgba(255, 255, 255, .9);
+  --bs-btn-color: #3c4043;
+}
+
+.list-group-item {
+  background: var(--glass-bg-strong);
+  border-color: rgba(255, 255, 255, .55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.pagination {
+  --bs-pagination-bg: rgba(255, 255, 255, .88);
+  --bs-pagination-border-radius: .75rem;
+}
+
+.modal-content {
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.4);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.4);
+}
+
+footer.container {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  padding-bottom: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, .55);
+  color: #5f6368;
 }
 
 // Lazyload
@@ -75,7 +209,7 @@ body.body {
 // Homepage header
 .header {
   position: relative;
-  background-color: #555;
+  background-color: #3c4043;
   background-position: center;
   background-size: cover;
   margin: 0 0 35px;
@@ -87,7 +221,7 @@ body.body {
   top: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, .32)
+  background: linear-gradient(180deg, rgba(32, 33, 36, .28) 0%, rgba(32, 33, 36, .48) 100%);
 }
 
 .search_form {
@@ -97,10 +231,18 @@ body.body {
   .form-control-lg,
   .form-select-lg {
     height: 3.5rem;
+    color: #202124;
+    background-color: rgba(255, 255, 255, .70);
+    border: 1px solid rgba(255, 255, 255, .55);
+    box-shadow: var(--glass-highlight), 0 8px 24px rgba(32, 33, 36, .12);
+    backdrop-filter: blur(18px) saturate(1.5);
+    -webkit-backdrop-filter: blur(18px) saturate(1.5);
   }
 
   .btn {
     height: 3.5rem;
+    font-weight: 500;
+    box-shadow: 0 8px 24px rgba(26, 115, 232, .28);
   }
 }
 
@@ -109,39 +251,52 @@ body.body {
   position: relative;
   overflow: hidden;
   width: auto;
+  background: #f1f3f4;
+  border-top-left-radius: calc(var(--bs-card-border-radius) - 1px);
+  border-top-right-radius: calc(var(--bs-card-border-radius) - 1px);
+
+  img {
+    display: block;
+    width: 100%;
+  }
 }
 
 .border-bottom {
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid #e8eaed;
 }
 
 // Price
 .price {
-  background-color: #fff;
-  color: #464646;
-  font-size: 14px;
-  padding: 5px 16px;
+  background: rgba(255, 255, 255, .72);
+  color: #202124;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .01em;
+  padding: 6px 12px;
   position: absolute;
-  right: 15px;
-  bottom: 15px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
-  border-radius: 2px;
+  right: 12px;
+  bottom: 12px;
+  border: 1px solid rgba(255, 255, 255, .7);
+  box-shadow: var(--glass-highlight), 0 8px 20px rgba(32, 33, 36, .16);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  border-radius: 999px;
 }
 
 // Floating button
 .float {
   position: fixed;
-  width: 60px;
-  height: 60px;
+  width: 56px;
+  height: 56px;
   bottom: 40px;
   right: 40px;
   border-radius: 50px;
-  box-shadow: 0 6px 10px 0 rgba(0, 0, 0, 0.14), 0 1px 18px 0 rgba(0, 0, 0, 0.12), 0 3px 5px -1px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 1px 3px rgba(60, 64, 67, .3), 0 4px 8px 3px rgba(60, 64, 67, .15);
   z-index: 1;
 }
 
 .float-icon {
-  margin-top: 15px;
+  margin-top: 14px;
 }
 
 // Utilities
@@ -153,15 +308,63 @@ body.body {
 
 @media (max-width: 575px) {
   .full-xs {
-    margin: 0 -15px;
+    margin-left: calc(var(--bs-gutter-x) * -.5);
+    margin-right: calc(var(--bs-gutter-x) * -.5);
+    border-radius: 0;
+  }
+
+  .full-xs .property-box-img,
+  .full-xs .carousel-inner,
+  .full-xs .carousel-item img,
+  .full-xs > a > .card-img-top,
+  .full-xs > .card-img-top {
+    border-radius: 0;
   }
 }
 
 .required:after {
   content: " *";
-  color: #F9354C;
+  color: #d93025;
 }
 
 .modal-header, .modal-footer {
   border-color: transparent;
+}
+
+.alert {
+  border: 0;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .navbar,
+  .navbar.bg-white,
+  .dropdown-menu,
+  .card,
+  .list-group-item,
+  .modal-content,
+  .search_form .form-control-lg,
+  .search_form .form-select-lg,
+  .price {
+    background: #fff;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .navbar,
+  .navbar.bg-white,
+  .dropdown-menu,
+  .card,
+  .list-group-item,
+  .modal-content,
+  .search_form .form-control-lg,
+  .search_form .form-select-lg,
+  .price,
+  .form-control,
+  .form-select {
+    background: #fff;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
 }

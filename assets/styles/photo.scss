@@ -1,27 +1,30 @@
 @import '~dropzone/dist/dropzone.css';
 
 .dropzone {
-  border: 2px dashed rgba(0, 0, 0, .3);
-  color: #868e96 !important;
-  transition: .3s linear;
+  border: 2px dashed #dadce0;
+  border-radius: .75rem;
+  color: #5f6368 !important;
+  background-color: #fff;
+  transition: .2s ease;
   font-size: 1.25rem;
 
   &:hover {
-    background-color: #f5f5f5;
+    background-color: #f8f9fa;
+    border-color: #1a73e8;
   }
 }
 
 .photos-list {
 
   .btn-reorder, .btn-finish {
-    color: #868e96 !important;
-    border-color: rgba(0, 0, 0, 0.3) !important;
-    border-radius: 0 !important;
+    color: #5f6368 !important;
+    border-color: #dadce0 !important;
+    border-radius: .5rem !important;
     &:hover,
     &:focus,
     &:active {
       box-shadow: none !important;
-      background-color: #f5f5f5 !important;
+      background-color: #f1f3f4 !important;
     }
   }
 
@@ -54,6 +57,8 @@
         float: left;
         max-width: 220px;
         margin: 0 18px 18px 0;
+        overflow: hidden;
+        border-radius: .5rem;
         &:hover {
           button.remove {
             opacity: 0.9;

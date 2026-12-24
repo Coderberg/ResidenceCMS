@@ -85,6 +85,11 @@ body.fixed-nav.sidebar-toggled #content-wrapper {
   z-index: 1;
 }
 
+// Glass cards create stacking contexts, so the admin navbar must sit above page content.
+.navbar.static-top {
+  z-index: 1030;
+}
+
 .navbar-nav .form-inline .input-group {
   width: 100%;
 }
