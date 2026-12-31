@@ -1,4 +1,6 @@
 /** global: ymaps */
+import { escapeHtml } from './common/_escape_html';
+
 ymaps.ready(init);
 
 const $map = $('#map');
@@ -14,11 +16,12 @@ function init() {
         zoom: 13
     });
 
+    // Yandex Maps renders hint and balloon content as HTML.
     let currentApartment = new ymaps.Placemark(
         [latitude, longitude],
         {
-            hintContent: hintContent,
-            balloonContent: balloonContent
+            hintContent: escapeHtml(hintContent),
+            balloonContent: escapeHtml(balloonContent)
         },
         {
             preset: 'islands#blueHomeIcon'
